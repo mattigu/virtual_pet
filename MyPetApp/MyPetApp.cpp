@@ -8,10 +8,20 @@ int main()
 {
     std::cout << "Hello World!\n";
     Game a;
-    a.save_to_json("../savefiles/save1.json");
+
+    // unimportant tests
+    a.save_to_json("../savefiles/save0.json");
+    a.load_from_json("../savefiles/save0.json");
 
 
-    a.load_from_json("../savefiles/save1.json");
+    // choosing savefiles will look like this
+    unsigned int idx = 0;
+    for(const auto i: a.save_files("../savefiles"))
+    {
+        ++idx;
+        std::cout << idx << ". " << i << std::endl;
+    }
+    // chosen path will be "..dir/ + chosen savefile"
 
 }
 

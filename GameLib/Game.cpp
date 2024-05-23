@@ -20,7 +20,7 @@ void Game::save_to_json(std::string path)
         {"money", money}
 
     };
-    std::ofstream o("../savefiles/save1.json");
+    std::ofstream o(path);
     if (!o.is_open())
     {
         std::cout << "Invalid savefile path"; //throw exception later?
@@ -52,4 +52,23 @@ void Game::load_from_json(std::string path)
 
     //once setters are ready assign new values with the j.at as below
     //std::cout << j.at("money");
+}
+
+
+std::vector<std::string> Game::save_files(std::string directory_path)
+{
+    namespace fs = std::filesystem;
+
+    const fs::path& path = directory_path;
+    std::vector<std::string> save_files;
+
+    for(const auto &file : fs::recursive_directory_iterator(path))
+    {
+        if(fs::is_regular_file(file))
+        {
+            save_files.push_back(file.path().filename().string());
+        }
+    }
+
+    return save_files;
 }

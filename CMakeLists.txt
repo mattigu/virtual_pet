@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.11.0)
+project(MyPet VERSION 0.1.0)
+
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+
+
+enable_testing()
+
+
+include(FetchContent)
+
+FetchContent_Declare(
+   googletest
+   GIT_REPOSITORY      https://github.com/google/googletest.git
+   GIT_TAG main
+)
+FetchContent_MakeAvailable(googletest)
+
+FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
+FetchContent_MakeAvailable(json)
+
+
+include_directories(PetLib PetUnitTest RoomLib GameLib)
+
+set(PROJECT_SOURCES
+   PetLib/Pet.cpp
+   PetLib/Pet.h
+   RoomLib/Room.cpp
+   RoomLib/Room.h
+   GameLib/Game.cpp
+   GameLib/Game.h
+   PetUnitTest/test.cpp
+)
+
+# add_executable(app main.cpp ${PROJECT_SOURCES})
+
+add_executable(testGoogle PetUnitTest/test.cpp ${PROJECT_SOURCES})
+target_link_libraries(testGoogle PUBLIC gtest_main)
+target_link_libraries(testGoogle PRIVATE nlohmann_json::nlohmann_json)

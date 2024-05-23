@@ -39,3 +39,7 @@ set(PROJECT_SOURCES
 add_executable(testGoogle PetUnitTest/test.cpp ${PROJECT_SOURCES})
 target_link_libraries(testGoogle PUBLIC gtest_main)
 target_link_libraries(testGoogle PRIVATE nlohmann_json::nlohmann_json)
+
+add_executable(main MyPetApp/MyPetApp.cpp ${PROJECT_SOURCES})
+target_link_libraries(main PUBLIC gtest_main)
+target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)

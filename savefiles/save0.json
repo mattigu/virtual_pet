@@ -3,5 +3,9 @@
         "bored": 50,
         "hunger": 31
     },
-    "money": 0
+    "money": 0,
+    "time": {
+        "since_epoch": 1716540752,
+        "t_unit": "seconds"
+    }
 }

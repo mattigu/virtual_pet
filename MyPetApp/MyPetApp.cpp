@@ -10,7 +10,7 @@ int main()
     Game a;
 
     // unimportant tests
-    a.save_to_json("../savefiles/save0.json");
+    // a.save_to_json("../savefiles/save0.json");
     a.load_from_json("../savefiles/save0.json");
 
 
@@ -21,8 +21,8 @@ int main()
         ++idx;
         std::cout << idx << ". " << i << std::endl;
     }
-    // chosen path will be "..dir/ + chosen savefile"
 
+    // chosen path will be "..dir/ + chosen savefile"
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu

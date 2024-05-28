@@ -28,5 +28,16 @@ public:
     int get_energy() const noexcept;
     int get_clean() const noexcept;
 
+    void increase_money(int money) noexcept;
+    void decrease_money(int money);
+    void increase_points(int points) noexcept;
+    void increase_hunger(int food_points) noexcept;
+    void increase_bored(int game_points) noexcept;
+    void increase_energy(int sleep_points) noexcept;
+    void increase_clean(int clean_points) noexcept; 
+    void decrease_status(int points) noexcept;
+    void decrease_status_except_energy(int points) noexcept; // call while pet is sleeping
+    void decrease_status_except_bored(int points) noexcept; // call while pet is playing
+
 };
 

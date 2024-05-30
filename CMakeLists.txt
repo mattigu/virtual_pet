@@ -25,19 +25,20 @@ FetchContent_MakeAvailable(json)
 find_package(SDL2 REQUIRED)
 include_directories(MyPetApp ${SDL2_INCLUDE_DIRS})
 
-include_directories(PetLib PetUnitTest GameLib)
+include_directories(PetLib MyPetUnitTests GameLib)
 
 set(PROJECT_SOURCES
    PetLib/Pet.cpp
    PetLib/Pet.h
    GameLib/Game.cpp
    GameLib/Game.h
-   PetUnitTest/test.cpp
+   MyPetUnitTests/test.cpp
+   MyPetUnitTests/PetTests.cpp
 )
 
 # add_executable(app main.cpp ${PROJECT_SOURCES})
 
-add_executable(testGoogle PetUnitTest/test.cpp ${PROJECT_SOURCES})
+add_executable(testGoogle MyPetUnitTests/PetTests.cpp ${PROJECT_SOURCES})
 target_link_libraries(testGoogle PUBLIC gtest_main)
 target_link_libraries(testGoogle PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES})
 

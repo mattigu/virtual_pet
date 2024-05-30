@@ -7,7 +7,7 @@ class Room
 protected:
     std::string name;
     ListOfAttributes attributes;
-    Attribute* current_attribute;
+    Attribute current_attribute;
 public:
     Room() = default;
     //~Room() = default;

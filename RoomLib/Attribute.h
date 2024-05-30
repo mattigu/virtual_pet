@@ -17,5 +17,5 @@ public:
 
     bool operator == (const Attribute& a) const noexcept;
 
-    //Attribute& operator=(const Attribute& other);
+    Attribute& operator=(const Attribute& other);
 };

@@ -1,4 +1,4 @@
-#include "ListOfAttributes.h"
+#include "ListOfAttributesIterator.h"
 
 
 void ListOfAttributes::add(Attribute a)
@@ -7,9 +7,7 @@ void ListOfAttributes::add(Attribute a)
 }
 
 
-// ListOfAttributes::ListOfAttributes(Attribute a) :
-//     vec({a}), iter(vec.begin()), current_attribute(a) {}
-ListOfAttributes::ListOfAttributes(const Attribute& a)
+ListOfAttributes::ListOfAttributes(Attribute a)
 {
     vec.push_back(a);
     iter = vec.begin();
@@ -21,6 +19,7 @@ Attribute ListOfAttributes::get_attribute()
 {
     return current_attribute;
 }
+
 
 void ListOfAttributes::update_current()
 {
@@ -39,7 +38,8 @@ void ListOfAttributes::next() noexcept
     if (!vec.empty())
     {
         ++iter;
-        if (iter == vec.end()) {
+        if (iter == vec.end())
+        {
             iter = vec.begin();
         }
         update_current();
@@ -49,11 +49,14 @@ void ListOfAttributes::next() noexcept
 
 void ListOfAttributes::prev() noexcept
 {
-    if (iter == vec.begin()) {
-        iter = vec.end();
+    if (!vec.empty())
+    {
+        if (iter == vec.begin()) {
+            iter = vec.end();
+        }
+        --iter;
+        update_current();
     }
-    --iter;
-    update_current();
 }
 
 size_t ListOfAttributes::size() const noexcept

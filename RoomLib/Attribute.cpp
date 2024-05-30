@@ -8,8 +8,8 @@ Attribute::Attribute(std::string name, int id) noexcept
 
 Attribute::Attribute(const Attribute& a) noexcept
 {
-    name = a.name;
-    id = a.id;
+    name = a.get_name();
+    id = a.get_id();
 }
 
 std::string Attribute:: get_name() const noexcept
@@ -22,16 +22,16 @@ int Attribute:: get_id() const noexcept
     return id;
 }
 
-// Attribute& Attribute::operator=(const Attribute& other)
-// {
-//         if (this != &other) {
-//             name = other.name;
-//             id = other.id;
-//         }
-//         return *this;
-// }
+Attribute& Attribute::operator=(const Attribute& other)
+{
+        if (this != &other) {
+            name = other.get_name();
+            id = other.get_id();
+        }
+        return *this;
+}
 
 bool Attribute::operator == (const Attribute& a) const noexcept
 {
-    return id == a.get_id();
+    return id == a.get_id() && name == a.get_name();
 }

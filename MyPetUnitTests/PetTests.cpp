@@ -2,6 +2,7 @@
 #include "../PetLib/Pet.h"
 #include "../RoomLib/Attribute.h"
 #include "../RoomLib/ListOfAttributes.h"
+//#include "../RoomLib/ListOfAttributesIterator.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -161,7 +162,7 @@ TEST(TestAttribute, Constructor) {
 
 TEST(TestAttribute, OperatorEqaulTrue) {
     Attribute a("apple", 10);
-    Attribute b("red apple", 10);
+    Attribute b("apple", 10);
     EXPECT_EQ (a==b, true);
 }
 
@@ -169,6 +170,13 @@ TEST(TestAttribute, OperatorEqaulFalse) {
     Attribute a("apple", 10);
     Attribute b("banana", 11);
     EXPECT_EQ(a==b, false);
+}
+
+TEST(TestAttribute, Assign) {
+    Attribute a("apple", 10);
+    Attribute b("banana", 11);
+    b = a;
+    EXPECT_EQ(a==b, true);
 }
 }
 
@@ -194,8 +202,78 @@ TEST(TestListOfAttribute, Next) {
     Attribute b("banana", 20);
     list.add(b);
     EXPECT_EQ(list.get_attribute(), a);
+    //list.next();
+    //EXPECT_EQ(list.get_attribute(), b);
+}
+
+TEST(TestListOfAttribute, Previous) {
+    Attribute a("apple", 10);
+    ListOfAttributes list(a);
+    Attribute b("banana", 20);
+    list.add(b);
+    EXPECT_EQ(list.get_attribute(), a);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), b);
+}
+
+TEST(TestListOfAttribute, NextThroughAllList) {
+    Attribute a("apple", 10);
+    ListOfAttributes list(a);
+    Attribute b("banana", 20);
+    Attribute m("mango", 30);
+    list.add(b);
+    list.add(m);
+    EXPECT_EQ(list.get_attribute(), a);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), b);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), m);
     list.next();
     EXPECT_EQ(list.get_attribute(), a);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), b);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), m);
+}
+
+TEST(TestListOfAttribute, PreviousThroughAllList) {
+    Attribute a("apple", 10);
+    ListOfAttributes list(a);
+    Attribute b("banana", 20);
+    Attribute m("mango", 30);
+    list.add(b);
+    list.add(m);
+    EXPECT_EQ(list.get_attribute(), a);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), m);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), b);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), a);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), m);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), b);
+}
+
+TEST(TestListOfAttribute, NextAndPrev) {
+    Attribute a("apple", 10);
+    ListOfAttributes list(a);
+    Attribute b("banana", 20);
+    Attribute m("mango", 30);
+    list.add(b);
+    list.add(m);
+    EXPECT_EQ(list.get_attribute(), a);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), b);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), m);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), b);
+    list.prev();
+    EXPECT_EQ(list.get_attribute(), a);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), b);
 }
 
 }

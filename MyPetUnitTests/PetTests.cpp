@@ -174,9 +174,28 @@ TEST(TestAttribute, OperatorEqaulFalse) {
 
 namespace TestListOfAttributes{
 TEST(TestListOfAttribute, Constructor) {
-    ListOfAttributes list;
     Attribute a("apple", 10);
-    list.add(a);
+    ListOfAttributes list(a);
+    EXPECT_EQ(list.get_attribute(), a);
+    EXPECT_EQ(list.size(), 1);
+}
+
+TEST(TestListOfAttribute, AddFirstElement) {
+    Attribute a("apple", 10);
+    ListOfAttributes list(a);
+    Attribute b("banana", 20);
+    list.add(b);
+    EXPECT_EQ(list.size(), 2);
+}
+
+TEST(TestListOfAttribute, Next) {
+    Attribute a("apple", 10);
+    ListOfAttributes list(a);
+    Attribute b("banana", 20);
+    list.add(b);
+    EXPECT_EQ(list.get_attribute(), a);
+    list.next();
     EXPECT_EQ(list.get_attribute(), a);
 }
+
 }

@@ -15,3 +15,8 @@ int Attribute:: get_id() const noexcept
 {
     return id;
 }
+
+bool Attribute::operator == (const Attribute& a) const noexcept
+{
+    return id == a.get_id();
+}

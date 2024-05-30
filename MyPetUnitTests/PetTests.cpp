@@ -1,6 +1,7 @@
 #include "gtest/gtest.h"
 #include "../PetLib/Pet.h"
 #include "../RoomLib/Attribute.h"
+#include "../RoomLib/ListOfAttributes.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -157,11 +158,25 @@ TEST(TestAttribute, Constructor) {
     EXPECT_EQ(a.get_name(), "apple");
     EXPECT_EQ(a.get_id(), 10);
 }
-};
+
+TEST(TestAttribute, OperatorEqaulTrue) {
+    Attribute a("apple", 10);
+    Attribute b("red apple", 10);
+    EXPECT_EQ (a==b, true);
+}
+
+TEST(TestAttribute, OperatorEqaulFalse) {
+    Attribute a("apple", 10);
+    Attribute b("banana", 11);
+    EXPECT_EQ(a==b, false);
+}
+}
 
 namespace TestListOfAttributes{
-TEST(TestAttribute, Constructor) {
-    EXPECT_EQ(1, 1);
-    EXPECT_TRUE(true);
+TEST(TestListOfAttribute, Constructor) {
+    ListOfAttributes list;
+    Attribute a("apple", 10);
+    list.add(a);
+    EXPECT_EQ(list.get_attribute(), a);
 }
 }

@@ -12,4 +12,6 @@ public:
     ~Attribute() = default;
     std::string get_name() const noexcept;
     int get_id() const noexcept;
+
+    bool operator == (const Attribute& a) const noexcept;
 };

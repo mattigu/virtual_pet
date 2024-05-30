@@ -18,17 +18,18 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
+
 FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
 FetchContent_MakeAvailable(json)
 
+find_package(SDL2 REQUIRED)
+include_directories(MyPetApp ${SDL2_INCLUDE_DIRS})
 
-include_directories(PetLib PetUnitTest RoomLib GameLib)
+include_directories(PetLib PetUnitTest GameLib)
 
 set(PROJECT_SOURCES
    PetLib/Pet.cpp
    PetLib/Pet.h
-   RoomLib/Room.cpp
-   RoomLib/Room.h
    GameLib/Game.cpp
    GameLib/Game.h
    PetUnitTest/test.cpp
@@ -38,8 +39,8 @@ set(PROJECT_SOURCES
 
 add_executable(testGoogle PetUnitTest/test.cpp ${PROJECT_SOURCES})
 target_link_libraries(testGoogle PUBLIC gtest_main)
-target_link_libraries(testGoogle PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(testGoogle PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES})
 
 add_executable(main MyPetApp/MyPetApp.cpp ${PROJECT_SOURCES})
 target_link_libraries(main PUBLIC gtest_main)
-target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES})

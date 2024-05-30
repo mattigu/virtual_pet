@@ -29,11 +29,11 @@ include_directories(PetLib MyPetUnitTests GameLib)
 
 set(PROJECT_SOURCES
    PetLib/Pet.cpp
-   PetLib/Pet.h
+   #PetLib/Pet.h
    GameLib/Game.cpp
-   GameLib/Game.h
-   MyPetUnitTests/test.cpp
+   #GameLib/Game.h
    MyPetUnitTests/PetTests.cpp
+   RoomLib/Attribute.cpp
 )
 
 # add_executable(app main.cpp ${PROJECT_SOURCES})

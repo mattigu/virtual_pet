@@ -1,5 +1,6 @@
 #include "gtest/gtest.h"
 #include "../PetLib/Pet.h"
+#include "../RoomLib/Attribute.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -147,5 +148,20 @@ TEST(TestSetters, DecreaseStatusExceptBored) {
   EXPECT_EQ(pet.get_bored(), 20);
   EXPECT_EQ(pet.get_energy(), 20);
   EXPECT_EQ(pet.get_clean(), 30);
+}
+}
+
+namespace TestAttribute{
+TEST(TestAttribute, Constructor) {
+    Attribute a("apple", 10);
+    EXPECT_EQ(a.get_name(), "apple");
+    EXPECT_EQ(a.get_id(), 10);
+}
+};
+
+namespace TestListOfAttributes{
+TEST(TestAttribute, Constructor) {
+    EXPECT_EQ(1, 1);
+    EXPECT_TRUE(true);
 }
 }

@@ -1,8 +1,15 @@
 #pragma once
+#include <iostream>
 #include <string>
 
 class Attribute
 {
 protected:
     std::string name;
+    int id;
+public:
+    Attribute(std::string name, int id) noexcept;
+    ~Attribute() = default;
+    std::string get_name() const noexcept;
+    int get_id() const noexcept;
 };

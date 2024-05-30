@@ -1,7 +1,7 @@
 #include "gtest/gtest.h"
 #include "../PetLib/Pet.h"
 
-
+namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
   Pet pet;
 
@@ -147,4 +147,5 @@ TEST(TestSetters, DecreaseStatusExceptBored) {
   EXPECT_EQ(pet.get_bored(), 20);
   EXPECT_EQ(pet.get_energy(), 20);
   EXPECT_EQ(pet.get_clean(), 30);
+}
 }

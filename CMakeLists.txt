@@ -34,7 +34,7 @@ set(PROJECT_SOURCES
    #GameLib/Game.h
    MyPetUnitTests/PetTests.cpp
    RoomLib/Attribute.cpp
-   RoomLib/ListOfAttributes.cpp
+   RoomLib/ListOfAttributesIterator.cpp
    RoomLib/Room.cpp
    RoomLib/Rooms/Kitchen.cpp
 )

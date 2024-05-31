@@ -1,7 +1,7 @@
 #pragma once
 #include "Pet.h"
 #include "Attribute.h"
-#include "ListOfAttributes.h"
+#include "ListOfAttributesIterator.h"
 
 //czy ma sens że powtarzam metody z ListOfAttributes? next, prev, get_attr
 

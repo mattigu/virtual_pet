@@ -6,32 +6,46 @@ void ListOfAttributes::add(Attribute a)
     vec.push_back(a);
 }
 
+ListOfAttributes::ListOfAttributes()
+{}
 
 ListOfAttributes::ListOfAttributes(Attribute a)
 {
     vec.push_back(a);
     iter = vec.begin();
-    update_current();
+    //update_current();
 }
 
+
+ListOfAttributes::ListOfAttributes(const ListOfAttributes& other)
+    : vec(other.vec), iter(vec.begin()) {}
+
+ListOfAttributes& ListOfAttributes::operator=(const ListOfAttributes& other) {
+    if (this != &other) {
+        vec = other.vec;
+        iter = vec.begin();
+    }
+    return *this;
+}
 
 Attribute ListOfAttributes::get_attribute()
 {
-    return current_attribute;
+    //return current_attribute;
+    return *iter;
 }
 
 
-void ListOfAttributes::update_current()
-{
-    if (iter != vec.end())
-    {
-        current_attribute = *iter;
-    }
-    // else
-    // {
-    //     throw std::invalid_argument("List cannot be empty");
-    // }
-}
+// void ListOfAttributes::update_current()
+// {
+//     if (iter != vec.end())
+//     {
+//         current_attribute = *iter;
+//     }
+//     // else
+//     // {
+//     //     throw std::invalid_argument("List cannot be empty");
+//     // }
+// }
 
 void ListOfAttributes::next() noexcept
 {
@@ -42,7 +56,7 @@ void ListOfAttributes::next() noexcept
         {
             iter = vec.begin();
         }
-        update_current();
+        //update_current();
     }
 }
 
@@ -55,7 +69,7 @@ void ListOfAttributes::prev() noexcept
             iter = vec.end();
         }
         --iter;
-        update_current();
+        //update_current();
     }
 }
 

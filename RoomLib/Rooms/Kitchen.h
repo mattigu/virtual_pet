@@ -5,5 +5,5 @@ class Kitchen : public Room
 {
 public:
     Kitchen(const ListOfAttributes& a);
-    void use_special_method() override;
+    void use_special_method(Pet& pet) override;
 };

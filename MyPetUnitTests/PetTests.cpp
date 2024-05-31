@@ -317,10 +317,12 @@ namespace TestRoom
     list.add(b);
     list.add(m);
 
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40);
+    EXPECT_EQ(pet.get_hunger(), 10);
     Kitchen room(list);
-    room.use_special_method();
-    room.next();
-    EXPECT_EQ(room.get_attribute(), b);
+    //EXPECT_EQ(room.get_attribute(), a);
+    room.use_special_method(pet);
+    EXPECT_EQ(pet.get_hunger(), 20);
 }
 
 }

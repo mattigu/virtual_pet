@@ -277,6 +277,22 @@ TEST(TestListOfAttribute, NextAndPrev) {
     list.next();
     EXPECT_EQ(list.get_attribute(), b);
 }
+
+TEST(TestListOfAttribute, Remove) {
+    Attribute a("apple", 10);
+    ListOfAttributes list(a);
+    Attribute b("banana", 20);
+    Attribute m("mango", 30);
+    list.add(b);
+    list.add(m);
+    EXPECT_EQ(list.get_attribute(), a);
+    list.remove();
+    EXPECT_EQ(list.get_attribute(), b);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), m);
+    list.remove();
+    EXPECT_EQ(list.get_attribute(), b);
+}
 }
 
 namespace TestRoom

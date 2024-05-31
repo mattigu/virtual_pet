@@ -1,11 +1,6 @@
 #include "ListOfAttributesIterator.h"
 
 
-void ListOfAttributes::add(Attribute a)
-{
-    vec.push_back(a);
-}
-
 ListOfAttributes::ListOfAttributes()
 {}
 
@@ -14,7 +9,6 @@ ListOfAttributes::ListOfAttributes(Attribute a)
     vec.reserve(10);
     vec.push_back(a);
     iter = vec.begin();
-    //update_current();
 }
 
 
@@ -29,6 +23,22 @@ ListOfAttributes& ListOfAttributes::operator=(const ListOfAttributes& other) {
     return *this;
 }
 
+void ListOfAttributes::add(Attribute a)
+{
+    vec.push_back(a);
+}
+
+void ListOfAttributes::remove()
+//usuwam obiekt na któy teraz wskazuje iterator
+//TODOprzypadek gdy usunę wszystko
+{
+    vec.erase(iter);
+    if (iter == vec.end() and !vec.empty())
+    {
+        iter = vec.begin();
+    }
+}
+
 Attribute ListOfAttributes::get_attribute()
 {
     //return current_attribute;
@@ -39,18 +49,6 @@ Attribute ListOfAttributes::get_attribute()
 }
 
 
-// void ListOfAttributes::update_current()
-// {
-//     if (iter != vec.end())
-//     {
-//         current_attribute = *iter;
-//     }
-//     // else
-//     // {
-//     //     throw std::invalid_argument("List cannot be empty");
-//     // }
-// }
-
 void ListOfAttributes::next() noexcept
 {
     if (!vec.empty())
@@ -60,7 +58,6 @@ void ListOfAttributes::next() noexcept
         {
             iter = vec.begin();
         }
-        //update_current();
     }
 }
 
@@ -73,7 +70,6 @@ void ListOfAttributes::prev() noexcept
             iter = vec.end();
         }
         --iter;
-        //update_current();
     }
 }
 

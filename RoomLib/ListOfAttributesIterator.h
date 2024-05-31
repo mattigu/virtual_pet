@@ -7,9 +7,7 @@ class ListOfAttributes
 {
 private:
 	std::vector<Attribute> vec;
-	//Attribute current_attribute;
 	std::vector<Attribute>::iterator iter;
-	//void update_current();
 public:
 	//ListOfAttributes(const Attribute& a);
 	ListOfAttributes();
@@ -19,7 +17,7 @@ public:
 	void add(Attribute a);
 	void remove(); //usuwa current attribute, ponieważ zostanie on wykorzystany przez użytkownika
 					//do tego ładnie nadalby się iterator vectora i metoda erease
-	Attribute get_attribute(); //zwraca atrybut na który wskazuje aktualnie wskaźnik current
+	Attribute get_attribute(); //zwraca atrybut na który wskazuje iterator
 	void next() noexcept;
 	void prev()	noexcept;
 

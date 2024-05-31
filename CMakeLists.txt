@@ -35,6 +35,8 @@ set(PROJECT_SOURCES
    MyPetUnitTests/PetTests.cpp
    RoomLib/Attribute.cpp
    RoomLib/ListOfAttributes.cpp
+   RoomLib/Room.cpp
+   RoomLib/Rooms/Kitchen.cpp
 )
 
 # add_executable(app main.cpp ${PROJECT_SOURCES})

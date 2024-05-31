@@ -2,7 +2,7 @@
 
 /*
 zaimplementowany głupi 'iterator' !!!
-chciałabym to zrobić z iteratorem, ale mam błą przy dereferencji
+chciałabym to zrobić z iteratorem, ale mam błąd przy zwracaniu atrybutu przy dereferencji
 patrz: ListOfAttributesIterator.cpp
 */
 
@@ -12,7 +12,7 @@ void ListOfAttributes::add(Attribute a)
 }
 
 
-ListOfAttributes::ListOfAttributes(const Attribute& a)
+ListOfAttributes::ListOfAttributes(Attribute a)
 {
     vec.push_back(a);
     update_current();

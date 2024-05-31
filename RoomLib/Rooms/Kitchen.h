@@ -1,7 +1,9 @@
 #include <iostream>
-#include "Room.h"
+#include "../RoomLib/Room.h"
 
-class Kitchen
+class Kitchen : public Room
 {
-
+public:
+    Kitchen(const ListOfAttributes& a);
+    void use_special_method() override;
 };

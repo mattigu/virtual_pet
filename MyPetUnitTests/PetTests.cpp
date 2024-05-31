@@ -3,6 +3,8 @@
 #include "../RoomLib/Attribute.h"
 #include "../RoomLib/ListOfAttributes.h"
 //#include "../RoomLib/ListOfAttributesIterator.h"
+#include "../RoomLib/Room.h"
+#include "../RoomLib/Rooms/Kitchen.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -202,8 +204,8 @@ TEST(TestListOfAttribute, Next) {
     Attribute b("banana", 20);
     list.add(b);
     EXPECT_EQ(list.get_attribute(), a);
-    //list.next();
-    //EXPECT_EQ(list.get_attribute(), b);
+    list.next();
+    EXPECT_EQ(list.get_attribute(), b);
 }
 
 TEST(TestListOfAttribute, Previous) {
@@ -274,6 +276,35 @@ TEST(TestListOfAttribute, NextAndPrev) {
     EXPECT_EQ(list.get_attribute(), a);
     list.next();
     EXPECT_EQ(list.get_attribute(), b);
+}
+}
+
+namespace TestRoom
+{
+  TEST(TestRoom, Constructor) {
+    Attribute a("apple", 10);
+    Attribute b("banana", 20);
+    Attribute m("mango", 30);
+    ListOfAttributes list(a);
+    list.add(b);
+    list.add(m);
+
+    Kitchen room(list);
+    EXPECT_EQ(room.get_attribute(), a);
+}
+
+  TEST(TestRoom, Constructor2) {
+    Attribute a("apple", 10);
+    Attribute b("banana", 20);
+    Attribute m("mango", 30);
+    ListOfAttributes list(a);
+    list.add(b);
+    list.add(m);
+
+    Kitchen room(list);
+    room.use_special_method();
+    room.next();
+    EXPECT_EQ(room.get_attribute(), b);
 }
 
 }

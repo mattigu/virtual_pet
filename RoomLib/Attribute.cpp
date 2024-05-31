@@ -6,6 +6,8 @@ Attribute::Attribute(std::string name, int id) noexcept
     this->id = id;
 }
 
+Attribute::Attribute(){}
+
 Attribute::Attribute(const Attribute& a) noexcept
 {
     name = a.get_name();

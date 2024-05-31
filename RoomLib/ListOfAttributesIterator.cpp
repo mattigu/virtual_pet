@@ -11,6 +11,7 @@ ListOfAttributes::ListOfAttributes()
 
 ListOfAttributes::ListOfAttributes(Attribute a)
 {
+    vec.reserve(10);
     vec.push_back(a);
     iter = vec.begin();
     //update_current();
@@ -31,7 +32,10 @@ ListOfAttributes& ListOfAttributes::operator=(const ListOfAttributes& other) {
 Attribute ListOfAttributes::get_attribute()
 {
     //return current_attribute;
-    return *iter;
+    if (iter != vec.end())
+        return *iter;
+    else
+        throw std::invalid_argument("Out of range");
 }
 
 

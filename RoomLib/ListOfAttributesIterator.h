@@ -11,7 +11,6 @@ private:
 	std::vector<Attribute>::iterator iter;
 	//void update_current();
 public:
-	//ListOfAttributes(Attribute a); //nie może być pusta lista, może stworzę atrybut empty??
 	//ListOfAttributes(const Attribute& a);
 	ListOfAttributes();
 	ListOfAttributes(Attribute a);

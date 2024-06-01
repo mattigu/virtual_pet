@@ -103,7 +103,7 @@ void Game::load_from_json(std::string path)
 
     std::chrono::system_clock::time_point last_time_online{std::chrono::seconds{t_seconds}};
 
-    decrement_status(last_time_online);
+    update_status(last_time_online);
 
 }
 
@@ -127,7 +127,7 @@ std::vector<std::string> Game::save_files(std::string directory_path)
 }
 
 
-void Game::decrement_status(std::chrono::system_clock::time_point last_time_online)
+void Game::update_status(std::chrono::system_clock::time_point last_time_online)
 {
     //might take current action as argument to change weights(sleeping -> no decrease in being tired)
 
@@ -136,8 +136,22 @@ void Game::decrement_status(std::chrono::system_clock::time_point last_time_onli
     //some tickrate const
     long int time_away = seconds_passed(last_time_online);
     int ticks = time_away / TICKRATE;
+    std::cout << ticks;
 
-    //pet.decrease_status(ticks*weight)
+    pet.set_bored(-ticks);
+    pet.set_clean(-ticks);
+    pet.set_hunger(-ticks);
+
+
+    if (pet.get_sleeping() == true)
+    {
+        pet.set_energy(ticks);
+    }
+    else
+    {
+        pet.set_energy(-ticks);
+    }
+
 
 }
 

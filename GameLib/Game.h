@@ -20,7 +20,7 @@ private: //testing with pet only for now
 
     void save_to_json(std::string path);
     void load_from_json(std::string path);
-    void decrement_status(std::chrono::system_clock::time_point last_time_online);
+    void update_status(std::chrono::system_clock::time_point last_time_online);
     long int seconds_passed(std::chrono::system_clock::time_point t) const;
 
 public:

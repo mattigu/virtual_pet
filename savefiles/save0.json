@@ -6,10 +6,11 @@
         "hunger": 60,
         "money": 30,
         "name": "MyPet",
-        "points": 500
+        "points": 500,
+        "sleeping": 1
     },
     "time": {
-        "since_epoch": 1717236926,
+        "since_epoch": 1717242784,
         "t_unit": "seconds"
     }
 }

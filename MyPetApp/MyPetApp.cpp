@@ -11,15 +11,16 @@ int main()
 
     // choosing savefiles will look like this
     unsigned int idx = 0;
-    for(const auto i: Game::save_files("../savefiles"))
+    std::vector<std::string> save_files(Game::save_files());
+    for(const auto i: save_files)
     {
-        ++idx;
         std::cout << idx << ". " << i << std::endl;
+        ++idx;
     }
 
-    // chosen path will be "..dir/ + chosen savefile"
+    //pass chosen element from save_files vector directly into Game constructor"
 
-    Game a("../savefiles/save0.json");
+    Game a("save0");
 
 
 

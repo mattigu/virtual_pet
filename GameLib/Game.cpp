@@ -16,10 +16,21 @@ namespace nlohmann
 }
 
 
-Game::Game(std::string path)
+Game::Game(std::string name, bool new_game)
 {
+    std::string path = "../savefiles/" + name + ".json";
     this->save_path = path;
-    load_from_json(path); // load room and pets from save
+
+    if (new_game == false)
+    {
+        load_from_json(path); // load room and pets from save
+    }
+    else
+    {
+        //set pet name here(no constructor for that rn)
+        this->pet = Pet();
+    }
+
 }
 
 Game::~Game()
@@ -57,7 +68,6 @@ void Game::save_to_json(std::string path)
     else
     {
         o << std::setw(4) << j << std::endl;
-        //o.close(); apparently closing is done automatically
     }
 
 }
@@ -84,7 +94,8 @@ void Game::load_from_json(std::string path)
     int clean = j.at("Pet").at("clean");
     int money = j.at("Pet").at("money");
     int points = j.at("Pet").at("points");
-    bool sleeping = j.at("Pet").at("sleeping");
+    int sleeping = j.at("Pet").at("sleeping");
+    //json doens't save bools normally, but ints get's casted correctly by pet contructor anyway
 
 
     //might change so that this function returns a pet
@@ -110,7 +121,7 @@ std::vector<std::string> Game::save_files(std::string directory_path)
     {
         if(fs::is_regular_file(file))
         {
-            save_files.push_back(file.path().filename().string());
+            save_files.push_back(file.path().stem().string());
         }
     }
 

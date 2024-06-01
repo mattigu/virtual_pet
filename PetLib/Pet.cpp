@@ -101,6 +101,9 @@ void Pet::set_hunger(int food_points) noexcept
         hunger = std::max(0, hunger + food_points);
     else
         hunger = std::min(100, hunger + food_points);
+
+    // this also works
+    // hunger = std::max(0, std::min(hunger + food_points, 100));
 }
 
 void Pet::set_bored(int play_points) noexcept

@@ -38,8 +38,6 @@ Game::~Game()
     save_to_json(save_path);
 }
 
-
-    // needs to be checked outside if savefile exists so that it doesn't overwrite
 void Game::save_to_json(std::string path)
 {
     using json = nlohmann::json;
@@ -95,7 +93,7 @@ void Game::load_from_json(std::string path)
     int money = j.at("Pet").at("money");
     int points = j.at("Pet").at("points");
     int sleeping = j.at("Pet").at("sleeping");
-    //json doens't save bools normally, but ints get's casted correctly by pet contructor anyway
+    //json doens't save bools normally, but ints get casted correctly by pet's contructor anyway
 
 
     //might change so that this function returns a pet

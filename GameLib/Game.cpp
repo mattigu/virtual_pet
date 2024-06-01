@@ -42,7 +42,8 @@ void Game::save_to_json(std::string path)
             {"energy", pet.get_energy()},
             {"clean", pet.get_clean()},
             {"money", pet.get_money()},
-            {"points", pet.get_points()}
+            {"points", pet.get_points()},
+            {"sleeping", pet.get_sleeping()}
 
         }},
         {"time", time_point_now}
@@ -83,10 +84,11 @@ void Game::load_from_json(std::string path)
     int clean = j.at("Pet").at("clean");
     int money = j.at("Pet").at("money");
     int points = j.at("Pet").at("points");
+    bool sleeping = j.at("Pet").at("sleeping");
 
 
     //might change so that this function returns a pet
-    this->pet = Pet(name, money, points, hunger, bored, energy, clean);
+    this->pet = Pet(name, money, points, hunger, bored, energy, clean, sleeping);
 
     long int t_seconds = j.at("time").at("since_epoch");
 

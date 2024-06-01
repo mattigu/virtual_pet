@@ -13,8 +13,9 @@ private:
     int bored = 0; // 0 - very bored, 100 - not bored
     int energy = 0; // 0 - no energy, 100 - full of energy
     int clean = 0; // 0 - dirty, 100 - clean
+    bool sleeping = false;
 public:
-    Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean);
+    Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean, bool sleeping);
     Pet() = default;
     ~Pet() = default;
 
@@ -27,6 +28,7 @@ public:
     int get_bored() const noexcept;
     int get_energy() const noexcept;
     int get_clean() const noexcept;
+    int get_sleeping() const noexcept;
 
     void set_money(int money);
     void increase_points(int points) noexcept;
@@ -34,6 +36,7 @@ public:
     void set_bored(int play_points) noexcept;
     void set_energy(int sleep_points) noexcept;
     void set_clean(int clean_points) noexcept;
+    void set_sleeping(bool sleeping) noexcept;
 
 };
 

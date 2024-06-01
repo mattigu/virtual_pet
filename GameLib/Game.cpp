@@ -43,7 +43,7 @@ Pet Game::get_pet()
     return pet;
 }
 
-void Game::save_to_json(std::string path)
+void Game::save_to_json(std::string path) const noexcept
 {
     using json = nlohmann::json;
     auto time_point_now = std::chrono::system_clock::now();
@@ -75,7 +75,7 @@ void Game::save_to_json(std::string path)
 
 }
 
-void Game::load_from_json(std::string path)
+void Game::load_from_json(std::string path) noexcept
 {
     using json = nlohmann::json;
 
@@ -130,13 +130,16 @@ std::vector<std::string> Game::save_files(std::string directory_path)
     return save_files;
 }
 
-void Game::update_status(std::chrono::system_clock::time_point last_time_online)
+void Game::update_status(std::chrono::system_clock::time_point last_time_online) noexcept
 {
     //might take current action as argument to change weights(sleeping -> no decrease in being tired)
 
     //every tickrate seconds status gets updated
     long int time_away = seconds_passed(last_time_online);
     int ticks = time_away / TICKRATE;
+    if(ticks = 0) {return;}
+
+    this->last_updated_status = std::chrono::system_clock::now();
 
     pet.set_bored(-ticks);
     pet.set_clean(-ticks);
@@ -153,7 +156,7 @@ void Game::update_status(std::chrono::system_clock::time_point last_time_online)
 }
 
 
-long int Game::seconds_passed(std::chrono::system_clock::time_point start) const
+long int Game::seconds_passed(std::chrono::system_clock::time_point start) const noexcept
 {
     std::chrono::system_clock::time_point end;
 

@@ -16,23 +16,35 @@ namespace nlohmann
 }
 
 
-Game::Game()
+Game::Game(std::string path)
 {
-
+    this->save_path = path;
+    load_from_json(path); // load room and pets from save
 }
+
+Game::~Game()
+{
+    save_to_json(save_path);
+}
+
 
     // needs to be checked outside if savefile exists so that it doesn't overwrite
 void Game::save_to_json(std::string path)
 {
     using json = nlohmann::json;
-    auto time_point_now = std::chrono::high_resolution_clock::now();
-    // fill out later when getters are ready
+    auto time_point_now = std::chrono::system_clock::now();
+
     json j = {
         {"Pet", {
-            {"hunger", 31},
-            {"bored", 50}
+            {"name", pet.get_name()},
+            {"hunger", pet.get_hunger()},
+            {"bored", pet.get_bored()},
+            {"energy", pet.get_energy()},
+            {"clean", pet.get_clean()},
+            {"money", pet.get_money()},
+            {"points", pet.get_points()}
+
         }},
-        {"money", money},
         {"time", time_point_now}
 
     };
@@ -49,11 +61,10 @@ void Game::save_to_json(std::string path)
 
 }
 
-
 void Game::load_from_json(std::string path)
 {
     using json = nlohmann::json;
-    // this needs other classes to work obv
+
     std::ifstream f(path, std::ifstream::in);
 
     if (!f.is_open())
@@ -64,14 +75,25 @@ void Game::load_from_json(std::string path)
 
     json j;
     f >> j;
-    long int t_seconds = j.at("time").at("since_epoch"); // printing tests
+
+    std::string name = j.at("Pet").at("name");
+    int hunger = j.at("Pet").at("hunger");
+    int bored = j.at("Pet").at("bored");
+    int energy = j.at("Pet").at("energy");
+    int clean = j.at("Pet").at("clean");
+    int money = j.at("Pet").at("money");
+    int points = j.at("Pet").at("points");
+
+
+    //might change so that this function returns a pet
+    this->pet = Pet(name, money, points, hunger, bored, energy, clean);
+
+    long int t_seconds = j.at("time").at("since_epoch");
 
     std::chrono::system_clock::time_point last_time_online{std::chrono::seconds{t_seconds}};
 
     decrement_status(last_time_online);
 
-    //once setters are ready assign new values with the j.at as below
-    //std::cout << j.at("money");
 }
 
 
@@ -99,7 +121,7 @@ void Game::decrement_status(std::chrono::system_clock::time_point last_time_onli
     //might take current action as argument to change weights(sleeping -> no decrease in being tired)
 
 
-     // every tickrate seconds status gets updated
+    // every tickrate seconds status gets updated
     //some tickrate const
     long int time_away = seconds_passed(last_time_online);
     int ticks = time_away / TICKRATE;
@@ -109,9 +131,9 @@ void Game::decrement_status(std::chrono::system_clock::time_point last_time_onli
 }
 
 
-long int Game::seconds_passed(std::chrono::time_point<std::chrono::system_clock> start) const
+long int Game::seconds_passed(std::chrono::system_clock::time_point start) const
 {
-    std::chrono::time_point<std::chrono::system_clock> end;
+    std::chrono::system_clock::time_point end;
 
     end = std::chrono::system_clock::now();
     auto duration = std::chrono::duration_cast<std::chrono::seconds>(end-start);

@@ -8,16 +8,10 @@
 int main()
 {
     std::cout << "Hello World!\n";
-    Game a;
-
-    // unimportant tests
-    // a.save_to_json("../savefiles/save0.json");
-    a.load_from_json("../savefiles/save0.json");
-
 
     // choosing savefiles will look like this
     unsigned int idx = 0;
-    for(const auto i: a.save_files("../savefiles"))
+    for(const auto i: Game::save_files("../savefiles"))
     {
         ++idx;
         std::cout << idx << ". " << i << std::endl;
@@ -25,7 +19,11 @@ int main()
 
     // chosen path will be "..dir/ + chosen savefile"
 
+    Game a("../savefiles/save0.json");
 
+
+
+    return 0;
 
     //SDL2 ONLY BELOW
     bool quit = false;

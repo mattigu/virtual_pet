@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <stdexcept>
+#include <vector>
 
 class Pet
 {
@@ -29,6 +30,7 @@ public:
     int get_energy() const noexcept;
     int get_clean() const noexcept;
     int get_sleeping() const noexcept;
+    std::vector<int> get_status() const noexcept;
 
     void set_money(int money);
     void increase_points(int points) noexcept;

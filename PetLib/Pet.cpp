@@ -77,6 +77,12 @@ int Pet::get_sleeping() const noexcept
     return sleeping;
 }
 
+
+std::vector<int> Pet::get_status() const noexcept
+{
+    return std::vector<int>{hunger, bored, energy, clean};
+}
+
 void Pet::set_money(int money)
 {
     if (money > 0)

@@ -20,32 +20,101 @@ int main()
 
     //pass chosen element from save_files vector directly into Game constructor"
 
-    Game a("save0");
+    Game game("save0");
 
 
-
-    return 0;
 
     //SDL2 ONLY BELOW
+    int test = 0;
+
+
     bool quit = false;
     SDL_Event event;
 
     SDL_Init(SDL_INIT_VIDEO);
 
-    SDL_Window * screen = SDL_CreateWindow("My SDL Empty Window",
-        SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 640, 480, 0);
+
+    int SCREEN_WIDTH = 800;
+    int SCREEN_HEIGHT = 800;
+    SDL_Window * window = SDL_CreateWindow("My SDL Empty Window",
+        SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, 0);
+
+    SDL_Renderer * renderer = SDL_CreateRenderer(window, -1, 0);
+    SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
 
     while (!quit)
     {
-        SDL_WaitEvent(&event);
+        SDL_Delay(20);
+        SDL_PollEvent(&event);
 
         switch (event.type)
         {
             case SDL_QUIT:
                 quit = true;
                 break;
+            case SDL_KEYDOWN:
+                switch (event.key.keysym.sym)
+                {
+                case SDLK_LEFT:
+                    test++;
+                case SDLK_DOWN:
+                    test++;
+                }
         }
+
+        //swapping to texture
+        SDL_SetRenderTarget(renderer, texture);
+        SDL_RenderClear(renderer);
+
+
+
+
+    // DO THINGS HERE TO TEXTURE
+
+        // Draw status bars
+
+        //empty boxes
+        SDL_SetRenderDrawColor( renderer, 0x00, 0xFF, 0x00, 0xFF );
+        for (int i=0; i<4;++i)
+        {
+            SDL_Rect outlineRect = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16, SCREEN_WIDTH * 1/8, SCREEN_HEIGHT * 1/32 };
+            SDL_RenderDrawRect( renderer, &outlineRect );
+        }
+
+
+        std::vector<int> pet_status{game.get_pet().get_status()};
+
+        SDL_SetRenderDrawColor( renderer, 0xFF, 0x00, 0x00, 0xFF );
+        for (int i=0; i<4;++i)
+        {
+            SDL_Rect fill = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16,  (pet_status.at(i)/100) * SCREEN_WIDTH * 1/8, SCREEN_HEIGHT * 1/32 };
+            SDL_RenderFillRect( renderer, &fill );
+        }
+
+        // do text next
+
+
+
+
+    // DO THINGS ABOVE
+
+
+
+
+        //swapping to render and clearing it
+        SDL_SetRenderTarget(renderer, NULL);
+        SDL_SetRenderDrawColor( renderer, 0xFF, 0xFF, 0xFF, 0xFF );
+        SDL_RenderClear(renderer);
+
+        //writing the changes from texture to renderer
+        SDL_RenderCopy(renderer, texture, NULL, NULL);
+        SDL_RenderPresent( renderer );
+
+
     }
+    SDL_DestroyTexture(texture);
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
 
     SDL_Quit();
 

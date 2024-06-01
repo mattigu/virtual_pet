@@ -26,6 +26,7 @@ private: //testing with pet only for now
 public:
     Game(std::string name, bool new_game = false);
     ~Game();
+    Pet get_pet();
 
     static std::vector<std::string> save_files(std::string directory_path = "../savefiles");
 

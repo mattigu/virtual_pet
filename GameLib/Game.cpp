@@ -15,7 +15,6 @@ namespace nlohmann
     };
 }
 
-
 Game::Game(std::string name, bool new_game)
 {
     std::string path = "../savefiles/" + name + ".json";
@@ -36,6 +35,12 @@ Game::Game(std::string name, bool new_game)
 Game::~Game()
 {
     save_to_json(save_path);
+}
+
+
+Pet Game::get_pet()
+{
+    return pet;
 }
 
 void Game::save_to_json(std::string path)
@@ -107,7 +112,6 @@ void Game::load_from_json(std::string path)
 
 }
 
-
 std::vector<std::string> Game::save_files(std::string directory_path)
 {
     namespace fs = std::filesystem;
@@ -126,22 +130,17 @@ std::vector<std::string> Game::save_files(std::string directory_path)
     return save_files;
 }
 
-
 void Game::update_status(std::chrono::system_clock::time_point last_time_online)
 {
     //might take current action as argument to change weights(sleeping -> no decrease in being tired)
 
-
-    // every tickrate seconds status gets updated
-    //some tickrate const
+    //every tickrate seconds status gets updated
     long int time_away = seconds_passed(last_time_online);
     int ticks = time_away / TICKRATE;
-    std::cout << ticks;
 
     pet.set_bored(-ticks);
     pet.set_clean(-ticks);
     pet.set_hunger(-ticks);
-
 
     if (pet.get_sleeping() == true)
     {
@@ -151,8 +150,6 @@ void Game::update_status(std::chrono::system_clock::time_point last_time_online)
     {
         pet.set_energy(-ticks);
     }
-
-
 }
 
 

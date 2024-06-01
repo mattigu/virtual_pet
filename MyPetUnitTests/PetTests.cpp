@@ -60,21 +60,21 @@ TEST(TestConstructor, ConstructorIncorrectClean) {
 TEST(TestSetters, IncreaseMoney) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
   EXPECT_EQ(pet.get_money(), 50);
-  pet.increase_money(50);
+  pet.set_money(50);
   EXPECT_EQ(pet.get_money(), 100);
 }
 
 TEST(TestSetters, DecreaseMoney) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
   EXPECT_EQ(pet.get_money(), 50);
-  pet.decrease_money(50);
+  pet.set_money(-50);
   EXPECT_EQ(pet.get_money(), 0);
 }
 
 TEST(TestSetters, DecreaseMoneyIncorrectData) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
   EXPECT_EQ(pet.get_money(), 50);
-  EXPECT_THROW(pet.decrease_money(100), std::invalid_argument);
+  EXPECT_THROW(pet.set_money(-100), std::invalid_argument);
 }
 
 TEST(TestSetters, IncreasePoints) {
@@ -89,69 +89,73 @@ TEST(TestSetters, IncreasePoints) {
 TEST(TestSetters, IncreaseHunger) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
   EXPECT_EQ(pet.get_hunger(), 10);
-  pet.increase_hunger(50);
+  pet.set_hunger(50);
   EXPECT_EQ(pet.get_hunger(), 60);
-  pet.increase_hunger(50);
+  pet.set_hunger(50);
   EXPECT_EQ(pet.get_hunger(), 100);
+}
+
+TEST(TestSetters, DecreaseHunger) {
+  Pet pet("Cat", 50, 150, 50, 20, 30, 40);
+  EXPECT_EQ(pet.get_hunger(), 50);
+  pet.set_hunger(-40);
+  EXPECT_EQ(pet.get_hunger(), 10);
+  pet.set_hunger(-30);
+  EXPECT_EQ(pet.get_hunger(), 0);
 }
 
 TEST(TestSetters, IncreaseBored) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
   EXPECT_EQ(pet.get_bored(), 20);
-  pet.increase_bored(50);
+  pet.set_bored(50);
   EXPECT_EQ(pet.get_bored(), 70);
-  pet.increase_bored(50);
+  pet.set_bored(50);
   EXPECT_EQ(pet.get_bored(), 100);
+}
+
+TEST(TestSetters, DecreaseBored) {
+  Pet pet("Cat", 50, 150, 10, 40, 30, 40);
+  EXPECT_EQ(pet.get_bored(), 40);
+  pet.set_bored(-30);
+  EXPECT_EQ(pet.get_bored(), 10);
+  pet.set_bored(-20);
+  EXPECT_EQ(pet.get_bored(), 0);
 }
 
 TEST(TestSetters, IncreaseEnergy) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
   EXPECT_EQ(pet.get_energy(), 30);
-  pet.increase_energy(50);
+  pet.set_energy(50);
   EXPECT_EQ(pet.get_energy(), 80);
-  pet.increase_energy(50);
+  pet.set_energy(50);
   EXPECT_EQ(pet.get_energy(), 100);
+}
+
+TEST(TestSetters, DecreaseEnergy) {
+  Pet pet("Cat", 50, 150, 10, 20, 40, 40);
+  EXPECT_EQ(pet.get_energy(), 40);
+  pet.set_energy(-30);
+  EXPECT_EQ(pet.get_energy(), 10);
+  pet.set_energy(-20);
+  EXPECT_EQ(pet.get_energy(), 0);
 }
 
 TEST(TestSetters, IncreaseClean) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
   EXPECT_EQ(pet.get_clean(), 40);
-  pet.increase_clean(50);
+  pet.set_clean(50);
   EXPECT_EQ(pet.get_clean(), 90);
-  pet.increase_clean(50);
+  pet.set_clean(50);
   EXPECT_EQ(pet.get_clean(), 100);
 }
 
-TEST(TestSetters, DecreaseStatus) {
+TEST(TestSetters, DecreaseClean) {
   Pet pet("Cat", 50, 150, 10, 20, 30, 40);
-  pet.decrease_status(10);
-  EXPECT_EQ(pet.get_hunger(), 0);
-  EXPECT_EQ(pet.get_bored(), 10);
-  EXPECT_EQ(pet.get_energy(), 20);
-  EXPECT_EQ(pet.get_clean(), 30);
-  pet.decrease_status(10);
-  EXPECT_EQ(pet.get_hunger(), 0);
-  EXPECT_EQ(pet.get_bored(), 0);
-  EXPECT_EQ(pet.get_energy(), 10);
-  EXPECT_EQ(pet.get_clean(), 20);
-}
-
-TEST(TestSetters, DecreaseStatusExceptEnergy) {
-  Pet pet("Cat", 50, 150, 10, 20, 30, 40);
-  pet.decrease_status_except_energy(10);
-  EXPECT_EQ(pet.get_hunger(), 0);
-  EXPECT_EQ(pet.get_bored(), 10);
-  EXPECT_EQ(pet.get_energy(), 30);
-  EXPECT_EQ(pet.get_clean(), 30);
-}
-
-TEST(TestSetters, DecreaseStatusExceptBored) {
-  Pet pet("Cat", 50, 150, 10, 20, 30, 40);
-  pet.decrease_status_except_bored(10);
-  EXPECT_EQ(pet.get_hunger(), 0);
-  EXPECT_EQ(pet.get_bored(), 20);
-  EXPECT_EQ(pet.get_energy(), 20);
-  EXPECT_EQ(pet.get_clean(), 30);
+  EXPECT_EQ(pet.get_clean(), 40);
+  pet.set_clean(-30);
+  EXPECT_EQ(pet.get_clean(), 10);
+  pet.set_clean(-20);
+  EXPECT_EQ(pet.get_clean(), 0);
 }
 }
 

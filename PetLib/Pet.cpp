@@ -71,16 +71,16 @@ int Pet::get_clean() const noexcept
     return clean;
 }
 
-void Pet::increase_money(int money) noexcept
+void Pet::set_money(int money)
 {
-    this->money += money;
-}
-
-void Pet::decrease_money(int money)
-{
-    if (money > this->money)
-        throw std::invalid_argument("Money cannot be negative");
-    this->money -= money;
+    if (money > 0)
+        this->money += money;
+    else
+    {
+        if (-money > this->money)
+            throw std::invalid_argument("Money cannot be negative");
+        this->money += money;
+    }
 }
 
 void Pet::increase_points(int points) noexcept
@@ -89,44 +89,34 @@ void Pet::increase_points(int points) noexcept
     update_level();
 }
 
-void Pet::increase_hunger(int food_points) noexcept
+void Pet::set_hunger(int food_points) noexcept
 {
-    hunger = std::min(100, hunger + food_points);
+    if (food_points < 0)
+        hunger = std::max(0, hunger + food_points);
+    else
+        hunger = std::min(100, hunger + food_points);
 }
 
-void Pet::increase_bored(int game_points) noexcept
+void Pet::set_bored(int play_points) noexcept
 {
-    bored = std::min(100, bored + game_points);
+    if (play_points < 0)
+        bored = std::max(0, bored + play_points);
+    else
+        bored = std::min(100, bored + play_points);
 }
 
-void Pet::increase_energy(int sleep_points) noexcept
+void Pet::set_energy(int sleep_points) noexcept
 {
-    energy = std::min(100, energy + sleep_points);
+    if (sleep_points < 0)
+        energy = std::max(0, energy+ sleep_points);
+    else
+        energy = std::min(100, energy + sleep_points);
 }
 
-void Pet::increase_clean(int clean_points) noexcept
+void Pet::set_clean(int clean_points) noexcept
 {
-    clean = std::min(100, clean + clean_points);
-}
-
-void Pet::decrease_status(int points) noexcept
-{
-    hunger = std::max(0, hunger - points);
-    bored = std::max(0, bored - points);
-    energy = std::max(0, energy - points);
-    clean = std::max(0, clean - points);
-}
-
-void Pet::decrease_status_except_energy(int points) noexcept
-{
-    hunger = std::max(0, hunger - points);
-    bored = std::max(0, bored - points);
-    clean = std::max(0, clean - points);
-}
-
-void Pet::decrease_status_except_bored(int points) noexcept
-{
-    hunger = std::max(0, hunger - points);
-    energy = std::max(0, energy - points);
-    clean = std::max(0, clean - points);
+    if (clean_points < 0)
+        clean = std::max(0, clean + clean_points);
+    else
+        clean = std::min(100, clean + clean_points);
 }

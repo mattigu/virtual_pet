@@ -12,5 +12,5 @@ void Kitchen::use_special_method(Pet& pet)
     //zwiększ wskaźniki zwierzaka w zależności od atrybutu
     current_attribute = get_attribute();
     remove_attribute();
-    pet.increase_hunger(current_attribute.get_id());
+    pet.set_hunger(current_attribute.get_id());
 }

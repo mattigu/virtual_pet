@@ -4,6 +4,7 @@
 #include <iostream>
 #include <Game.h>
 #include <SDL.h>
+#include <SDL_ttf.h>
 
 int main()
 {
@@ -26,12 +27,16 @@ int main()
 
     //SDL2 ONLY BELOW
     int test = 0;
-
+    std::vector<std::string> status_names{"hunger","bored","energy","clean"};
 
     bool quit = false;
     SDL_Event event;
 
+
+    int TEXT_SIZE1 = 25;
+
     SDL_Init(SDL_INIT_VIDEO);
+    TTF_Init();
 
 
     int SCREEN_WIDTH = 800;
@@ -41,6 +46,13 @@ int main()
 
     SDL_Renderer * renderer = SDL_CreateRenderer(window, -1, 0);
     SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
+
+
+    //font stuff
+
+    TTF_Font * font = TTF_OpenFont("../fonts/comic_sans.ttf", 25);
+
+
 
     while (!quit)
     {
@@ -67,39 +79,43 @@ int main()
         SDL_RenderClear(renderer);
 
 
-
-
     // DO THINGS HERE TO TEXTURE
 
         // Draw status bars
 
-        //empty boxes
-        SDL_SetRenderDrawColor( renderer, 0x00, 0xFF, 0x00, 0xFF );
-        for (int i=0; i<4;++i)
+        std::vector<int> pet_status{game.get_pet().get_status()}; //calling this every frame is inefficient
+
+        for (int i=0; i<4;++i) // 4 boxes
         {
+            //render empty recangle B5E61D
+            SDL_SetRenderDrawColor( renderer, 0xB5, 0xE6, 0x1D, 0xFF );
             SDL_Rect outlineRect = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16, SCREEN_WIDTH * 1/8, SCREEN_HEIGHT * 1/32 };
             SDL_RenderDrawRect( renderer, &outlineRect );
-        }
 
+            //render text above rectangle
+            SDL_Color color = { 0, 0, 0 };
+            SDL_Surface * font_surface = TTF_RenderText_Solid(font, status_names.at(i).c_str(), color);
 
-        std::vector<int> pet_status{game.get_pet().get_status()};
+            SDL_Texture * font_texture = SDL_CreateTextureFromSurface(renderer, font_surface);
+            SDL_FreeSurface(font_surface);
 
-        SDL_SetRenderDrawColor( renderer, 0xFF, 0x00, 0x00, 0xFF );
-        for (int i=0; i<4;++i)
-        {
-            SDL_Rect fill = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16,  (pet_status.at(i)/100) * SCREEN_WIDTH * 1/8, SCREEN_HEIGHT * 1/32 };
+            int texW = 0;
+            int texH = 0;
+            SDL_QueryTexture(font_texture, NULL, NULL, &texW, &texH);
+
+            SDL_Rect text_rect = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 64, texW, texH};
+            SDL_RenderCopy(renderer, font_texture, NULL, &text_rect);
+            SDL_DestroyTexture(font_texture);
+
+            //fill rectangle to show status
+            SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
+            SDL_Rect fill = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16,  (pet_status.at(i)) * SCREEN_WIDTH * 1/800, SCREEN_HEIGHT * 1/32 };
             SDL_RenderFillRect( renderer, &fill );
         }
-
-        // do text next
-
 
 
 
     // DO THINGS ABOVE
-
-
-
 
         //swapping to render and clearing it
         SDL_SetRenderTarget(renderer, NULL);
@@ -112,10 +128,14 @@ int main()
 
 
     }
+
     SDL_DestroyTexture(texture);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+    TTF_CloseFont(font);
 
+
+    TTF_Quit();
     SDL_Quit();
 
     return 0;

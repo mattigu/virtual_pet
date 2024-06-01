@@ -23,6 +23,9 @@ FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download
 FetchContent_MakeAvailable(json)
 
 find_package(SDL2 REQUIRED)
+find_package(SDL2_ttf REQUIRED)
+
+
 include_directories(MyPetApp ${SDL2_INCLUDE_DIRS})
 
 include_directories(PetLib MyPetUnitTests GameLib)
@@ -45,6 +48,8 @@ add_executable(testGoogle MyPetUnitTests/PetTests.cpp ${PROJECT_SOURCES})
 target_link_libraries(testGoogle PUBLIC gtest_main)
 target_link_libraries(testGoogle PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES})
 
+
+
 add_executable(main MyPetApp/MyPetApp.cpp ${PROJECT_SOURCES})
 target_link_libraries(main PUBLIC gtest_main)
-target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES})
+target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES} SDL2_ttf::SDL2_ttf)

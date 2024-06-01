@@ -114,7 +114,6 @@ int main()
         }
 
 
-
     // DO THINGS ABOVE
 
         //swapping to render and clearing it
@@ -125,6 +124,10 @@ int main()
         //writing the changes from texture to renderer
         SDL_RenderCopy(renderer, texture, NULL, NULL);
         SDL_RenderPresent( renderer );
+
+
+        // Game updates
+        game.update_status(std::chrono::system_clock::now());
 
 
     }

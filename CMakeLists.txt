@@ -41,6 +41,7 @@ set(PROJECT_SOURCES
    RoomLib/Room.cpp
    RoomLib/Rooms/Kitchen.cpp
    RoomLib/Attributes/Food.cpp
+   RoomLib/Attributes/Clothes.cpp
 )
 
 # add_executable(app main.cpp ${PROJECT_SOURCES})

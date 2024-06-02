@@ -105,10 +105,10 @@ void Game::load_from_json(std::string path) noexcept
     this->pet = Pet(name, money, points, hunger, bored, energy, clean, sleeping);
 
     long int t_seconds = j.at("time").at("since_epoch");
+    // only sets this property when logging in, afterwards it gets set automatically in update status
+    this->last_updated_status = std::chrono::system_clock::time_point {std::chrono::seconds{t_seconds}};
 
-    std::chrono::system_clock::time_point last_time_online{std::chrono::seconds{t_seconds}};
-
-    update_status(last_time_online);
+    update_status();
 
 }
 
@@ -126,18 +126,15 @@ std::vector<std::string> Game::save_files(std::string directory_path)
             save_files.push_back(file.path().stem().string());
         }
     }
-
     return save_files;
 }
 
-void Game::update_status(std::chrono::system_clock::time_point last_time_online) noexcept
+void Game::update_status() noexcept
 {
-    //might take current action as argument to change weights(sleeping -> no decrease in being tired)
 
-    //every tickrate seconds status gets updated
-    long int time_away = seconds_passed(last_time_online);
+    long int time_away = seconds_passed(last_updated_status);
     int ticks = time_away / TICKRATE;
-    if(ticks = 0) {return;}
+    if(ticks == 0) {return;}     //every tickrate seconds status gets updated
 
     this->last_updated_status = std::chrono::system_clock::now();
 

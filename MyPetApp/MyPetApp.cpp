@@ -82,8 +82,7 @@ int main()
     // DO THINGS HERE TO TEXTURE
 
         // Draw status bars
-
-        std::vector<int> pet_status{game.get_pet().get_status()}; //calling this every frame is inefficient
+        std::vector<int> pet_status{game.get_pet().get_status()};
 
         for (int i=0; i<4;++i) // 4 boxes
         {
@@ -127,7 +126,7 @@ int main()
 
 
         // Game updates
-        game.update_status(std::chrono::system_clock::now());
+        game.update_status();
 
 
     }

@@ -5,6 +5,7 @@
 #include "../RoomLib/ListOfAttributesIterator.h"
 #include "../RoomLib/Room.h"
 #include "../RoomLib/Rooms/Kitchen.h"
+#include "../RoomLib/Attributes/Food.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -170,26 +171,29 @@ TEST(TestSetters, SetSleeping) {
 
 namespace TestAttribute{
 TEST(TestAttribute, Constructor) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     EXPECT_EQ(a.get_name(), "apple");
     EXPECT_EQ(a.get_id(), 10);
+    EXPECT_EQ(a.get_path(), "path");
+    EXPECT_EQ(a.get_price(), 20);
+
 }
 
 TEST(TestAttribute, OperatorEqaulTrue) {
-    Attribute a("apple", 10);
-    Attribute b("apple", 10);
+    Attribute a("apple", 10, "path", 20);
+    Attribute b("apple", 10, "path", 20);
     EXPECT_EQ (a==b, true);
 }
 
 TEST(TestAttribute, OperatorEqaulFalse) {
-    Attribute a("apple", 10);
-    Attribute b("banana", 11);
+    Attribute a("apple", 10, "path", 20);
+    Attribute b("apple", 11, "path", 20);
     EXPECT_EQ(a==b, false);
 }
 
 TEST(TestAttribute, Assign) {
-    Attribute a("apple", 10);
-    Attribute b("banana", 11);
+    Attribute a("apple", 10, "path", 20);
+    Attribute b("apple", 11, "path", 20);
     b = a;
     EXPECT_EQ(a==b, true);
 }
@@ -197,24 +201,24 @@ TEST(TestAttribute, Assign) {
 
 namespace TestListOfAttributes{
 TEST(TestListOfAttribute, Constructor) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
     EXPECT_EQ(list.get_attribute(), a);
     EXPECT_EQ(list.size(), 1);
 }
 
 TEST(TestListOfAttribute, AddFirstElement) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
-    Attribute b("banana", 20);
+    Attribute b("banana", 20, "path", 30);
     list.add(b);
     EXPECT_EQ(list.size(), 2);
 }
 
 TEST(TestListOfAttribute, Next) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
-    Attribute b("banana", 20);
+    Attribute b("banana", 20, "path", 30);
     list.add(b);
     EXPECT_EQ(list.get_attribute(), a);
     list.next();
@@ -222,9 +226,9 @@ TEST(TestListOfAttribute, Next) {
 }
 
 TEST(TestListOfAttribute, Previous) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
-    Attribute b("banana", 20);
+    Attribute b("banana", 20, "path", 30);
     list.add(b);
     EXPECT_EQ(list.get_attribute(), a);
     list.prev();
@@ -232,10 +236,10 @@ TEST(TestListOfAttribute, Previous) {
 }
 
 TEST(TestListOfAttribute, NextThroughAllList) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
-    Attribute b("banana", 20);
-    Attribute m("mango", 30);
+    Attribute b("banana", 20, "path", 30);
+    Attribute m("mango", 30, "path", 40 );
     list.add(b);
     list.add(m);
     EXPECT_EQ(list.get_attribute(), a);
@@ -252,10 +256,10 @@ TEST(TestListOfAttribute, NextThroughAllList) {
 }
 
 TEST(TestListOfAttribute, PreviousThroughAllList) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
-    Attribute b("banana", 20);
-    Attribute m("mango", 30);
+    Attribute b("banana", 20, "path", 30);
+    Attribute m("mango", 30, "path", 40 );
     list.add(b);
     list.add(m);
     EXPECT_EQ(list.get_attribute(), a);
@@ -272,10 +276,10 @@ TEST(TestListOfAttribute, PreviousThroughAllList) {
 }
 
 TEST(TestListOfAttribute, NextAndPrev) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
-    Attribute b("banana", 20);
-    Attribute m("mango", 30);
+    Attribute b("banana", 20, "path", 30);
+    Attribute m("mango", 30, "path", 40 );
     list.add(b);
     list.add(m);
     EXPECT_EQ(list.get_attribute(), a);
@@ -292,10 +296,10 @@ TEST(TestListOfAttribute, NextAndPrev) {
 }
 
 TEST(TestListOfAttribute, Remove) {
-    Attribute a("apple", 10);
+    Attribute a("apple", 10, "path", 20);
     ListOfAttributes list(a);
-    Attribute b("banana", 20);
-    Attribute m("mango", 30);
+    Attribute b("banana", 20, "path", 30);
+    Attribute m("mango", 30, "path", 40 );
     list.add(b);
     list.add(m);
     EXPECT_EQ(list.get_attribute(), a);
@@ -308,12 +312,43 @@ TEST(TestListOfAttribute, Remove) {
 }
 }
 
+namespace TestFood{
+TEST(TestFood, Constructor) {
+    Food a("apple", 10, "path", 20, 30);
+    EXPECT_EQ(a.get_name(), "apple");
+    EXPECT_EQ(a.get_id(), 10);
+    EXPECT_EQ(a.get_path(), "path");
+    EXPECT_EQ(a.get_price(), 20);
+    EXPECT_EQ(a.get_points(), 30);
+
+}
+
+TEST(TestFood, OperatorEqaulTrue) {
+    Food a("apple", 10, "path", 20, 30);
+    Food b("apple", 10, "path", 20, 30);
+    EXPECT_EQ (a==b, true);
+}
+
+TEST(TestAttribute, OperatorEqaulFalse) {
+    Food a("apple", 10, "path", 20, 30);
+    Food b("banana", 11, "path", 20, 40);
+    EXPECT_EQ(a==b, false);
+}
+
+TEST(TestAttribute, Assign) {
+    Food a("apple", 10, "path", 20, 30);
+    Food b("banana", 11, "path", 20, 40);
+    b = a;
+    EXPECT_EQ(a==b, true);
+}
+}
+
 namespace TestRoom
 {
   TEST(TestRoom, Constructor) {
-    Attribute a("apple", 10);
-    Attribute b("banana", 20);
-    Attribute m("mango", 30);
+    Attribute a("apple", 10, "path", 20);
+    Attribute b("banana", 20, "path", 30);
+    Attribute m("mango", 30, "path", 40 );
     ListOfAttributes list(a);
     list.add(b);
     list.add(m);
@@ -323,9 +358,9 @@ namespace TestRoom
 }
 
   TEST(TestRoom, Constructor2) {
-    Attribute a("apple", 10);
-    Attribute b("banana", 20);
-    Attribute m("mango", 30);
+    Attribute a("apple", 10, "path", 20);
+    Attribute b("banana", 20, "path", 30);
+    Attribute m("mango", 30, "path", 40 );
     ListOfAttributes list(a);
     list.add(b);
     list.add(m);

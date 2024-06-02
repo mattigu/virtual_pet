@@ -22,5 +22,4 @@ public:
 
     bool operator == (const Attribute& a) const noexcept;
 
-
 };

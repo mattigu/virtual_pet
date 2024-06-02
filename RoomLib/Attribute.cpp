@@ -14,6 +14,8 @@ Attribute::Attribute(const Attribute& a) noexcept
 {
     name = a.get_name();
     id = a.get_id();
+    path = a.get_path();
+    price = a.get_price();
 }
 
 std::string Attribute:: get_name() const noexcept
@@ -41,11 +43,13 @@ Attribute& Attribute::operator=(const Attribute& other)
         if (this != &other) {
             name = other.get_name();
             id = other.get_id();
+            path = other.get_path();
+            price = other.get_price();
         }
         return *this;
 }
 
 bool Attribute::operator == (const Attribute& a) const noexcept
 {
-    return id == a.get_id() && name == a.get_name();
+    return id == a.get_id() && name == a.get_name() && path == a.get_path() && price == a.get_price();
 }

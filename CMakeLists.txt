@@ -40,6 +40,7 @@ set(PROJECT_SOURCES
    RoomLib/ListOfAttributesIterator.cpp
    RoomLib/Room.cpp
    RoomLib/Rooms/Kitchen.cpp
+   RoomLib/Attributes/Food.cpp
 )
 
 # add_executable(app main.cpp ${PROJECT_SOURCES})

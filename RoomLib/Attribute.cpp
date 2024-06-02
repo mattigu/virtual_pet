@@ -1,9 +1,11 @@
 #include "Attribute.h"
 
-Attribute::Attribute(std::string name, int id) noexcept
+Attribute::Attribute(std::string name, int id, std::string path, int price) noexcept
 {
     this->name = name;
     this->id = id;
+    this->path = path;
+    this->price = price;
 }
 
 Attribute::Attribute(){}
@@ -22,6 +24,16 @@ std::string Attribute:: get_name() const noexcept
 int Attribute:: get_id() const noexcept
 {
     return id;
+}
+
+std::string Attribute:: get_path() const noexcept
+{
+    return path;
+}
+
+int Attribute:: get_price() const noexcept
+{
+    return price;
 }
 
 Attribute& Attribute::operator=(const Attribute& other)

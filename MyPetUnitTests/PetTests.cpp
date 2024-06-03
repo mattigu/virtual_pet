@@ -7,6 +7,7 @@
 #include "../RoomLib/Rooms/Kitchen.h"
 #include "../RoomLib/Attributes/Food.h"
 #include "../RoomLib/Attributes/Clothes.h"
+// #include "../GameLib//Game.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -404,5 +405,13 @@ namespace TestRoom
     room.use_special_method(pet);
     EXPECT_EQ(pet.get_hunger(), 20);
 }
+}
+
+namespace TestGame{
+
+  TEST(TestGame, next_room_general)
+  {
+    //placeholder room breaks build currently, since there are 2 copies
+  }
 
 }

@@ -60,7 +60,15 @@ void Game::save_to_json(std::string path) const noexcept
             {"sleeping", pet.get_sleeping()}
 
         }},
-        {"time", time_point_now}
+        {"time", time_point_now},
+        {"Rooms", { //placeholder
+            {"Kitchen", "blablabla"},
+            {"Bathroom", "blablabla"},
+            {"Bedroom", "blablabla"},
+            {"Playroom", "blablabla"}
+
+        }}
+
 
     };
     std::ofstream o(path);
@@ -160,4 +168,25 @@ long int Game::seconds_passed(std::chrono::system_clock::time_point start) const
     end = std::chrono::system_clock::now();
     auto duration = std::chrono::duration_cast<std::chrono::seconds>(end-start);
     return duration.count();
+}
+
+Room Game::get_current_room() const noexcept
+{
+    return *current_room;
+}
+
+void Game::next_room()
+{
+    if(++current_room==rooms.end())
+    {
+        current_room = rooms.begin();
+    }
+}
+
+void Game::prev_room()
+{
+    if(current_room-- ==rooms.begin())
+    {
+        current_room = rooms.end() - 1;
+    }
 }

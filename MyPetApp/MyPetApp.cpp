@@ -23,8 +23,6 @@ int main()
 
     Game game("save0");
 
-
-
     //SDL2 ONLY BELOW
     int test = 0;
     std::vector<std::string> status_names{"hunger","bored","energy","clean"};
@@ -68,9 +66,9 @@ int main()
                 switch (event.key.keysym.sym)
                 {
                 case SDLK_LEFT:
-                    test++;
+                    game.prev_room();
                 case SDLK_DOWN:
-                    test++;
+                    game.next_room();
                 }
         }
 

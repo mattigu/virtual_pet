@@ -1,23 +1,34 @@
 #pragma once
 #include "../PetLib/Pet.h"
-#include "../RoomLib/Room.h"
+// #include "../RoomLib/Room.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
 #include <fstream>
 #include <filesystem>
 #include <chrono>
 #include <vector>
+#include <array>
 
-
+struct Room
+    {
+        Room(std::string name)
+        {
+            this->name = name;
+        }
+        std::string name;
+    };
 
 class Game
 {
-private: //testing with pet only for now
+private:
     Pet pet;
-    // rooms in the future
-    const unsigned int TICKRATE = 10; //seconds
+    std::array<Room, 4> rooms{Room("Bedroom"), Room("Bathroom"), Room("Kitchen"), Room("Playroom")};
+    std::array<Room, 4>::iterator current_room = rooms.begin();
+
+    const unsigned int TICKRATE = 60; //seconds
     std::string save_path;
     std::chrono::system_clock::time_point last_updated_status;
+
 
     void save_to_json(std::string path) const noexcept;
     void load_from_json(std::string path) noexcept;
@@ -29,6 +40,10 @@ public:
     ~Game();
     Pet get_pet();
     void update_status() noexcept;
+    void next_room();
+    void prev_room();
+
+    Room get_current_room() const noexcept;
 
     static std::vector<std::string> save_files(std::string directory_path = "../savefiles");
 

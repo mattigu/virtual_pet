@@ -26,6 +26,7 @@ int main()
 
     //CONST MIGHT MOVE TO CLASS
     std::string room_images_dir = "../images/rooms/";
+    std::string pet_images_dir = "../images/pet/";
 
     //SDL2 ONLY BELOW
     int test = 0;
@@ -51,8 +52,18 @@ int main()
 
 
     //font stuff
-
     TTF_Font * font = TTF_OpenFont("../fonts/comic_sans.ttf", 25);
+
+    //Pet stuff
+    std::string pet_im_path = pet_images_dir + "pet.bmp";
+    SDL_Surface * pet_im = SDL_LoadBMP(pet_im_path.c_str());
+
+    //hopefully ignores white colour in parenthesis
+    SDL_SetColorKey( pet_im, SDL_TRUE, SDL_MapRGB( pet_im->format, 0xFF, 0xFF, 0xFF ) );
+    SDL_Texture * pet_texture = SDL_CreateTextureFromSurface(renderer, pet_im);
+    SDL_FreeSurface(pet_im);
+
+    SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, SCREEN_WIDTH / 3, SCREEN_HEIGHT / 2};
 
 
 
@@ -98,6 +109,8 @@ int main()
         SDL_RenderCopy(renderer, room_texture, NULL, &room_rect);
         SDL_DestroyTexture(room_texture);
 
+        // Draw pet
+        SDL_RenderCopy(renderer, pet_texture, NULL, &pet_rect);
 
 
         // Draw status bars
@@ -131,6 +144,33 @@ int main()
             SDL_RenderFillRect( renderer, &fill );
         }
 
+    // Draw money/level
+        SDL_Color level_text_colour = { 0, 0, 0 };
+
+        int texW2 = 0;
+        int texH2 = 0;
+
+        std::string level_text = "level: " + std::to_string(game.get_pet().get_level());
+        SDL_Surface * level_text_surf = TTF_RenderText_Solid(font, level_text.c_str(), level_text_colour);
+        SDL_Texture * level_text_texture = SDL_CreateTextureFromSurface(renderer, level_text_surf);
+        SDL_QueryTexture(level_text_texture, NULL, NULL, &texW2, &texH2);
+        SDL_Rect level = {SCREEN_WIDTH /6, SCREEN_HEIGHT * 15/16, texW2, texH2};
+
+        std::string money_text = "money: " + std::to_string(game.get_pet().get_money());
+        SDL_Surface * money_text_surf = TTF_RenderText_Solid(font, money_text.c_str(), level_text_colour);
+        SDL_Texture * money_text_texture = SDL_CreateTextureFromSurface(renderer, money_text_surf);
+        SDL_QueryTexture(level_text_texture, NULL, NULL, &texW2, &texH2);
+        SDL_Rect money = {SCREEN_WIDTH * 1/32, SCREEN_HEIGHT * 15/16, texW2, texH2};
+
+        //destroy
+        SDL_FreeSurface(level_text_surf);
+        SDL_FreeSurface(money_text_surf);
+
+        SDL_RenderCopy(renderer, level_text_texture, NULL, &level);
+        SDL_RenderCopy(renderer, money_text_texture, NULL, &money);
+
+        SDL_DestroyTexture(level_text_texture);
+        SDL_DestroyTexture(money_text_texture);
 
     // DO THINGS ABOVE
 

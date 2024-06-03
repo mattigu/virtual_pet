@@ -23,6 +23,10 @@ int main()
 
     Game game("save0");
 
+
+    //CONST MIGHT MOVE TO CLASS
+    std::string room_images_dir = "../images/rooms/";
+
     //SDL2 ONLY BELOW
     int test = 0;
     std::vector<std::string> status_names{"hunger","bored","energy","clean"};
@@ -67,8 +71,10 @@ int main()
                 {
                 case SDLK_LEFT:
                     game.prev_room();
-                case SDLK_DOWN:
+                    break;
+                case SDLK_RIGHT:
                     game.next_room();
+                    break;
                 }
         }
 
@@ -78,6 +84,21 @@ int main()
 
 
     // DO THINGS HERE TO TEXTURE
+
+        // Draw room background
+
+        // very inefficient change once it works
+        //needs a data struct that changes already preloaded textures like rooms
+        std::string room_im_path = room_images_dir+game.get_current_room().name+".bmp";
+        SDL_Surface * room_im = SDL_LoadBMP(room_im_path.c_str());
+        SDL_Texture * room_texture = SDL_CreateTextureFromSurface(renderer, room_im);
+        SDL_FreeSurface(room_im);
+
+        SDL_Rect room_rect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
+        SDL_RenderCopy(renderer, room_texture, NULL, &room_rect);
+        SDL_DestroyTexture(room_texture);
+
+
 
         // Draw status bars
         std::vector<int> pet_status{game.get_pet().get_status()};

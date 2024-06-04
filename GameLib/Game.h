@@ -27,7 +27,7 @@ private:
     std::array<Room, 4> rooms{Room("Bedroom"), Room("Bathroom"), Room("Kitchen"), Room("Playroom")};
     std::array<Room, 4>::iterator current_room = rooms.begin();
 
-    const unsigned int TICKRATE = 60; //seconds
+    unsigned int TICKRATE = 1; //seconds
     std::string save_path;
     std::chrono::system_clock::time_point last_updated_status;
 
@@ -47,6 +47,7 @@ public:
     void prev_room();
 
     Room get_current_room() const noexcept;
+    void use_item();
 
     static std::vector<std::string> save_files(std::string directory_path = "../savefiles");
 

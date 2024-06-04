@@ -34,6 +34,7 @@ set(PROJECT_SOURCES
    PetLib/Pet.cpp
    #PetLib/Pet.h
    GameLib/Game.cpp
+   GameLib/SDL_Game.cpp
    #GameLib/Game.h
    MyPetUnitTests/PetTests.cpp
    RoomLib/Attribute.cpp
@@ -42,6 +43,7 @@ set(PROJECT_SOURCES
    RoomLib/Rooms/Kitchen.cpp
    RoomLib/Attributes/Food.cpp
    RoomLib/Attributes/Clothes.cpp
+
 )
 
 # add_executable(app main.cpp ${PROJECT_SOURCES})

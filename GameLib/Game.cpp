@@ -170,6 +170,12 @@ long int Game::seconds_passed(std::chrono::system_clock::time_point start) const
     return duration.count();
 }
 
+void Game::use_item()
+{
+    //*current_room.use_item(pet);
+}
+
+
 Room Game::get_current_room() const noexcept
 {
     return *current_room;

@@ -24,11 +24,11 @@ int main()
     Game game("save0");
 
 
-    //CONST MIGHT MOVE TO CLASS
+//CONST MIGHT MOVE TO CLASS
     std::string room_images_dir = "../images/rooms/";
     std::string pet_images_dir = "../images/pet/";
 
-    //SDL2 ONLY BELOW
+//SDL2 ONLY BELOW
     int test = 0;
     std::vector<std::string> status_names{"hunger","bored","energy","clean"};
 
@@ -51,10 +51,10 @@ int main()
     SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
 
 
-    //font stuff
+//font stuff
     TTF_Font * font = TTF_OpenFont("../fonts/comic_sans.ttf", 25);
 
-    //Pet stuff
+//Pet stuff
     std::string pet_im_path = pet_images_dir + "pet.bmp";
     SDL_Surface * pet_im = SDL_LoadBMP(pet_im_path.c_str());
 
@@ -65,11 +65,18 @@ int main()
 
     SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, SCREEN_WIDTH / 3, SCREEN_HEIGHT / 2};
 
-
+//Inventory drag and drop
+    SDL_Rect * selectedRect = NULL;
+    bool leftMouseButtonDown = false;
+    bool inventory_open = false;
+    SDL_Point mousePos;
+    SDL_Point clickOffset;
+    auto current_inv = game.get_current_room().inventory;
+    std::vector<SDL_Rect*> inv_rectangles;
 
     while (!quit)
     {
-        SDL_Delay(20);
+        SDL_Delay(1);
         SDL_PollEvent(&event);
 
         switch (event.type)
@@ -82,11 +89,71 @@ int main()
                 {
                 case SDLK_LEFT:
                     game.prev_room();
+                    inventory_open = false;
+                    current_inv = game.get_current_room().inventory;
                     break;
                 case SDLK_RIGHT:
                     game.next_room();
+                    inventory_open = false;
+                    current_inv = game.get_current_room().inventory;
+                    break;
+                case SDLK_i:
+                    if(inventory_open == false)
+                    {
+                        SDL_Rect* inv_test;
+                        inv_test = new SDL_Rect;
+                        inv_test->x =100;
+                        inv_test->y =100;
+                        inv_test->w =100;
+                        inv_test->h =100;
+                        // SDL_Rect inv_test = {0,0,100,100};
+                        inv_rectangles.push_back(inv_test);
+                    }
+                    else
+                    {
+                        inv_rectangles.clear();
+
+                    }
+                    inventory_open = !inventory_open;
                     break;
                 }
+            case SDL_MOUSEBUTTONUP: // when mouse button is up reset selected rectangle
+                if (leftMouseButtonDown && event.button.button == SDL_BUTTON_LEFT)
+                {
+                    leftMouseButtonDown = false;
+                    selectedRect = NULL;
+                }
+                break;
+
+
+            case SDL_MOUSEBUTTONDOWN:
+                if (!leftMouseButtonDown && event.button.button == SDL_BUTTON_LEFT)
+                {
+                    leftMouseButtonDown = true;
+
+                    for (auto rect : inv_rectangles)
+                    {
+                        if (SDL_PointInRect(&mousePos, rect))
+                        {
+                            selectedRect = rect;
+                            clickOffset.x = mousePos.x - rect->x;
+                            clickOffset.y = mousePos.y - rect->y;
+
+                            break;
+                        }
+                    }
+                }
+                break;
+            case SDL_MOUSEMOTION:
+                mousePos = { event.motion.x, event.motion.y };
+
+                if (leftMouseButtonDown && selectedRect != NULL)
+                {
+                    selectedRect->x = mousePos.x - clickOffset.x;
+                    selectedRect->y = mousePos.y - clickOffset.y;
+                }
+
+                break;
         }
 
         //swapping to texture
@@ -94,7 +161,7 @@ int main()
         SDL_RenderClear(renderer);
 
 
-    // DO THINGS HERE TO TEXTURE
+// DO THINGS HERE TO TEXTURE
 
         // Draw room background
 
@@ -115,6 +182,7 @@ int main()
 
         // Draw status bars
         std::vector<int> pet_status{game.get_pet().get_status()};
+
 
         for (int i=0; i<4;++i) // 4 boxes
         {
@@ -172,7 +240,22 @@ int main()
         SDL_DestroyTexture(level_text_texture);
         SDL_DestroyTexture(money_text_texture);
 
-    // DO THINGS ABOVE
+    //draw inventory
+        if(inventory_open == true)
+        {
+            for (auto const& rect : inv_rectangles)
+            {
+                if (rect == selectedRect)
+                    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+                else
+                    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+
+                SDL_RenderFillRect(renderer, rect);
+
+            }
+        }
+
+// DO THINGS ABOVE
 
         //swapping to render and clearing it
         SDL_SetRenderTarget(renderer, NULL);
@@ -189,6 +272,8 @@ int main()
 
 
     }
+// Destroy pet
+    SDL_DestroyTexture(pet_texture);
 
     SDL_DestroyTexture(texture);
     SDL_DestroyRenderer(renderer);

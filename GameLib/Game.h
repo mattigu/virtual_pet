@@ -11,11 +11,13 @@
 
 struct Room
     {
-        Room(std::string name)
+        Room(std::string name, std::vector<std::string> inventory= {"jajo", "chleb"})
         {
             this->name = name;
+            this->inventory = inventory;
         }
         std::string name;
+        std::vector<std::string> inventory;
     };
 
 class Game

@@ -5,7 +5,7 @@ Kitchen:: Kitchen(const ListOfAttributes& a) : Room(a)
     name = "Kitchen";
 }
 
-void Kitchen::use_special_method(Pet& pet)
+void Kitchen::use_attribute(Pet& pet)
 {
     //pobierz attribute
     //usuń attribute z listy

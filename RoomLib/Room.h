@@ -14,7 +14,7 @@ protected:
 public:
     Room(const ListOfAttributes& a);
     ~Room() = default;
-    virtual void use_special_method(Pet& pet) = 0;
+    virtual void use_attribute(Pet& pet) = 0;
     Attribute get_attribute(); //->metoda z listOfAttributes
     void remove_attribute();
     void next(); // przesuwa wskaźnik current attribute

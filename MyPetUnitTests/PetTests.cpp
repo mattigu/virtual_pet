@@ -377,9 +377,9 @@ TEST(TestClothes, Assign) {
 }
 }
 
-namespace TestRoom
+namespace TestKitchen
 {
-  TEST(TestRoom, Constructor) {
+  TEST(TestKitchen, Constructor) {
     Attribute a("apple", 10, "path", 20);
     Attribute b("banana", 20, "path", 30);
     Attribute m("mango", 30, "path", 40 );
@@ -391,7 +391,7 @@ namespace TestRoom
     EXPECT_EQ(room.get_attribute(), a);
 }
 
-  TEST(TestRoom, Constructor2) {
+  TEST(TestKitchen, Constructor2) {
     Attribute a("apple", 10, "path", 20);
     Attribute b("banana", 20, "path", 30);
     Attribute m("mango", 30, "path", 40 );

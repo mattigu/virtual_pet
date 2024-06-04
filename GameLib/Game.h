@@ -23,7 +23,7 @@ struct Room
 class Game
 {
 private:
-    Pet pet;
+
     std::array<Room, 4> rooms{Room("Bedroom"), Room("Bathroom"), Room("Kitchen"), Room("Playroom")};
     std::array<Room, 4>::iterator current_room = rooms.begin();
 
@@ -38,6 +38,7 @@ private:
     long int seconds_passed(std::chrono::system_clock::time_point t) const noexcept;
 
 public:
+    Pet pet;
     Game(std::string name, bool new_game = false);
     ~Game();
     Pet get_pet();

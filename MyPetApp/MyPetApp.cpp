@@ -6,6 +6,16 @@
 #include <SDL.h>
 #include <SDL_ttf.h>
 
+void clear_vector(std::vector<SDL_Rect*>& inv_rectangles)
+{
+    for (auto i : inv_rectangles)
+    {
+        delete i;
+    }
+    inv_rectangles.clear();
+}
+
+
 int main()
 {
     std::cout << "Hello World!\n";
@@ -65,6 +75,7 @@ int main()
 
     SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, SCREEN_WIDTH / 3, SCREEN_HEIGHT / 2};
 
+
 //Inventory drag and drop
     SDL_Rect * selectedRect = NULL;
     bool leftMouseButtonDown = false;
@@ -73,10 +84,11 @@ int main()
     SDL_Point clickOffset;
     auto current_inv = game.get_current_room().inventory;
     std::vector<SDL_Rect*> inv_rectangles;
+    SDL_bool item_pet_collision = SDL_FALSE;
 
     while (!quit)
     {
-        SDL_Delay(1);
+        SDL_Delay(2);
         SDL_PollEvent(&event);
 
         switch (event.type)
@@ -90,28 +102,34 @@ int main()
                 case SDLK_LEFT:
                     game.prev_room();
                     inventory_open = false;
+                    clear_vector(inv_rectangles);
                     current_inv = game.get_current_room().inventory;
+
                     break;
                 case SDLK_RIGHT:
                     game.next_room();
                     inventory_open = false;
+                    clear_vector(inv_rectangles);
                     current_inv = game.get_current_room().inventory;
                     break;
                 case SDLK_i:
                     if(inventory_open == false)
                     {
-                        SDL_Rect* inv_test;
-                        inv_test = new SDL_Rect;
-                        inv_test->x =100;
-                        inv_test->y =100;
-                        inv_test->w =100;
-                        inv_test->h =100;
-                        // SDL_Rect inv_test = {0,0,100,100};
-                        inv_rectangles.push_back(inv_test);
+                        for(const auto i: current_inv)
+                        {
+                            SDL_Rect* inv_test;
+                            inv_test = new SDL_Rect;
+                            inv_test->x =100;
+                            inv_test->y =100;
+                            inv_test->w =100;
+                            inv_test->h =100;
+                            inv_rectangles.push_back(inv_test);
+                        }
+
                     }
                     else
                     {
-                        inv_rectangles.clear();
+                        clear_vector(inv_rectangles);
 
                     }
                     inventory_open = !inventory_open;
@@ -120,6 +138,16 @@ int main()
             case SDL_MOUSEBUTTONUP: // when mouse button is up reset selected rectangle
                 if (leftMouseButtonDown && event.button.button == SDL_BUTTON_LEFT)
                 {
+
+                    item_pet_collision = SDL_HasIntersection(selectedRect, &pet_rect);
+                    if (item_pet_collision == SDL_TRUE)
+                    {
+                        game.pet.set_bored(10);//simple getter doesn't return reference
+                        //once methods are ready call them, no point in doing anything more
+                        //until inventory works
+                    }
+
+
                     leftMouseButtonDown = false;
                     selectedRect = NULL;
                 }
@@ -268,6 +296,7 @@ int main()
 
 
         // Game updates
+
         game.update_status();
 
 
@@ -286,6 +315,9 @@ int main()
 
     return 0;
 }
+
+
+
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
 // Debug program: F5 or Debug > Start Debugging menu

@@ -8,6 +8,7 @@
 #include "../RoomLib/Attributes/Food.h"
 #include "../RoomLib/Attributes/Clothes.h"
 // #include "../GameLib//Game.h"
+#include "../RoomLib/Shop.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -414,4 +415,29 @@ namespace TestGame{
     //placeholder room breaks build currently, since there are 2 copies
   }
 
+}
+
+namespace TestShop{
+TEST(TestShop, ConstructorDefault) {
+    Shop shop;
+
+    EXPECT_EQ(shop.get_item()->get_name(), "apple");
+    EXPECT_EQ(shop.get_item()->get_price(), 10);
+    EXPECT_EQ(shop.get_item()->get_path(), "../images/items/apple.bmp");
+
+    EXPECT_EQ(shop.size(), 1);
+}
+
+TEST(TestShop, ConstructorKitchen) {
+    ListOfAttributes list(Food("apple", 1, "path", 1, 2));
+    Kitchen kichen(list);
+    Shop shop(kichen);
+
+    EXPECT_EQ(shop.get_item()->get_name(), "apple");
+    EXPECT_EQ(shop.get_item()->get_price(), 10);
+    EXPECT_EQ(shop.get_item()->get_path(), "../images/items/apple.bmp");
+    EXPECT_EQ(dynamic_cast<Food*>(shop.get_item())->get_points(), 10);
+
+    EXPECT_EQ(shop.size(), 8);
+}
 }

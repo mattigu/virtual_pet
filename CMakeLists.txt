@@ -43,6 +43,7 @@ set(PROJECT_SOURCES
    RoomLib/Rooms/Kitchen.cpp
    RoomLib/Attributes/Food.cpp
    RoomLib/Attributes/Clothes.cpp
+   RoomLib/Shop.cpp
 
 )
 

@@ -3,7 +3,6 @@
 #include "Attribute.h"
 #include "ListOfAttributesIterator.h"
 
-//czy ma sens że powtarzam metody z ListOfAttributes? next, prev, get_attr
 
 class Room
 {

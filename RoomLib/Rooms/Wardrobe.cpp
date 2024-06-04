@@ -1,0 +1,18 @@
+#include "Wardrobe.h"
+
+Wardrobe:: Wardrobe(const ListOfAttributes& a) : Room(a)
+{
+    name = "Wardrobe";
+}
+
+void Wardrobe::use_attribute(Pet& pet)
+{
+    //pobierz wybrany attribute
+    //usuń wybrany attribute z listy
+    // usuń aktualny atrybut ze zwierzaka
+    // wstaw wybrany atrybut do zwierzaka
+    // dodaj poprzednio usunięty ze zwierzaka atrybut do listy atrybutów
+    current_attribute = get_attribute();
+    //remove_attribute();
+
+}

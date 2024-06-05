@@ -5,55 +5,50 @@ Shop::Shop(Room& room)
 {
     if (Kitchen* kitchen = dynamic_cast <Kitchen*> (&room))
     {
-        // Food apple = Food("apple", 1, "../images/items/apple.bmp", 10, 10);
-        // items = ListOfAttributes(apple);
-        // items.add(Food("banana", 2, "../images/items/banana.bmp", 15, 15));
-        // items.add(Food("pizza", 3, "../images/items/pizza.bmp", 30, 30));
-        // items.add(Food("ice cream", 4, "../images/items/ice_cream.bmp", 20, 20));
-        // items.add(Food("donut", 5, "../images/items/donut.bmp", 25, 25));
-        // items.add(Food("burger", 6, "../images/items/burger.bmp", 35, 35));
-        // items.add(Food("milkshake", 7, "../images/items/milkshake.bmp", 10, 10));
-        // items.add(Food("cake", 8, "../images/items/cake.bmp", 20, 20));
+        items[APPLE] = Attribute("apple", 15, 10);
+        items[BANANA] = Attribute("banana", 20, 15);
+        items[PIZZA] = Attribute("pizza", 30, 30);
+        items[ICE_CREAM] = Attribute("ice cream", 25, 10);
+        items[DONUT] = Attribute("donut", 20, 25);
+        items[BURGER] = Attribute("burger", 35, 35);
+        items[MILKSHAKE] = Attribute("milkshake", 10, 10);
+        items[CAKE] = Attribute("cake", 25, 20);
+        current_item = APPLE;
+        this->room = "Kitchen";
     }
 
-}
-
-Shop::Shop()
-{
-    // Attribute apple = Attribute("apple", 1, "../images/items/apple.bmp", 10);
-    // items = ListOfAttributes(apple);
 }
 
 Attribute* Shop::get_item() noexcept 
 {
-   return new Attribute(items.get_attribute());
+   Attribute item = items[current_item];
+   return new Attribute(item.get_name(), item.get_price(), item.get_points());
 }
+
 
 void Shop::next_item() noexcept
 {
-    items.next();
+    current_item = static_cast<FoodEnum>((current_item + 1) % ITEM_COUNT);
 }
 
 void Shop::previous_item() noexcept
 {
-    items.prev();
+    current_item = static_cast<FoodEnum>((current_item + ITEM_COUNT - 1) % ITEM_COUNT);
 }
 
 Attribute* Shop::buy_item(Pet& pet)
 {
-    Attribute* item = new Attribute(items.get_attribute());
-    int price = item->get_price();
+    Attribute item = items[current_item];
+    int price = item.get_price();
     int money = pet.get_money();
-    if (price > money)
-    {
-        delete item;
+    if (price > money) {
         throw std::invalid_argument("Not enough money to buy this product.");
     }
     pet.set_money(-price);
-    return item;
+    return new Attribute(item.get_name(), item.get_price(), item.get_points());
 }
 
-size_t Shop::size() const noexcept
+int Shop::size() const noexcept
 {
-    return items.size();
+    return ITEM_COUNT;
 }

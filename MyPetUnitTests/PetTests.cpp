@@ -353,26 +353,47 @@ namespace TestGame{
 }
 
 namespace TestShop{
-TEST(TestShop, ConstructorDefault) {
-    Shop shop;
-
-    // EXPECT_EQ(shop.get_item()->get_name(), "apple");
-    // EXPECT_EQ(shop.get_item()->get_price(), 10);
-    // EXPECT_EQ(shop.get_item()->get_path(), "../images/items/apple.bmp");
-
-    // EXPECT_EQ(shop.size(), 1);
-}
 
 TEST(TestShop, ConstructorKitchen) {
-    // ListOfAttributes list(Food("apple", 1, "path", 1, 2));
-    // Kitchen kichen(list);
-    // Shop shop(kichen);
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Kitchen kichen(list);
+    Shop shop(kichen);
 
-    // EXPECT_EQ(shop.get_item()->get_name(), "apple");
-    // EXPECT_EQ(shop.get_item()->get_price(), 10);
-    // EXPECT_EQ(shop.get_item()->get_path(), "../images/items/apple.bmp");
-    // EXPECT_EQ(dynamic_cast<Food*>(shop.get_item())->get_points(), 10);
+    EXPECT_EQ(shop.get_item()->get_name(), "apple");
+    EXPECT_EQ(shop.get_item()->get_price(), 15);
+    EXPECT_EQ(shop.get_item()->get_points(), 10);
 
-    //EXPECT_EQ(shop.size(), 8);
+    EXPECT_EQ(shop.size(), 8);
 }
+
+TEST(TestShop, NextItem) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Kitchen kichen(list);
+    Shop shop(kichen);
+
+    EXPECT_EQ(shop.get_item()->get_name(), "apple");
+    EXPECT_EQ(shop.get_item()->get_price(), 15);
+    EXPECT_EQ(shop.get_item()->get_points(), 10);
+
+    shop.next_item();
+    EXPECT_EQ(shop.get_item()->get_name(), "banana");
+    EXPECT_EQ(shop.get_item()->get_price(), 20);
+    EXPECT_EQ(shop.get_item()->get_points(), 15);
+}
+
+TEST(TestShop, PreviousItem) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Kitchen kichen(list);
+    Shop shop(kichen);
+
+    EXPECT_EQ(shop.get_item()->get_name(), "apple");
+    EXPECT_EQ(shop.get_item()->get_price(), 15);
+    EXPECT_EQ(shop.get_item()->get_points(), 10);
+
+    shop.previous_item();
+    EXPECT_EQ(shop.get_item()->get_name(), "cake");
+    EXPECT_EQ(shop.get_item()->get_price(), 25);
+    EXPECT_EQ(shop.get_item()->get_points(), 20);
+}
+
 }

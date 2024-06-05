@@ -5,13 +5,27 @@
 #include "Pet.h"
 #include "Room.h"
 
+enum FoodEnum {
+    APPLE,
+    BANANA,
+    PIZZA,
+    ICE_CREAM,
+    DONUT,
+    BURGER,
+    MILKSHAKE,
+    CAKE,
+    ITEM_COUNT
+};
+
 class Shop
 {
 private:
-    ListOfAttributes items;
+    Attribute items[ITEM_COUNT];
+    FoodEnum current_item;
+    std::string room;
+
 public:
     Shop(Room& room);
-    Shop(); // for tests
     ~Shop() = default;
 
     Attribute* get_item() noexcept;
@@ -21,5 +35,5 @@ public:
 
     Attribute* buy_item(Pet& pet);
 
-    size_t size() const noexcept; // for tests
+    int size() const noexcept; // for tests
 };

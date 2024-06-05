@@ -6,21 +6,17 @@ class Attribute
 {
 protected:
     std::string name;
-    int id;
-    std::string path;
     int price;
+    int points;
 public:
     Attribute();
-    Attribute(std::string name, int id, std::string path, int price) noexcept;
+    Attribute(std::string name, int price, int points) noexcept;
     Attribute(const Attribute& a) noexcept;
     Attribute& operator=(const Attribute& other);
-   // ~Attribute() = default;
-    virtual ~Attribute() = default;
+    ~Attribute() = default;
     std::string get_name() const noexcept;
-    int get_id() const noexcept;
-    std::string get_path() const noexcept;
     int get_price() const noexcept;
-
+    int get_points() const noexcept;
     bool operator == (const Attribute& a) const noexcept;
 
 };

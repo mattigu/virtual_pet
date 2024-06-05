@@ -2,7 +2,6 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
-#include "../RoomLib/Attributes/Clothes.h"
 
 // Zwierzak ma wskaźnik na aktualnie 'założone ubranie'
 // Będzie to potrzebne przy przebieraniu

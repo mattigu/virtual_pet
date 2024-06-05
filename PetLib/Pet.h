@@ -2,6 +2,11 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+#include "../RoomLib/Attributes/Clothes.h"
+
+// Zwierzak ma wskaźnik na aktualnie 'założone ubranie'
+// Będzie to potrzebne przy przebieraniu
+// jeśli więcej - stworzyć ListOfAttributes<Clothes>
 
 class Pet
 {
@@ -15,6 +20,7 @@ private:
     int energy = 0; // 0 - no energy, 100 - full of energy
     int clean = 0; // 0 - dirty, 100 - clean
     bool sleeping = false;
+    // Clothes * current_clothes = nullptr
 public:
     Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean, bool sleeping);
     Pet() = default;

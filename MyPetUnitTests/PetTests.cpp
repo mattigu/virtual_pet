@@ -5,8 +5,6 @@
 #include "../RoomLib/ListOfAttributesIterator.h"
 #include "../RoomLib/Room.h"
 #include "../RoomLib/Rooms/Kitchen.h"
-#include "../RoomLib/Attributes/Food.h"
-#include "../RoomLib/Attributes/Clothes.h"
 // #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
 
@@ -312,68 +310,6 @@ TEST(TestListOfAttribute, Remove) {
     EXPECT_EQ(list.get_attribute(), m);
     list.remove();
     EXPECT_EQ(list.get_attribute(), b);
-}
-}
-
-namespace TestFood{
-TEST(TestFood, Constructor) {
-    Food a("apple", 10, "path", 20, 30);
-    EXPECT_EQ(a.get_name(), "apple");
-    EXPECT_EQ(a.get_id(), 10);
-    EXPECT_EQ(a.get_path(), "path");
-    EXPECT_EQ(a.get_price(), 20);
-    EXPECT_EQ(a.get_points(), 30);
-
-}
-
-TEST(TestFood, OperatorEqaulTrue) {
-    Food a("apple", 10, "path", 20, 30);
-    Food b("apple", 10, "path", 20, 30);
-    EXPECT_EQ (a==b, true);
-}
-
-TEST(TestFood, OperatorEqaulFalse) {
-    Food a("apple", 10, "path", 20, 30);
-    Food b("banana", 11, "path", 20, 40);
-    EXPECT_EQ(a==b, false);
-}
-
-TEST(TestFood, Assign) {
-    Food a("apple", 10, "path", 20, 30);
-    Food b("banana", 11, "path", 20, 40);
-    b = a;
-    EXPECT_EQ(a==b, true);
-}
-}
-
-namespace TestClothes{
-TEST(TestClothes, Constructor) {
-    Clothes a("flip flops", 10, "path", 20, "shoes");
-    EXPECT_EQ(a.get_name(), "flip flops");
-    EXPECT_EQ(a.get_id(), 10);
-    EXPECT_EQ(a.get_path(), "path");
-    EXPECT_EQ(a.get_price(), 20);
-    EXPECT_EQ(a.get_type(), "shoes");
-
-}
-
-TEST(TestClothes, OperatorEqaulTrue) {
-    Clothes a("flip flops", 10, "path", 20, "shoes");
-    Clothes b("flip flops", 10, "path", 20, "shoes");
-    EXPECT_EQ (a==b, true);
-}
-
-TEST(TestClothes, OperatorEqaulFalse) {
-    Clothes a("flip flops", 10, "path", 20, "shoes");
-    Clothes b("trainers", 11, "path", 20, "shoes");
-    EXPECT_EQ(a==b, false);
-}
-
-TEST(TestClothes, Assign) {
-    Clothes a("flip flops", 10, "path", 20, "shoes");
-    Clothes b("trainers", 11, "path", 20, "shoes");
-    b = a;
-    EXPECT_EQ(a==b, true);
 }
 }
 

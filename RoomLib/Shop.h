@@ -1,39 +1,27 @@
 #pragma once
 #include <iostream>
+#include <map>
+#include <string>
 #include "ListOfAttributesIterator.h"
 #include "Attribute.h"
 #include "Pet.h"
 #include "Room.h"
 
-enum FoodEnum {
-    APPLE,
-    BANANA,
-    PIZZA,
-    ICE_CREAM,
-    DONUT,
-    BURGER,
-    MILKSHAKE,
-    CAKE,
-    ITEM_COUNT
-};
 
 class Shop
 {
 private:
-    Attribute items[ITEM_COUNT];
-    FoodEnum current_item;
+    std::map<std::string, Attribute> itemList;
     std::string room;
+    std::map<std::string, Attribute>::iterator it;
 
 public:
     Shop(Room& room);
     ~Shop() = default;
 
-    Attribute* get_item() noexcept;
+    Attribute* get_item(std::string name);
 
-    void next_item() noexcept;
-    void previous_item() noexcept;
-
-    Attribute* buy_item(Pet& pet);
+    Attribute* buy_item(Pet& pet, std::string name);
 
     int size() const noexcept; // for tests
 };

@@ -359,41 +359,37 @@ TEST(TestShop, ConstructorKitchen) {
     Kitchen kichen(list);
     Shop shop(kichen);
 
-    EXPECT_EQ(shop.get_item()->get_name(), "apple");
-    EXPECT_EQ(shop.get_item()->get_price(), 15);
-    EXPECT_EQ(shop.get_item()->get_points(), 10);
+    EXPECT_EQ(shop.get_item("apple")->get_name(), "apple");
+    EXPECT_EQ(shop.get_item("apple")->get_price(), 15);
+    EXPECT_EQ(shop.get_item("apple")->get_points(), 10);
 
     EXPECT_EQ(shop.size(), 8);
 }
 
-TEST(TestShop, NextItem) {
+TEST(TestShop, BuyApple) {
     ListOfAttributes list(Attribute("apple", 1, 2));
+    Pet pet("cat", 100, 10, 10, 10, 10, 10, 0);
     Kitchen kichen(list);
     Shop shop(kichen);
-
-    EXPECT_EQ(shop.get_item()->get_name(), "apple");
-    EXPECT_EQ(shop.get_item()->get_price(), 15);
-    EXPECT_EQ(shop.get_item()->get_points(), 10);
-
-    shop.next_item();
-    EXPECT_EQ(shop.get_item()->get_name(), "banana");
-    EXPECT_EQ(shop.get_item()->get_price(), 20);
-    EXPECT_EQ(shop.get_item()->get_points(), 15);
+    EXPECT_EQ(pet.get_money(), 100);
+    Attribute* item = shop.buy_item(pet, "apple");
+    EXPECT_EQ(item->get_name(), "apple");
+    EXPECT_EQ(item->get_price(), 15);
+    EXPECT_EQ(item->get_points(), 10);
+    EXPECT_EQ(pet.get_money(), 85);
 }
 
-TEST(TestShop, PreviousItem) {
+TEST(TestShop, BuyMilkshake) {
     ListOfAttributes list(Attribute("apple", 1, 2));
+    Pet pet("cat", 100, 10, 10, 10, 10, 10, 0);
     Kitchen kichen(list);
     Shop shop(kichen);
-
-    EXPECT_EQ(shop.get_item()->get_name(), "apple");
-    EXPECT_EQ(shop.get_item()->get_price(), 15);
-    EXPECT_EQ(shop.get_item()->get_points(), 10);
-
-    shop.previous_item();
-    EXPECT_EQ(shop.get_item()->get_name(), "cake");
-    EXPECT_EQ(shop.get_item()->get_price(), 25);
-    EXPECT_EQ(shop.get_item()->get_points(), 20);
+    EXPECT_EQ(pet.get_money(), 100);
+    Attribute* item = shop.buy_item(pet, "milkshake");
+    EXPECT_EQ(item->get_name(), "milkshake");
+    EXPECT_EQ(item->get_price(), 10);
+    EXPECT_EQ(item->get_points(), 10);
+    EXPECT_EQ(pet.get_money(), 90);
 }
 
 }

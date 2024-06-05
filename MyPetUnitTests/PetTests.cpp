@@ -5,6 +5,8 @@
 #include "../RoomLib/ListOfAttributesIterator.h"
 #include "../RoomLib/Room.h"
 #include "../RoomLib/Rooms/Kitchen.h"
+#include "../RoomLib/Rooms/Bathroom.h"
+#include "../RoomLib/Rooms/Wardrobe.h"
 // #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
 
@@ -362,6 +364,30 @@ TEST(TestShop, ConstructorKitchen) {
     EXPECT_EQ(shop.get_item("apple")->get_name(), "apple");
     EXPECT_EQ(shop.get_item("apple")->get_price(), 15);
     EXPECT_EQ(shop.get_item("apple")->get_points(), 10);
+
+    EXPECT_EQ(shop.size(), 8);
+}
+
+TEST(TestShop, ConstructorBathroom) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Bathroom bathroom(list);
+    Shop shop(bathroom);
+
+    EXPECT_EQ(shop.get_item("blue_soap")->get_name(), "blue soap");
+    EXPECT_EQ(shop.get_item("blue_soap")->get_price(), 20);
+    EXPECT_EQ(shop.get_item("blue_soap")->get_points(), 25);
+
+    EXPECT_EQ(shop.size(), 8);
+}
+
+TEST(TestShop, ConstructorWardrobe) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Wardrobe wardrobe(list);
+    Shop shop(wardrobe);
+
+    EXPECT_EQ(shop.get_item("dress")->get_name(), "dress");
+    EXPECT_EQ(shop.get_item("dress")->get_price(), 20);
+    EXPECT_EQ(shop.get_item("dress")->get_points(), 15);
 
     EXPECT_EQ(shop.size(), 8);
 }

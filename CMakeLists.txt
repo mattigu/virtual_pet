@@ -41,6 +41,8 @@ set(PROJECT_SOURCES
    RoomLib/ListOfAttributesIterator.cpp
    RoomLib/Room.cpp
    RoomLib/Rooms/Kitchen.cpp
+   RoomLib/Rooms/Bathroom.cpp
+   RoomLib/Rooms/Wardrobe.cpp
    RoomLib/Shop.cpp
 
 )

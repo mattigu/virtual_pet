@@ -12,7 +12,6 @@ class Shop
 {
 private:
     std::map<std::string, Attribute> itemList;
-    std::string room;
     std::map<std::string, Attribute>::iterator it;
 
 public:

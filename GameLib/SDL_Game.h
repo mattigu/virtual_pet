@@ -8,6 +8,10 @@
 
 
 //This class stores information used for gui
+
+//rendering rules:
+
+
 class SDL_Game
 {
 private:
@@ -18,7 +22,6 @@ public:
     int SCREEN_HEIGHT = 800;
     const std::string room_images_dir = "../images/rooms/";
     const std::string pet_images_dir = "../images/pet/";
-    const std::vector<std::string> status_names{"hunger","bored","energy","clean"};
     const int TEXT_SIZE = 25;
 
 //pet
@@ -50,7 +53,7 @@ public:
 
     void clear_render_target();
     void render_target_screen();
-    void render_target_texture();
+    void render_target_texture(SDL_Texture* target); //targets main texture unless specified otherwise
     void render_to_target(SDL_Texture * texture, SDL_Rect * rectangle = NULL);
 
 //money/level display handling
@@ -72,6 +75,19 @@ public:
     void preload_room_textures();
     void render_current_room();
 
+//pet
+    void preload_pet_texture();
+    void render_pet();
+
+//status bars
+
+    SDL_Texture * empty_status_bars_texture; //write to this texture before copying into main one
+    void preload_empty_status_bars_with_labels();
+
+    std::vector<int> pet_status = {game.get_pet().get_status()};
+    const std::vector<std::string> status_names{"hunger","bored","energy","clean"};
+    void render_fill_bars();
+    void render_status_bars();
 
 
     void clear_inv_boxes();
@@ -79,6 +95,8 @@ public:
     void prev_room();
     void open_inv();
     void close_inv();
+
+    void next_frame();
 
 
 

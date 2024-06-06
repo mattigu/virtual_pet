@@ -12,22 +12,18 @@
 SDL_Game::SDL_Game(Game& game) : game(game)
 {
     //create general objects
-    SDL_Init(SDL_INIT_VIDEO);
-    TTF_Init();
-    render_target_texture();
 
 
     this->window = SDL_CreateWindow("My SDL Empty Window",
         SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, 0);
     this->renderer = SDL_CreateRenderer(window, -1, 0);
     this->texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
+    this->empty_status_bars_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
     this->font = TTF_OpenFont("../fonts/comic_sans.ttf", TEXT_SIZE);
 
+    render_target_texture(texture);
     //pet objects
-    SDL_Surface * pet_im = SDL_LoadBMP(pet_im_path.c_str());
-    SDL_SetColorKey( pet_im, SDL_TRUE, SDL_MapRGB( pet_im->format, 0xFF, 0xFF, 0xFF ) );
-    this->pet_texture = SDL_CreateTextureFromSurface(renderer, pet_im);
-    SDL_FreeSurface(pet_im);
+
     //drag and drop
 
 
@@ -35,6 +31,8 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     update_level_texture();
     update_money_texture();
     preload_room_textures();
+    preload_pet_texture();
+    preload_empty_status_bars_with_labels();
 
 }
 
@@ -50,8 +48,7 @@ void SDL_Game::close_game()
 
     TTF_CloseFont(font);
 
-    TTF_Quit();
-    SDL_Quit();
+
 }
 
 void SDL_Game::next_room()
@@ -123,9 +120,9 @@ void SDL_Game::render_target_screen()
     SDL_SetRenderTarget(renderer, NULL);
 }
 
-void SDL_Game::render_target_texture()
+void SDL_Game::render_target_texture(SDL_Texture* target)
 {
-    SDL_SetRenderTarget(renderer, texture);
+    SDL_SetRenderTarget(renderer, target);
 }
 
 void SDL_Game::render_to_target(SDL_Texture * texture, SDL_Rect * rectangle)
@@ -194,6 +191,77 @@ void SDL_Game::render_current_room()
     render_to_target(current_room_texture->first, &current_room_texture->second);
 }
 
+void SDL_Game::preload_pet_texture()
+{
+    SDL_Surface * pet_im = SDL_LoadBMP(pet_im_path.c_str());
+    SDL_SetColorKey( pet_im, SDL_TRUE, SDL_MapRGB( pet_im->format, 0xFF, 0xFF, 0xFF ) );
+    this->pet_texture = SDL_CreateTextureFromSurface(renderer, pet_im);
+    SDL_FreeSurface(pet_im);
+}
+
+void SDL_Game::render_pet()
+{
+    render_to_target(pet_texture, &pet_rect);
+}
+
+void SDL_Game::preload_empty_status_bars_with_labels()
+{
+
+    render_target_texture(empty_status_bars_texture);
+    SDL_SetTextureBlendMode(empty_status_bars_texture, SDL_BLENDMODE_BLEND);
+    SDL_Rect temp {0,0,SCREEN_WIDTH,SCREEN_HEIGHT};
+    SDL_SetTextureAlphaMod(empty_status_bars_texture, 255);
+    SDL_RenderCopy(renderer, empty_status_bars_texture, NULL, &temp);
+    render_to_target(empty_status_bars_texture, &temp);
+    for (int i=0; i<4;++i) // 4 boxes
+        {
+            //render empty recangle B5E61D
+            SDL_SetRenderDrawColor( renderer, 0xB5, 0xE6, 0x1D, 0xFF );
+            SDL_Rect outlineRect = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16, SCREEN_WIDTH * 1/8, SCREEN_HEIGHT * 1/32 };
+            SDL_RenderDrawRect( renderer, &outlineRect );
+
+            //render text above rectangle
+            SDL_Color color = { 0, 0, 0 };
+            SDL_Surface * font_surface = TTF_RenderText_Solid(font, status_names.at(i).c_str(), color);
+
+            SDL_Texture * font_texture = SDL_CreateTextureFromSurface(renderer, font_surface);
+            SDL_FreeSurface(font_surface);
+
+            int texW = 0;
+            int texH = 0;
+            SDL_QueryTexture(font_texture, NULL, NULL, &texW, &texH);
+
+            SDL_Rect text_rect = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 64, texW, texH};
+            SDL_RenderCopy(renderer, font_texture, NULL, &text_rect);
+            SDL_DestroyTexture(font_texture);
+        }
+    render_target_texture(texture);
+
+}
+
+void SDL_Game::render_fill_bars()
+{
+    for (int i=0; i<4;++i) // 4 boxes
+    {
+        //fill rectangle to show status
+        SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
+        SDL_Rect fill = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16,  (pet_status.at(i)) * SCREEN_WIDTH * 1/800, SCREEN_HEIGHT * 1/32 };
+        SDL_RenderFillRect( renderer, &fill );
+    }
+
+}
+void SDL_Game::render_status_bars()
+{
+    render_fill_bars();
+    render_to_target(empty_status_bars_texture);
+}
+
+void SDL_Game::next_frame()
+{
+    game.update_status();
+    //updates
+    pet_status = {game.get_pet().get_status()};
+}
 
 
 int main()
@@ -212,12 +280,12 @@ int main()
     //pass chosen element from save_files vector directly into Game constructor"
 
 
-
 //SDL2 ONLY BELOW
 
+    SDL_Init(SDL_INIT_VIDEO);
+    TTF_Init();
+
     Game game("save0");
-
-
     // SDL_Init(SDL_INIT_VIDEO);
     // TTF_Init();
     SDL_Game sdl(game);
@@ -229,7 +297,7 @@ int main()
     bool quit = false;
     while (!quit)
     {
-        SDL_Delay(2);
+        SDL_Delay(1);
         SDL_PollEvent(&event);
 
         switch (event.type)
@@ -309,7 +377,7 @@ int main()
         }
 
         //swapping to sdl.texture
-        sdl.render_target_texture();
+        sdl.render_target_texture(sdl.texture);
         sdl.clear_render_target();
 
 // DO THINGS HERE TO sdl.texture
@@ -317,39 +385,10 @@ int main()
         // Draw room background
         sdl.render_current_room();
         // Draw pet
-        SDL_RenderCopy(sdl.renderer, sdl.pet_texture, NULL, &sdl.pet_rect);
-
+        sdl.render_pet();
 
         // Draw status bars
-        std::vector<int> pet_status{game.get_pet().get_status()};
-
-        for (int i=0; i<4;++i) // 4 boxes
-        {
-            //render empty recangle B5E61D
-            SDL_SetRenderDrawColor( sdl.renderer, 0xB5, 0xE6, 0x1D, 0xFF );
-            SDL_Rect outlineRect = { (1+i*4) * sdl.SCREEN_WIDTH / 16, sdl.SCREEN_HEIGHT / 16, sdl.SCREEN_WIDTH * 1/8, sdl.SCREEN_HEIGHT * 1/32 };
-            SDL_RenderDrawRect( sdl.renderer, &outlineRect );
-
-            //render text above rectangle
-            SDL_Color color = { 0, 0, 0 };
-            SDL_Surface * font_surface = TTF_RenderText_Solid(sdl.font, sdl.status_names.at(i).c_str(), color);
-
-            SDL_Texture * font_texture = SDL_CreateTextureFromSurface(sdl.renderer, font_surface);
-            SDL_FreeSurface(font_surface);
-
-            int texW = 0;
-            int texH = 0;
-            SDL_QueryTexture(font_texture, NULL, NULL, &texW, &texH);
-
-            SDL_Rect text_rect = { (1+i*4) * sdl.SCREEN_WIDTH / 16, sdl.SCREEN_HEIGHT / 64, texW, texH};
-            SDL_RenderCopy(sdl.renderer, font_texture, NULL, &text_rect);
-            SDL_DestroyTexture(font_texture);
-
-            //fill rectangle to show status
-            SDL_SetRenderDrawColor( sdl.renderer, 0xFF, 0xAE, 0xC9, 0xFF );
-            SDL_Rect fill = { (1+i*4) * sdl.SCREEN_WIDTH / 16, sdl.SCREEN_HEIGHT / 16,  (pet_status.at(i)) * sdl.SCREEN_WIDTH * 1/800, sdl.SCREEN_HEIGHT * 1/32 };
-            SDL_RenderFillRect( sdl.renderer, &fill );
-        }
+        sdl.render_status_bars();
 
     // Draw money/level
         sdl.render_pet_level();
@@ -381,14 +420,16 @@ int main()
         SDL_RenderPresent(sdl.renderer);
 
         //swapping back render target (NEVER RENDER DIRECTLY TO SCREEN)
-        sdl.render_target_texture();
+        sdl.render_target_texture(sdl.texture);
 
         // Game updates
-        game.update_status();
+        sdl.next_frame();
 
     }
     sdl.close_game();
 
+    TTF_Quit();
+    SDL_Quit();
 
 
     return 0;

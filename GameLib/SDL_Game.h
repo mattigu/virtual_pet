@@ -1,12 +1,17 @@
 #pragma once
-#include <SDL.h>
-#include <SDL_ttf.h>
-#include <Game.h>
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include <string>
 #include <vector>
+#include <utility>
+#include "Game.h"
 
 
 //This class stores information used for gui
+
+//rendering rules:
+
+
 class SDL_Game
 {
 private:
@@ -17,15 +22,14 @@ public:
     int SCREEN_HEIGHT = 800;
     const std::string room_images_dir = "../images/rooms/";
     const std::string pet_images_dir = "../images/pet/";
-    const std::vector<std::string> status_names{"hunger","bored","energy","clean"};
     const int TEXT_SIZE = 25;
 
-    //pet
+//pet
     std::string pet_im_path = pet_images_dir + "pet.bmp";
     SDL_Texture * pet_texture;
     SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, SCREEN_WIDTH / 3, SCREEN_HEIGHT / 2};
 
-    //drag and drop
+//drag and drop
     SDL_Rect * selectedRect = NULL;
     bool leftMouseButtonDown = false;
     bool inv_open = false;
@@ -37,13 +41,53 @@ public:
     SDL_bool item_pet_collision = SDL_FALSE;
     std::vector<std::string >current_inv = game.get_current_room().inventory;
 
-    //main renderer/texture/window
+//main renderer/texture/window
     SDL_Window * window;
     SDL_Renderer * renderer;
     SDL_Texture* texture;
     SDL_Game(Game& game);
-    ~SDL_Game();
+    void close_game();
 
+//font texture
+    TTF_Font * font;
+
+    void clear_render_target();
+    void render_target_screen();
+    void render_target_texture(SDL_Texture* target); //targets main texture unless specified otherwise
+    void render_to_target(SDL_Texture * texture, SDL_Rect * rectangle = NULL);
+
+//money/level display handling
+    SDL_Rect money_rect;
+    SDL_Texture* money_texture;
+    SDL_Color money_text_colour = { 0, 0, 0 };
+    void update_money_texture();
+    void render_money();
+
+    SDL_Rect level_rect;
+    SDL_Texture* level_texture;
+    SDL_Color level_text_colour = { 0, 0, 0 };
+    void update_level_texture();
+    void render_pet_level();
+
+//room handling
+    std::vector<std::pair<SDL_Texture*, SDL_Rect>> room_textures;
+    std::vector<std::pair<SDL_Texture*, SDL_Rect>>::iterator current_room_texture;
+    void preload_room_textures();
+    void render_current_room();
+
+//pet
+    void preload_pet_texture();
+    void render_pet();
+
+//status bars
+
+    SDL_Texture * empty_status_bars_texture; //write to this texture before copying into main one
+    void preload_empty_status_bars_with_labels();
+
+    std::vector<int> pet_status = {game.get_pet().get_status()};
+    const std::vector<std::string> status_names{"hunger","bored","energy","clean"};
+    void render_fill_bars();
+    void render_status_bars();
 
 
     void clear_inv_boxes();
@@ -51,4 +95,9 @@ public:
     void prev_room();
     void open_inv();
     void close_inv();
+
+    void next_frame();
+
+
+
 };

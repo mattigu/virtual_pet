@@ -1,9 +1,10 @@
 #pragma once
-#include <SDL.h>
-#include <SDL_ttf.h>
-#include <Game.h>
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
 #include <string>
 #include <vector>
+#include <utility>
+#include "Game.h"
 
 
 //This class stores information used for gui
@@ -20,12 +21,12 @@ public:
     const std::vector<std::string> status_names{"hunger","bored","energy","clean"};
     const int TEXT_SIZE = 25;
 
-    //pet
+//pet
     std::string pet_im_path = pet_images_dir + "pet.bmp";
     SDL_Texture * pet_texture;
     SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, SCREEN_WIDTH / 3, SCREEN_HEIGHT / 2};
 
-    //drag and drop
+//drag and drop
     SDL_Rect * selectedRect = NULL;
     bool leftMouseButtonDown = false;
     bool inv_open = false;
@@ -37,12 +38,39 @@ public:
     SDL_bool item_pet_collision = SDL_FALSE;
     std::vector<std::string >current_inv = game.get_current_room().inventory;
 
-    //main renderer/texture/window
+//main renderer/texture/window
     SDL_Window * window;
     SDL_Renderer * renderer;
     SDL_Texture* texture;
     SDL_Game(Game& game);
-    ~SDL_Game();
+    void close_game();
+
+//font texture
+    TTF_Font * font;
+
+    void clear_render_target();
+    void render_target_screen();
+    void render_target_texture();
+    void render_to_target(SDL_Texture * texture, SDL_Rect * rectangle = NULL);
+
+//money/level display handling
+    SDL_Rect money_rect;
+    SDL_Texture* money_texture;
+    SDL_Color money_text_colour = { 0, 0, 0 };
+    void update_money_texture();
+    void render_money();
+
+    SDL_Rect level_rect;
+    SDL_Texture* level_texture;
+    SDL_Color level_text_colour = { 0, 0, 0 };
+    void update_level_texture();
+    void render_pet_level();
+
+//room handling
+    std::vector<std::pair<SDL_Texture*, SDL_Rect>> room_textures;
+    std::vector<std::pair<SDL_Texture*, SDL_Rect>>::iterator current_room_texture;
+    void preload_room_textures();
+    void render_current_room();
 
 
 
@@ -51,4 +79,7 @@ public:
     void prev_room();
     void open_inv();
     void close_inv();
+
+
+
 };

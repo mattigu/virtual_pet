@@ -7,6 +7,194 @@
 #include "Game.h"
 #include "SDL_Game.h"
 
+// MOVED CLASS IMPLEMENTATION HERE DUE TO UNRESOLVABLE sdl.font LOADING ISSUES
+
+SDL_Game::SDL_Game(Game& game) : game(game)
+{
+    //create general objects
+    SDL_Init(SDL_INIT_VIDEO);
+    TTF_Init();
+    render_target_texture();
+
+
+    this->window = SDL_CreateWindow("My SDL Empty Window",
+        SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, 0);
+    this->renderer = SDL_CreateRenderer(window, -1, 0);
+    this->texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
+    this->font = TTF_OpenFont("../fonts/comic_sans.ttf", TEXT_SIZE);
+
+    //pet objects
+    SDL_Surface * pet_im = SDL_LoadBMP(pet_im_path.c_str());
+    SDL_SetColorKey( pet_im, SDL_TRUE, SDL_MapRGB( pet_im->format, 0xFF, 0xFF, 0xFF ) );
+    this->pet_texture = SDL_CreateTextureFromSurface(renderer, pet_im);
+    SDL_FreeSurface(pet_im);
+    //drag and drop
+
+
+    //initializing some textures
+    update_level_texture();
+    update_money_texture();
+    preload_room_textures();
+
+}
+
+void SDL_Game::close_game()
+{
+    //destroy pet
+    SDL_DestroyTexture(pet_texture);
+
+    //destroy general
+    SDL_DestroyTexture(texture);
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+
+    TTF_CloseFont(font);
+
+    TTF_Quit();
+    SDL_Quit();
+}
+
+void SDL_Game::next_room()
+{
+    game.next_room();
+    inv_open = false;
+    clear_inv_boxes();
+    current_inv = game.get_current_room().inventory;
+
+    if(++current_room_texture==room_textures.end())
+    {
+        current_room_texture = room_textures.begin();
+    }
+
+}
+void SDL_Game::prev_room()
+{
+    game.prev_room();
+    inv_open = false;
+    clear_inv_boxes();
+    current_inv = game.get_current_room().inventory;
+
+    if(current_room_texture-- ==room_textures.begin())
+    {
+        current_room_texture = room_textures.end() - 1;
+    }
+
+}
+
+void SDL_Game::clear_inv_boxes()
+{
+    for (auto i : inv_rectangles)
+    {
+        delete i;
+    }
+    inv_rectangles.clear();
+}
+
+void SDL_Game::open_inv()
+{
+    inv_open = true;
+    for(const auto i: current_inv)
+    {
+        SDL_Rect* inv_test;
+        inv_test = new SDL_Rect;
+        inv_test->x =100;
+        inv_test->y =100;
+        inv_test->w =100;
+        inv_test->h =100;
+        inv_rectangles.push_back(inv_test);
+    }
+}
+
+void SDL_Game::close_inv()
+{
+    clear_inv_boxes();
+    inv_open = false;
+}
+
+
+void SDL_Game::clear_render_target()
+{
+    SDL_SetRenderDrawColor(renderer, 0xFF, 0xFF, 0xFF, 0xFF );
+    SDL_RenderClear(renderer);
+}
+
+void SDL_Game::render_target_screen()
+{
+    SDL_SetRenderTarget(renderer, NULL);
+}
+
+void SDL_Game::render_target_texture()
+{
+    SDL_SetRenderTarget(renderer, texture);
+}
+
+void SDL_Game::render_to_target(SDL_Texture * texture, SDL_Rect * rectangle)
+{
+    SDL_RenderCopy(renderer, texture, NULL, rectangle);
+}
+
+void SDL_Game::update_level_texture()
+{
+    SDL_Color level_text_colour = { 0, 0, 0 };
+    int texW = 0;
+    int texH = 0;
+
+    std::string level_text = "level: " + std::to_string(game.get_pet().get_level());
+    SDL_Surface * level_text_surf = TTF_RenderText_Solid(font, level_text.c_str(), level_text_colour);
+    level_texture = SDL_CreateTextureFromSurface(renderer, level_text_surf);
+    SDL_QueryTexture(level_texture, NULL, NULL, &texW, &texH);
+    level_rect = SDL_Rect {SCREEN_WIDTH /4, SCREEN_HEIGHT * 15/16, texW, texH};
+
+    SDL_FreeSurface(level_text_surf);
+}
+
+void SDL_Game::render_pet_level()
+{
+    render_to_target(level_texture, &level_rect);
+}
+
+
+void SDL_Game::update_money_texture()
+{
+    int texW = 0;
+    int texH = 0;
+
+    std::string money_text = "money: " + std::to_string(game.get_pet().get_money());
+    SDL_Surface * money_surf = TTF_RenderText_Solid(font, money_text.c_str(), money_text_colour);
+    money_texture = SDL_CreateTextureFromSurface(renderer, money_surf);
+    SDL_QueryTexture(money_texture, NULL, NULL, &texW, &texH);
+    money_rect = SDL_Rect {SCREEN_WIDTH * 1/32, SCREEN_HEIGHT * 15/16, texW, texH};
+
+
+    SDL_FreeSurface(money_surf);
+
+}
+void SDL_Game::render_money()
+{
+    render_to_target(money_texture, &money_rect);
+}
+
+void SDL_Game::preload_room_textures()
+{
+    //ONLY CALL ONCE AT THE START
+    for(const auto i: {"Bedroom", "Bathroom", "Kitchen", "Playroom"})
+    {
+        std::string room_im_path = room_images_dir + i + ".bmp";
+        SDL_Surface * room_im = SDL_LoadBMP(room_im_path.c_str());
+        SDL_Texture * room_texture = SDL_CreateTextureFromSurface(renderer, room_im);
+        SDL_FreeSurface(room_im);
+        SDL_Rect room_rect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
+        room_textures.push_back(std::pair<SDL_Texture*, SDL_Rect> (room_texture, room_rect));
+    }
+    current_room_texture = room_textures.begin();
+}
+
+void SDL_Game::render_current_room()
+{
+    render_to_target(current_room_texture->first, &current_room_texture->second);
+}
+
+
 
 int main()
 {
@@ -24,17 +212,17 @@ int main()
     //pass chosen element from save_files vector directly into Game constructor"
 
 
+
 //SDL2 ONLY BELOW
 
     Game game("save0");
 
 
-    SDL_Init(SDL_INIT_VIDEO);
-    TTF_Init();
+    // SDL_Init(SDL_INIT_VIDEO);
+    // TTF_Init();
     SDL_Game sdl(game);
 
-//Font
-    TTF_Font * font = TTF_OpenFont("../fonts/comic_sans.ttf", sdl.TEXT_SIZE);
+//sdl.font
 
 
     SDL_Event event;
@@ -81,7 +269,7 @@ int main()
                         //until inventory works
 
                         //have to make structure which matches square to item
-                        //game.use_item()
+                        //game.use_itei()
                     }
 
                     sdl.leftMouseButtonDown = false;
@@ -121,32 +309,19 @@ int main()
         }
 
         //swapping to sdl.texture
-        SDL_SetRenderTarget(sdl.renderer, sdl.texture);
-        SDL_RenderClear(sdl.renderer);
-
+        sdl.render_target_texture();
+        sdl.clear_render_target();
 
 // DO THINGS HERE TO sdl.texture
 
         // Draw room background
-
-        // very inefficient change once it works
-        //needs a data struct that changes already preloaded textures like rooms
-        std::string room_im_path = sdl.room_images_dir + game.get_current_room().name+".bmp";
-        SDL_Surface * room_im = SDL_LoadBMP(room_im_path.c_str());
-        SDL_Texture * room_texture = SDL_CreateTextureFromSurface(sdl.renderer, room_im);
-        SDL_FreeSurface(room_im);
-
-        SDL_Rect room_rect = { 0, 0, sdl.SCREEN_WIDTH, sdl.SCREEN_HEIGHT};
-        SDL_RenderCopy(sdl.renderer, room_texture, NULL, &room_rect);
-        SDL_DestroyTexture(room_texture);
-
+        sdl.render_current_room();
         // Draw pet
         SDL_RenderCopy(sdl.renderer, sdl.pet_texture, NULL, &sdl.pet_rect);
 
 
         // Draw status bars
         std::vector<int> pet_status{game.get_pet().get_status()};
-
 
         for (int i=0; i<4;++i) // 4 boxes
         {
@@ -157,7 +332,7 @@ int main()
 
             //render text above rectangle
             SDL_Color color = { 0, 0, 0 };
-            SDL_Surface * font_surface = TTF_RenderText_Solid(font, sdl.status_names.at(i).c_str(), color);
+            SDL_Surface * font_surface = TTF_RenderText_Solid(sdl.font, sdl.status_names.at(i).c_str(), color);
 
             SDL_Texture * font_texture = SDL_CreateTextureFromSurface(sdl.renderer, font_surface);
             SDL_FreeSurface(font_surface);
@@ -177,32 +352,8 @@ int main()
         }
 
     // Draw money/level
-        SDL_Color level_text_colour = { 0, 0, 0 };
-
-        int texW2 = 0;
-        int texH2 = 0;
-
-        std::string level_text = "level: " + std::to_string(game.get_pet().get_level());
-        SDL_Surface * level_text_surf = TTF_RenderText_Solid(font, level_text.c_str(), level_text_colour);
-        SDL_Texture * level_text_texture = SDL_CreateTextureFromSurface(sdl.renderer, level_text_surf);
-        SDL_QueryTexture(level_text_texture, NULL, NULL, &texW2, &texH2);
-        SDL_Rect level = {sdl.SCREEN_WIDTH /4, sdl.SCREEN_HEIGHT * 15/16, texW2, texH2};
-
-        std::string money_text = "money: " + std::to_string(game.get_pet().get_money());
-        SDL_Surface * money_text_surf = TTF_RenderText_Solid(font, money_text.c_str(), level_text_colour);
-        SDL_Texture * money_text_texture = SDL_CreateTextureFromSurface(sdl.renderer, money_text_surf);
-        SDL_QueryTexture(money_text_texture, NULL, NULL, &texW2, &texH2);
-        SDL_Rect money = {sdl.SCREEN_WIDTH * 1/32, sdl.SCREEN_HEIGHT * 15/16, texW2, texH2};
-
-        //destroy
-        SDL_FreeSurface(level_text_surf);
-        SDL_FreeSurface(money_text_surf);
-
-        SDL_RenderCopy(sdl.renderer, level_text_texture, NULL, &level);
-        SDL_RenderCopy(sdl.renderer, money_text_texture, NULL, &money);
-
-        SDL_DestroyTexture(level_text_texture);
-        SDL_DestroyTexture(money_text_texture);
+        sdl.render_pet_level();
+        sdl.render_money();
 
     //draw inventory
         if(sdl.inv_open == true)
@@ -222,25 +373,22 @@ int main()
 // DO THINGS ABOVE
 
         //swapping to render and clearing it
-        SDL_SetRenderTarget(sdl.renderer, NULL);
-        SDL_SetRenderDrawColor( sdl.renderer, 0xFF, 0xFF, 0xFF, 0xFF );
-        SDL_RenderClear(sdl.renderer);
+        sdl.render_target_screen();
+        sdl.clear_render_target();
 
         //writing the changes from sdl.texture to sdl.renderer
-        SDL_RenderCopy(sdl.renderer, sdl.texture, NULL, NULL);
-        SDL_RenderPresent(sdl.renderer );
+        sdl.render_to_target(sdl.texture);
+        SDL_RenderPresent(sdl.renderer);
 
+        //swapping back render target (NEVER RENDER DIRECTLY TO SCREEN)
+        sdl.render_target_texture();
 
         // Game updates
         game.update_status();
 
-
     }
-// Destroy pet
-    TTF_CloseFont(font);
+    sdl.close_game();
 
-    TTF_Quit();
-    SDL_Quit();
 
 
     return 0;

@@ -1,11 +1,8 @@
 #include "Shop.h"
-#include "../RoomLib/Rooms/Kitchen.h"
-#include "../RoomLib/Rooms/Bathroom.h"
-#include "../RoomLib/Rooms/Wardrobe.h"
 
-Shop::Shop(Room& room)
+Shop::Shop(std::string room_name)
 {
-    if (Kitchen* kitchen = dynamic_cast <Kitchen*> (&room))
+    if (room_name == "Kitchen")
     {
         itemList["apple"] = Attribute("apple", 15, 10);
         itemList["banana"] = Attribute("banana", 20, 15);
@@ -17,7 +14,7 @@ Shop::Shop(Room& room)
         itemList["cake"] = Attribute("cake", 25, 20);
     }
 
-    if (Bathroom* bathroom = dynamic_cast <Bathroom*> (&room))
+    if (room_name == "Bathroom")
     {
         itemList["white_soap"] = Attribute("white soap", 15, 10);
         itemList["pink_soap"] = Attribute("pink soap", 20, 15);
@@ -29,7 +26,7 @@ Shop::Shop(Room& room)
         itemList["red_soap"] = Attribute("red soap", 25, 20);
     }
 
-    if (Wardrobe* wardrobe = dynamic_cast <Wardrobe*> (&room))
+    if (room_name == "Wardrobe")
     {
         itemList["t-shirt"] = Attribute("t-shirt", 15, 10);
         itemList["dress"] = Attribute("dress", 20, 15);

@@ -9,6 +9,7 @@
 #include "../RoomLib/Rooms/Wardrobe.h"
 // #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
+#include "../RoomLib/MiniGames/FoodDropGame.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -359,7 +360,7 @@ namespace TestShop{
 TEST(TestShop, ConstructorKitchen) {
     ListOfAttributes list(Attribute("apple", 1, 2));
     Kitchen kichen(list);
-    Shop shop(kichen);
+    Shop shop("Kitchen");
 
     EXPECT_EQ(shop.get_item("apple")->get_name(), "apple");
     EXPECT_EQ(shop.get_item("apple")->get_price(), 15);
@@ -371,7 +372,7 @@ TEST(TestShop, ConstructorKitchen) {
 TEST(TestShop, ConstructorBathroom) {
     ListOfAttributes list(Attribute("apple", 1, 2));
     Bathroom bathroom(list);
-    Shop shop(bathroom);
+    Shop shop("Bathroom");
 
     EXPECT_EQ(shop.get_item("blue_soap")->get_name(), "blue soap");
     EXPECT_EQ(shop.get_item("blue_soap")->get_price(), 20);
@@ -383,7 +384,7 @@ TEST(TestShop, ConstructorBathroom) {
 TEST(TestShop, ConstructorWardrobe) {
     ListOfAttributes list(Attribute("apple", 1, 2));
     Wardrobe wardrobe(list);
-    Shop shop(wardrobe);
+    Shop shop("Wardrobe");
 
     EXPECT_EQ(shop.get_item("dress")->get_name(), "dress");
     EXPECT_EQ(shop.get_item("dress")->get_price(), 20);
@@ -396,7 +397,7 @@ TEST(TestShop, BuyApple) {
     ListOfAttributes list(Attribute("apple", 1, 2));
     Pet pet("cat", 100, 10, 10, 10, 10, 10, 0);
     Kitchen kichen(list);
-    Shop shop(kichen);
+    Shop shop("Kitchen");
     EXPECT_EQ(pet.get_money(), 100);
     Attribute* item = shop.buy_item(pet, "apple");
     EXPECT_EQ(item->get_name(), "apple");
@@ -409,7 +410,7 @@ TEST(TestShop, BuyMilkshake) {
     ListOfAttributes list(Attribute("apple", 1, 2));
     Pet pet("cat", 100, 10, 10, 10, 10, 10, 0);
     Kitchen kichen(list);
-    Shop shop(kichen);
+    Shop shop("Kitchen");
     EXPECT_EQ(pet.get_money(), 100);
     Attribute* item = shop.buy_item(pet, "milkshake");
     EXPECT_EQ(item->get_name(), "milkshake");
@@ -417,5 +418,29 @@ TEST(TestShop, BuyMilkshake) {
     EXPECT_EQ(item->get_points(), 10);
     EXPECT_EQ(pet.get_money(), 90);
 }
+}
 
+namespace TestDropFoodGame{
+
+TEST(TestDropFoodGame, Constructor){
+    FoodDropGame game;
+    EXPECT_EQ(game.get_money(), 0);
+    EXPECT_EQ(game.get_game_state(), "new food generated");
+}
+
+TEST(TestDropFoodGame, ValidFoodName) {
+    FoodDropGame game;
+    game.set_food();
+    std::string curr_food = game.get_curr_food_name();
+    std::vector<std::string> valid_foods = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
+    EXPECT_NE(std::find(valid_foods.begin(), valid_foods.end(), curr_food), valid_foods.end());
+}
+
+TEST(TestDropFoodGame, ValidFoodPosition) {
+    FoodDropGame game;
+    game.set_food();
+    int curr_food_pos = game.get_food_x_pos();
+    EXPECT_GE(curr_food_pos, 5);
+    EXPECT_LE(curr_food_pos, 774);
+}
 }

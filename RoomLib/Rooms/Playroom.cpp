@@ -7,10 +7,10 @@ Playroom:: Playroom(const ListOfAttributes& a) : Room(a)
 
 void Playroom::use_attribute(Pet& pet)
 {
-    //pobierz attribute - wybraną grę
+    // pobierz attribute - wybraną grę
     // ustaw wskaźnik zwierzaka
-    // uruchom grę
     current_attribute = get_attribute();
-    pet.set_bored(current_attribute.get_id());
+    pet.set_bored(current_attribute.get_points());
     //uruchom grę
+    //pet.play_minigame()
 }

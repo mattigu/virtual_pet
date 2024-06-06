@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+#include "../RoomLib/Attribute.h"
 
 // Zwierzak ma wskaźnik na aktualnie 'założone ubranie'
 // Będzie to potrzebne przy przebieraniu
@@ -19,7 +20,7 @@ private:
     int energy = 0; // 0 - no energy, 100 - full of energy
     int clean = 0; // 0 - dirty, 100 - clean
     bool sleeping = false;
-    // Clothes * current_clothes = nullptr
+    Attribute* current_clothes = nullptr;
 public:
     Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean, bool sleeping);
     Pet() = default;
@@ -44,6 +45,8 @@ public:
     void set_energy(int sleep_points) noexcept;
     void set_clean(int clean_points) noexcept;
     void set_sleeping(bool sleeping) noexcept;
+
+    Attribute* change_clothes(Attribute& new_clothes);
 
 };
 

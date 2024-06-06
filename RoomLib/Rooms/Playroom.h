@@ -7,4 +7,5 @@ class Playroom : public Room
 public:
     Playroom(const ListOfAttributes& a);
     void use_attribute(Pet& pet) override;
+    //void play_minigame(Minigame& minigame);
 };

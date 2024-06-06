@@ -8,9 +8,8 @@ Bedroom:: Bedroom(const ListOfAttributes& a) : Room(a)
 void Bedroom::use_attribute(Pet& pet)
 {
     //pobierz attribute
-    //usuń attribute z listy
-    //zwiększ wskaźniki zwierzaka w zależności od atrybutu
-    current_attribute = get_attribute();
-    remove_attribute();
-    pet.set_hunger(current_attribute.get_id());
+    //use attribiute - włącz lampę czy użyj opaski na oczy
+    //current_attribute = get_attribute();
+    pet.set_sleeping(true);
+
 }

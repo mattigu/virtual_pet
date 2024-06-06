@@ -13,6 +13,7 @@ void Wardrobe::use_attribute(Pet& pet)
     // wstaw wybrany atrybut do zwierzaka
     // dodaj poprzednio usunięty ze zwierzaka atrybut do listy atrybutów
     current_attribute = get_attribute();
-    //remove_attribute();
+    Attribute* old_clothes = pet.change_clothes(current_attribute);
+    //attributes_in_room.add(old_clothes);
 
 }

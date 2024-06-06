@@ -11,6 +11,17 @@ void ListOfAttributes::add(Attribute a)
     vec.push_back(a);
 }
 
+void ListOfAttributes::remove()
+{
+
+    vec.erase(vec.begin() + i);
+
+    if (i == 0)
+        update_current();
+    else
+        prev();
+
+}
 
 ListOfAttributes::ListOfAttributes(Attribute a)
 {
@@ -21,6 +32,7 @@ ListOfAttributes::ListOfAttributes(Attribute a)
 
 Attribute ListOfAttributes::get_attribute()
 {
+    update_current();
     return current_attribute;
 }
 

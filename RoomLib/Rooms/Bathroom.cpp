@@ -3,6 +3,7 @@
 Bathroom:: Bathroom(const ListOfAttributes& a) : Room(a)
 {
     name = "Bathroom";
+    shop = Shop(name);
 }
 
 void Bathroom::use_attribute(Pet& pet)
@@ -10,7 +11,7 @@ void Bathroom::use_attribute(Pet& pet)
     //pobierz attribute
     //usuń attribute z listy
     //zwiększ wskaźniki zwierzaka w zależności od atrybutu
-    current_attribute = get_attribute();
+    Attribute current_attribute = get_attribute();
     remove_attribute();
     pet.set_clean(current_attribute.get_points());
 }

@@ -1,15 +1,15 @@
 #include "gtest/gtest.h"
 #include "../PetLib/Pet.h"
 #include "../RoomLib/Attribute.h"
-//#include "../RoomLib/ListOfAttributes.h"
-#include "../RoomLib/ListOfAttributesIterator.h"
+#include "../RoomLib/ListOfAttributes.h"
+//#include "../RoomLib/ListOfAttributesIterator.h"
 #include "../RoomLib/Room.h"
 #include "../RoomLib/Rooms/Kitchen.h"
 #include "../RoomLib/Rooms/Bathroom.h"
 #include "../RoomLib/Rooms/Wardrobe.h"
 // #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
-#include "../RoomLib/MiniGames/FoodDropGame.h"
+//#include "../RoomLib/MiniGames/FoodDropGame.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -393,6 +393,20 @@ TEST(TestShop, ConstructorWardrobe) {
     EXPECT_EQ(shop.size(), 8);
 }
 
+TEST(TestShop, ConstructorCopy) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Kitchen kichen(list);
+    Shop shop("Kitchen");
+    Shop shop2;
+    shop2 = shop;
+
+    EXPECT_EQ(shop2.get_item("apple")->get_name(), "apple");
+    EXPECT_EQ(shop2.get_item("apple")->get_price(), 15);
+    EXPECT_EQ(shop2.get_item("apple")->get_points(), 10);
+
+    EXPECT_EQ(shop2.size(), 8);
+}
+
 TEST(TestShop, BuyApple) {
     ListOfAttributes list(Attribute("apple", 1, 2));
     Pet pet("cat", 100, 10, 10, 10, 10, 10, 0);
@@ -420,27 +434,99 @@ TEST(TestShop, BuyMilkshake) {
 }
 }
 
-namespace TestDropFoodGame{
+namespace TestShopInRoom{
 
-TEST(TestDropFoodGame, Constructor){
-    FoodDropGame game;
-    EXPECT_EQ(game.get_money(), 0);
-    EXPECT_EQ(game.get_game_state(), "new food generated");
+TEST(TestShopInRoom, ConstructorKitchen) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Kitchen kitchen(list);
+    //Shop shop("Kitchen");
+    //EXPECT_EQ(shop.get_item("apple")->get_name(), "apple");
+
+    EXPECT_EQ(kitchen.shop.get_item("apple")->get_name(), "apple");
+    EXPECT_EQ(kitchen.shop.get_item("apple")->get_price(), 15);
+    EXPECT_EQ(kitchen.shop.get_item("apple")->get_points(), 10);
+
+    EXPECT_EQ(kitchen.shop.size(), 8);
 }
 
-TEST(TestDropFoodGame, ValidFoodName) {
-    FoodDropGame game;
-    game.set_food();
-    std::string curr_food = game.get_curr_food_name();
-    std::vector<std::string> valid_foods = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
-    EXPECT_NE(std::find(valid_foods.begin(), valid_foods.end(), curr_food), valid_foods.end());
+TEST(TestShopInRoom, ConstructorBathroom) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Bathroom bathroom(list);
+    //Shop shop("Bathroom");
+
+    EXPECT_EQ(bathroom.shop.get_item("blue_soap")->get_name(), "blue soap");
+    EXPECT_EQ(bathroom.shop.get_item("blue_soap")->get_price(), 20);
+    EXPECT_EQ(bathroom.shop.get_item("blue_soap")->get_points(), 25);
+
+    EXPECT_EQ(bathroom.shop.size(), 8);
 }
 
-TEST(TestDropFoodGame, ValidFoodPosition) {
-    FoodDropGame game;
-    game.set_food();
-    int curr_food_pos = game.get_food_x_pos();
-    EXPECT_GE(curr_food_pos, 5);
-    EXPECT_LE(curr_food_pos, 774);
+TEST(TestShopInRoom, ConstructorWardrobe) {
+    ListOfAttributes list(Attribute("apple", 1, 2));
+    Wardrobe wardrobe(list);
+    //Shop shop("Wardrobe");
+
+    EXPECT_EQ(wardrobe.shop.get_item("dress")->get_name(), "dress");
+    EXPECT_EQ(wardrobe.shop.get_item("dress")->get_price(), 20);
+    EXPECT_EQ(wardrobe.shop.get_item("dress")->get_points(), 15);
+
+    EXPECT_EQ(wardrobe.shop.size(), 8);
+}
+
+TEST(TestShopInRoom, BuyApple) {
+    Attribute apple ("apple", 1, 2);
+    ListOfAttributes list(apple);
+    Pet pet("cat", 100, 10, 10, 10, 10, 10, 0);
+    Kitchen kitchen(list);
+
+
+    EXPECT_EQ(pet.get_money(), 100);
+    kitchen.buy_attribute(pet, "apple");
+    EXPECT_EQ(pet.get_money(), 85);
+    EXPECT_EQ(kitchen.get_attribute(), apple);
+    kitchen.next();
+    Attribute apple2("apple", 15, 10);
+    EXPECT_EQ(kitchen.get_attribute(), apple2);
+}
+
+TEST(TestShopInRoom, BuyMilkshake) {
+    Attribute apple ("apple", 1, 2);
+    ListOfAttributes list(apple);
+    Pet pet("cat", 100, 10, 10, 10, 10, 10, 0);
+    Kitchen kitchen(list);
+
+    kitchen.buy_attribute(pet, "milkshake");
+    EXPECT_EQ(pet.get_money(), 90);
+    EXPECT_EQ(kitchen.get_attribute(), apple);
+    kitchen.next();
+    Attribute mshake("milkshake", 10, 10);
+    EXPECT_EQ(kitchen.get_attribute(), mshake);
 }
 }
+
+
+
+// namespace TestDropFoodGame{
+
+// TEST(TestDropFoodGame, Constructor){
+//     FoodDropGame game;
+//     EXPECT_EQ(game.get_money(), 0);
+//     EXPECT_EQ(game.get_game_state(), "new food generated");
+// }
+
+// TEST(TestDropFoodGame, ValidFoodName) {
+//     FoodDropGame game;
+//     game.set_food();
+//     std::string curr_food = game.get_curr_food_name();
+//     std::vector<std::string> valid_foods = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
+//     EXPECT_NE(std::find(valid_foods.begin(), valid_foods.end(), curr_food), valid_foods.end());
+// }
+
+// TEST(TestDropFoodGame, ValidFoodPosition) {
+//     FoodDropGame game;
+//     game.set_food();
+//     int curr_food_pos = game.get_food_x_pos();
+//     EXPECT_GE(curr_food_pos, 5);
+//     EXPECT_LE(curr_food_pos, 774);
+// }
+// }

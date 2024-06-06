@@ -1,6 +1,6 @@
 #pragma once
 #include "../PetLib/Pet.h"
-// #include "../RoomLib/Room.h"
+// #include "../RoomLib/Room2.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
 #include <fstream>
@@ -9,9 +9,9 @@
 #include <vector>
 #include <array>
 
-struct Room
+struct Room2
     {
-        Room(std::string name, std::vector<std::string> inventory= {"jajo", "chleb"})
+        Room2(std::string name, std::vector<std::string> inventory= {"jajo", "chleb"})
         {
             this->name = name;
             this->inventory = inventory;
@@ -24,8 +24,8 @@ class Game
 {
 private:
 
-    std::array<Room, 4> rooms{Room("Bedroom"), Room("Bathroom"), Room("Kitchen"), Room("Playroom")};
-    std::array<Room, 4>::iterator current_room = rooms.begin();
+    std::array<Room2, 4> rooms{Room2("Bedroom"), Room2("Bathroom"), Room2("Kitchen"), Room2("Playroom")};
+    std::array<Room2, 4>::iterator current_room = rooms.begin();
 
     unsigned int TICKRATE = 1; //seconds
     std::string save_path;
@@ -46,7 +46,7 @@ public:
     void next_room();
     void prev_room();
 
-    Room get_current_room() const noexcept;
+    Room2 get_current_room() const noexcept;
     void use_item();
 
     static std::vector<std::string> save_files(std::string directory_path = "../savefiles");

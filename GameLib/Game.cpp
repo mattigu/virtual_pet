@@ -176,7 +176,7 @@ void Game::use_item()
 }
 
 
-Room Game::get_current_room() const noexcept
+Room2 Game::get_current_room() const noexcept
 {
     return *current_room;
 }

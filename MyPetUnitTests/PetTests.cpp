@@ -7,9 +7,9 @@
 #include "../RoomLib/Rooms/Kitchen.h"
 #include "../RoomLib/Rooms/Bathroom.h"
 #include "../RoomLib/Rooms/Wardrobe.h"
-// #include "../GameLib//Game.h"
+#include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
-//#include "../RoomLib/MiniGames/FoodDropGame.h"
+#include "../RoomLib/MiniGames/FoodDropGame.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -521,28 +521,14 @@ TEST(TestShopInRoom, BuyMilkshake) {
 }
 
 
-
-// namespace TestDropFoodGame{
 namespace TestFoodDropGame{
 
-// TEST(TestDropFoodGame, Constructor){
-//     FoodDropGame game;
-//     EXPECT_EQ(game.get_money(), 0);
-//     EXPECT_EQ(game.get_game_state(), "new food generated");
-// }
 TEST(TestFoodDropGame, Constructor){
     FoodDropGame game;
     EXPECT_EQ(game.get_money(), 0);
     EXPECT_EQ(game.get_game_state(), "new food generated");
 }
 
-// TEST(TestDropFoodGame, ValidFoodName) {
-//     FoodDropGame game;
-//     game.set_food();
-//     std::string curr_food = game.get_curr_food_name();
-//     std::vector<std::string> valid_foods = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
-//     EXPECT_NE(std::find(valid_foods.begin(), valid_foods.end(), curr_food), valid_foods.end());
-// }
 TEST(TestFoodDropGame, ValidFoodName) {
     FoodDropGame game;
     game.set_food();
@@ -551,14 +537,6 @@ TEST(TestFoodDropGame, ValidFoodName) {
     EXPECT_NE(std::find(valid_foods.begin(), valid_foods.end(), curr_food), valid_foods.end());
 }
 
-// TEST(TestDropFoodGame, ValidFoodPosition) {
-//     FoodDropGame game;
-//     game.set_food();
-//     int curr_food_pos = game.get_food_x_pos();
-//     EXPECT_GE(curr_food_pos, 5);
-//     EXPECT_LE(curr_food_pos, 774);
-// }
-// }
 TEST(TestFoodDropGame, ValidFoodPosition) {
     FoodDropGame game;
     game.set_food();

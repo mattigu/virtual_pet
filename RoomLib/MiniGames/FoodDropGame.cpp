@@ -18,6 +18,11 @@ void FoodDropGame::set_food()
     game_state = "new food generated";
 }
 
+void FoodDropGame::set_food_x_pos(int pos)
+{
+    food_x_pos = pos;
+}
+
 std::string FoodDropGame::get_curr_food_name() const noexcept
 {
     return curr_food;
@@ -37,3 +42,26 @@ std::string FoodDropGame::get_game_state() const noexcept
 {
     return game_state;
 }
+
+void FoodDropGame::check_positions(int pet_x_pos, int food_y_pos) noexcept
+{
+    if (food_y_pos - food_height <= 0)
+        game_state = "game over";
+    else if (food_y_pos - food_height > pet_y_pos)
+        game_state = "no change";
+    else
+    {
+        if (food_x_pos >= pet_x_pos && food_x_pos <= pet_x_pos + pet_width)
+        {
+            money += 1;
+            set_food();
+        }
+        else if (food_x_pos + food_width >= pet_x_pos && food_x_pos + food_width <= pet_x_pos + pet_width)
+        {
+            money += 1;
+            set_food();
+        }
+        else
+            game_state = "no change";
+    }
+}  

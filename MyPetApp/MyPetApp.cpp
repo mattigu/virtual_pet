@@ -19,12 +19,10 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     this->renderer = SDL_CreateRenderer(window, -1, 0);
     this->texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
     this->empty_status_bars_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
+    this->minigame_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
     this->font = TTF_OpenFont("../fonts/comic_sans.ttf", TEXT_SIZE);
 
     render_target_texture(texture);
-    //pet objects
-
-    //drag and drop
 
 
     //initializing some textures
@@ -133,6 +131,7 @@ void SDL_Game::render_to_target(SDL_Texture * texture, SDL_Rect * rectangle)
 void SDL_Game::update_level_texture()
 {
     SDL_Color level_text_colour = { 0, 0, 0 };
+
     int texW = 0;
     int texH = 0;
 
@@ -259,8 +258,14 @@ void SDL_Game::render_status_bars()
 void SDL_Game::next_frame()
 {
     game.update_status();
-    //updates
     pet_status = {game.get_pet().get_status()};
+}
+
+void SDL_Game::minigame_test()
+{
+    SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
+    SDL_Rect fill = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4, SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 };
+    SDL_RenderFillRect( renderer, &fill );
 }
 
 
@@ -286,15 +291,13 @@ int main()
     TTF_Init();
 
     Game game("save0");
-    // SDL_Init(SDL_INIT_VIDEO);
-    // TTF_Init();
     SDL_Game sdl(game);
 
-//sdl.font
 
 
     SDL_Event event;
     bool quit = false;
+    bool minigame = true;
     while (!quit)
     {
         SDL_Delay(1);
@@ -377,37 +380,59 @@ int main()
         }
 
         //swapping to sdl.texture
-        sdl.render_target_texture(sdl.texture);
-        sdl.clear_render_target();
 
 // DO THINGS HERE TO sdl.texture
 
-        // Draw room background
-        sdl.render_current_room();
-        // Draw pet
-        sdl.render_pet();
 
-        // Draw status bars
-        sdl.render_status_bars();
+        sdl.render_target_texture(sdl.texture);
+        sdl.clear_render_target();
 
-    // Draw money/level
-        sdl.render_pet_level();
-        sdl.render_money();
-
-    //draw inventory
-        if(sdl.inv_open == true)
+        if (minigame == false)
         {
-            for (auto const& rect : sdl.inv_rectangles)
+            // Draw room background
+            sdl.render_current_room();
+            // Draw pet
+            sdl.render_pet();
+
+            // Draw status bars
+            sdl.render_status_bars();
+
+        // Draw money/level
+            sdl.render_pet_level();
+            sdl.render_money();
+
+        //draw inventory
+            if(sdl.inv_open == true)
             {
-                if (rect == sdl.selectedRect)
-                    SDL_SetRenderDrawColor(sdl.renderer, 0, 0, 255, 255);
-                else
-                    SDL_SetRenderDrawColor(sdl.renderer, 0, 255, 0, 255);
+                for (auto const& rect : sdl.inv_rectangles)
+                {
+                    if (rect == sdl.selectedRect)
+                        SDL_SetRenderDrawColor(sdl.renderer, 0, 0, 255, 255);
+                    else
+                        SDL_SetRenderDrawColor(sdl.renderer, 0, 255, 0, 255);
 
-                SDL_RenderFillRect(sdl.renderer, rect);
+                    SDL_RenderFillRect(sdl.renderer, rect);
 
+                }
             }
         }
+        else //DO MINIGAME HERE
+        {
+            sdl.render_target_texture(sdl.minigame_texture);
+            sdl.clear_render_target();
+
+            // use render_to_target(texture, &rectangle)
+            // texture is the thing you want to copy to screen
+
+            sdl.minigame_test(); // draws rectangle to screen
+
+            // copies your minigame texture to the main one which then gets displayed on screen
+            sdl.render_target_texture(sdl.texture);
+            sdl.render_to_target(sdl.minigame_texture);
+        }
+
+
+
 
 // DO THINGS ABOVE
 
@@ -416,6 +441,7 @@ int main()
         sdl.clear_render_target();
 
         //writing the changes from sdl.texture to sdl.renderer
+
         sdl.render_to_target(sdl.texture);
         SDL_RenderPresent(sdl.renderer);
 

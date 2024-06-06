@@ -10,6 +10,8 @@
 //This class stores information used for gui
 
 //rendering rules:
+//rendering is always set to main texture
+//if rendering to different texture, swap beforehand, switch the rendering target back with render_target_texture(texture)
 
 
 class SDL_Game
@@ -89,7 +91,6 @@ public:
     void render_fill_bars();
     void render_status_bars();
 
-
     void clear_inv_boxes();
     void next_room();
     void prev_room();
@@ -98,6 +99,10 @@ public:
 
     void next_frame();
 
+
+//minigame
+    SDL_Texture* minigame_texture;
+    void minigame_test(); // draw box
 
 
 };

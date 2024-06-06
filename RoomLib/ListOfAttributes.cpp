@@ -1,36 +1,49 @@
 #include "ListOfAttributes.h"
 
-/*
-zaimplementowany głupi 'iterator' !!!
-chciałabym to zrobić z iteratorem, ale mam błąd przy zwracaniu atrybutu przy dereferencji
-patrz: ListOfAttributesIterator.cpp
-*/
 
-void ListOfAttributes::add(Attribute a)
+void ListOfAttributes::add(Attribute* a)
 {
     vec.push_back(a);
 }
 
 void ListOfAttributes::remove()
 {
-
+    delete vec[i];
     vec.erase(vec.begin() + i);
-
     if (i == 0)
         update_current();
     else
         prev();
-
 }
 
-ListOfAttributes::ListOfAttributes(Attribute a)
+ListOfAttributes::ListOfAttributes()
 {
-    vec.push_back(a);
-    update_current();
+    current_attribute = nullptr;
 }
 
+ListOfAttributes::ListOfAttributes(const std::vector<Attribute*>& given_vec)
+{
+    vec = given_vec;
+    current_attribute = vec[0];
+}
 
-Attribute ListOfAttributes::get_attribute()
+ListOfAttributes::~ListOfAttributes()
+{
+    for (auto i : vec)
+    {
+        delete i;
+    }
+    vec.clear();
+}
+
+// ListOfAttributes::ListOfAttributes(Attribute a)
+// {
+//     vec.push_back(a);
+//     update_current();
+// }
+
+
+Attribute* ListOfAttributes::get_attribute()
 {
     update_current();
     return current_attribute;

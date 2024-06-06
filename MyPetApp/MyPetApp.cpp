@@ -303,6 +303,9 @@ int main()
         SDL_Delay(1);
         SDL_PollEvent(&event);
 
+        if(minigame ==false)
+        {
+
         switch (event.type)
         {
             case SDL_QUIT:
@@ -377,6 +380,16 @@ int main()
                 }
 
                 break;
+        }
+        }
+        else
+        {
+        switch (event.type) // MINIGAME INPUT HERE
+        {
+            case SDL_QUIT:
+                quit = true;
+                break;
+        }
         }
 
         //swapping to sdl.texture

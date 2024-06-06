@@ -24,6 +24,7 @@ Pet::Pet(std::string name, int money, int points, int hunger, int bored, int ene
     this->energy = energy;
     this->clean = clean;
     this->sleeping = sleeping;
+    this->current_clothes = nullptr;
     update_level();
 }
 
@@ -146,4 +147,10 @@ Attribute* Pet::change_clothes(Attribute& new_clothes)
     Attribute* old_clothes = current_clothes;
     current_clothes = &new_clothes;
     return old_clothes;
+}
+
+Attribute Pet::get_clothes() const noexcept
+{
+
+    return Attribute(*current_clothes);
 }

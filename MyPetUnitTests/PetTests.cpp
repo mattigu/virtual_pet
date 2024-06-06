@@ -329,7 +329,7 @@ namespace TestKitchen
     EXPECT_EQ(room.get_attribute(), a);
 }
 
-  TEST(TestKitchen, Constructor2) {
+TEST(TestKitchen, Constructor2) {
     Attribute a("apple", 20, 30);
     Attribute b("banana", 30, 40);
     Attribute m("mango", 10, 40);
@@ -343,6 +343,22 @@ namespace TestKitchen
     //EXPECT_EQ(room.get_attribute(), a);
     room.use_attribute(pet);
     EXPECT_EQ(pet.get_hunger(), 40);
+}
+}
+
+namespace TestWardrobe{
+
+  TEST(TestWardrobe, DressPet) {
+    Attribute dress("dress", 20, 15);
+    Attribute skirt("skirt", 30, 30);
+    ListOfAttributes list(dress);
+    list.add(skirt);
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
+    Wardrobe wardrobe(list);
+
+    EXPECT_EQ(wardrobe.get_attribute(), dress);
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), dress);
 }
 }
 

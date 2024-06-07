@@ -1,19 +1,19 @@
 #pragma once
 #include "Attribute.h"
 #include <vector>
+#include <algorithm>
 #include <stdexcept>
 
 class ListOfAttributes
 {
 private:
+	const int MAX_SIZE = 20 ;
 	std::vector<Attribute*> vec;
-	Attribute current_attribute;
 	//std::vector<Attribute>::iterator iter;
 	int i = 0; //głupi iterator
-	void update_current();
 public:
 	ListOfAttributes() = default; //czy zawsze jest potrzebny default constructor??
-	ListOfAttributes(std::vector<Attribute*> a); //nie może być pusta lista, może stworzę atrybut empty??
+	ListOfAttributes(std::vector<Attribute*>& a); //nie może być pusta lista, może stworzę atrybut empty??
 	~ListOfAttributes();
 	//ListOfAttributes(const Attribute& a);
 	void add(Attribute* a);
@@ -23,6 +23,9 @@ public:
 	Attribute* get_pointer(); //actually returns a pointer
 	void next() noexcept;
 	void prev()	noexcept;
+
+	bool full() const noexcept;
+	bool empty() const noexcept;
 
 	size_t size() const noexcept; //do testów
 };

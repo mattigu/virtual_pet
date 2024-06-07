@@ -102,39 +102,25 @@ void Pet::increase_points(int points) noexcept
     update_level();
 }
 
+// These setters only allow the stat to be in range of <0, 100>
 void Pet::set_hunger(int food_points) noexcept
 {
-    if (food_points < 0)
-        hunger = std::max(0, hunger + food_points);
-    else
-        hunger = std::min(100, hunger + food_points);
-
-    // this also works
-    // hunger = std::max(0, std::min(hunger + food_points, 100));
+    hunger = std::max(0, std::min(hunger + food_points, 100));
 }
 
 void Pet::set_bored(int play_points) noexcept
 {
-    if (play_points < 0)
-        bored = std::max(0, bored + play_points);
-    else
-        bored = std::min(100, bored + play_points);
+    bored = std::max(0, std::min(bored + play_points, 100));
 }
 
 void Pet::set_energy(int sleep_points) noexcept
 {
-    if (sleep_points < 0)
-        energy = std::max(0, energy+ sleep_points);
-    else
-        energy = std::min(100, energy + sleep_points);
+    energy = std::max(0, std::min(energy + sleep_points, 100));
 }
 
 void Pet::set_clean(int clean_points) noexcept
 {
-    if (clean_points < 0)
-        clean = std::max(0, clean + clean_points);
-    else
-        clean = std::min(100, clean + clean_points);
+    clean = std::max(0, std::min(clean + clean_points, 100));
 }
 
 void Pet::set_sleeping(bool sleeping) noexcept

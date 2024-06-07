@@ -6,7 +6,7 @@
 #include "../RoomLib/Rooms/Kitchen.h"
 #include "../RoomLib/Rooms/Bathroom.h"
 #include "../RoomLib/Rooms/Wardrobe.h"
-#include "../RoomLib/Rooms/Playroom.h"
+// #include "../RoomLib/Rooms/Playroom.h"
 #include "../RoomLib/Rooms/Bedroom.h"
 #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
@@ -411,18 +411,16 @@ namespace TestBathroom{
 
 namespace TestWardrobe{
 
-//   TEST(TestWardrobe, DressPet) {
-//     Attribute dress("dress", 20, 15);
-//     Attribute skirt("skirt", 30, 30);
-//     ListOfAttributes list(dress);
-//     list.add(skirt);
-//     Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
-//     Wardrobe wardrobe(list);
+  TEST(TestWardrobe, Constructor) {
+    Attribute*dress = new Attribute("dress", 20, 15);
+    Attribute*skirt = new Attribute("skirt", 30, 30);
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
 
-//     EXPECT_EQ(wardrobe.get_attribute(), dress);
-//     wardrobe.use_attribute(pet);
-//     EXPECT_EQ(pet.get_clothes(), dress);
-// }
+    std::vector<Attribute*> inventory{dress, skirt};
+    Wardrobe wardrobe(inventory);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+  }
+
   TEST(TestWardrobe, DressPet) {
 
     //items read from json
@@ -439,8 +437,128 @@ namespace TestWardrobe{
 
     wardrobe.use_attribute(pet);
     EXPECT_EQ(pet.get_clothes(), *skirt);
+}
+  TEST(TestWardrobe, DressPetFewTimes) {
+    Attribute*dress = new Attribute("dress", 20, 15);
+    Attribute*skirt = new Attribute("skirt", 30, 30);
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
+
+    std::vector<Attribute*> inventory{dress, skirt};
+    Wardrobe wardrobe(inventory);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *dress);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), skirt);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *skirt);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *dress);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), skirt);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *skirt);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+  }
+
+  TEST(TestWardrobe, DressPetChoosenAttribute) {
+    Attribute*dress = new Attribute("dress", 20, 15);
+    Attribute*skirt = new Attribute("skirt", 30, 30);
+    Attribute*shoes = new Attribute("shoes", 25, 20);
+    Attribute*hat = new Attribute("hat", 10, 10);
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
+
+    std::vector<Attribute*> inventory{dress, skirt, shoes, hat};
+    Wardrobe wardrobe(inventory);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+    wardrobe.next();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), skirt);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *skirt);
+
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), shoes);
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *shoes);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), hat);
+
+    wardrobe.prev();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+    wardrobe.prev();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), skirt);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *skirt);
+  }
+
+  TEST(TestWardrobe, DressPetOnlyOneAttribute) {
+    Attribute*dress = new Attribute("dress", 20, 15);
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
+
+    std::vector<Attribute*> inventory{dress};
+    Wardrobe wardrobe(inventory);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.next();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.prev();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *dress);
+
+    wardrobe.next();
+    //EXPECT_EQ(wardrobe.get_attribute_pointer(), nullptr);
+    // zwraca error że size 0 czyli jest git
+
+    // wardrobe.use_attribute(pet);
+    // EXPECT_EQ(pet.get_clothes(), *dress);
+
+  }
 
 }
+
+// namespace TestPlayroom{
+//   TEST(TestPlayroom, Constructor)
+//   {
+//     Attribute*falling_fruits = new Attribute("fallingfruits", 0, 20);
+//     Pet pet;
+
+//     std::vector<Attribute*> inventory{falling_fruits};//this will be created from json using game
+
+//     EXPECT_EQ(pet.get_bored(), 0);
+// //debugger certified(improve the test)
+//     Playroom playroom(inventory);
+//     playroom.use_attribute(pet);
+//     EXPECT_EQ(pet.get_bored(), 20);
+//     //pamiętać aby w game po uruchomieniu gry zrobić set_status
+
+//     playroom.use_attribute(pet);
+//     EXPECT_EQ(pet.get_bored(), 40);
+//   }
+
+
+namespace TestBedroom{
+  TEST(TestBedroom, Constructor)
+  {
+    Attribute*eyeband = new Attribute("eyeband", 0, 0);
+    Pet pet;
+    EXPECT_EQ(pet.get_sleeping(), false);
+    std::vector<Attribute*> inventory{eyeband};//this will be created from json using game
+
+//debugger certified(improve the test)
+    Bedroom bedroom(inventory);
+    bedroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_sleeping(), true);
+
+    bedroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_sleeping(), false);
+  }
+
 }
 
 namespace TestPlayroom{
@@ -699,6 +817,4 @@ TEST(TestFoodDropGame, CatchFoodRight) {
     EXPECT_EQ(game.get_game_state(), "new food generated");
     EXPECT_EQ(game.get_money(), 1);
 }
-
-}*/
 }

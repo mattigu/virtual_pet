@@ -44,5 +44,5 @@ void Room::add_item(Attribute* item)
 
 void Room::buy_item()
 {
-//
+    //i will do this later idk how my shop will work yet
 }

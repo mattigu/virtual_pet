@@ -64,13 +64,11 @@ void ListOfAttributes::update_current()
 
 void ListOfAttributes::next() noexcept
 {
-    if (i == vec.size()-1){
+    if(i++==vec.size())
+    {
         i = 0;
     }
-    else
-    {
-        ++i;
-    }
+
     update_current();
 
 }
@@ -78,14 +76,11 @@ void ListOfAttributes::next() noexcept
 
 void ListOfAttributes::prev() noexcept
 {
-    if (i == 0)
+    if(i-- == 0)
     {
         i = vec.size() - 1;
     }
-    else
-    {
-        --i;
-    }
+
     update_current();
 }
 

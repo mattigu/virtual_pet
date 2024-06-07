@@ -108,7 +108,7 @@ public:
     // background
     SDL_Texture* background_texture;
     SDL_Rect backgroud_rect = {0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
-    void preload_food_drop_background_texture();
+    void preload_background_texture();
     void render_background();
 
     // food
@@ -117,8 +117,10 @@ public:
     SDL_Rect food_rect = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
     void render_food();
     void load_food_texture();
-    int food_y_pos = 0;
+
+    int food_y_pos;
     int food_x_pos;
+    
     void move_food();
     void new_food();
 

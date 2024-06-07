@@ -32,10 +32,12 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     update_money_texture();
     preload_room_textures();
     preload_pet_texture();
-    preload_food_drop_background_texture();
+    preload_empty_status_bars_with_labels();
+
+    // minigame
+    preload_background_texture();
     new_food();
     load_food_texture();
-    preload_empty_status_bars_with_labels();
 
 }
 
@@ -270,7 +272,7 @@ void SDL_Game::next_frame()
     pet_status = {game.get_pet().get_status()};
 }
 
-void SDL_Game::preload_food_drop_background_texture()
+void SDL_Game::preload_background_texture()
 {
     std::string food_drop_im_path = room_images_dir + "food_drop_background.bmp";
     SDL_Surface * food_drop_im = SDL_LoadBMP(food_drop_im_path.c_str());
@@ -310,6 +312,7 @@ void SDL_Game::new_food()
     std::string curr_food = food_list[random_nb];
     food_im_path = food_images_dir + curr_food + ".bmp";
     food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
+    food_y_pos = 0;
 }
 
 void SDL_Game::render_pet2()
@@ -379,8 +382,8 @@ void SDL_Game::render_game_over()
 void SDL_Game::move_food()
 {
     current_time = SDL_GetTicks();
-    if (current_time > last_move_time + 5) {
-        food_y_pos =  food_y_pos + 2;
+    if (current_time > last_move_time + 4) {
+        food_y_pos =  food_y_pos + 3;
         last_move_time = current_time;
     }
 }
@@ -394,7 +397,9 @@ void SDL_Game::new_game()
 
 void SDL_Game::exit_game()
 {
-    end_game = true; 
+    end_game = true;
+    this->font = TTF_OpenFont("../fonts/comic_sans.ttf", TEXT_SIZE);
+    new_food();
 }
 
 
@@ -563,7 +568,10 @@ int main()
                     if (SDL_PointInRect(&sdl.mousePos, &sdl.play_again_rect))
                         sdl.new_game();
                     if (SDL_PointInRect(&sdl.mousePos, &sdl.exit_rect))
+                    {
                         sdl.exit_game();
+                        minigame = false;
+                    }
                 }
                 break;
             case SDL_MOUSEMOTION:

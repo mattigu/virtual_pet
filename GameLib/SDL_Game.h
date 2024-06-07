@@ -112,10 +112,7 @@ public:
     void render_background();
 
     // food
-    std::vector <std::string> food_list = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
-    int random_nb = rand() % food_list.size();
-    std::string curr_food = food_list[random_nb];
-    std::string food_im_path = food_images_dir + curr_food + ".bmp";
+    std::string food_im_path;
     SDL_Texture * food_texture;
     SDL_Rect food_rect = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
     void render_food();

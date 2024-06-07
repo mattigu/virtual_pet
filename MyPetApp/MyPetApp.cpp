@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include "Game.h"
 #include "SDL_Game.h"
+#include <ctime>
 
 // MOVED CLASS IMPLEMENTATION HERE DUE TO UNRESOLVABLE sdl.font LOADING ISSUES
 
@@ -32,6 +33,8 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     preload_room_textures();
     preload_pet_texture();
     preload_food_drop_background_texture();
+    new_food();
+    load_food_texture();
     preload_empty_status_bars_with_labels();
 
 }
@@ -301,6 +304,7 @@ void SDL_Game::load_food_texture()
 
 void SDL_Game::new_food()
 {
+    srand(static_cast<unsigned int>(time(0)));
     std::vector <std::string> food_list = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
     int random_nb = rand() % food_list.size();
     std::string curr_food = food_list[random_nb];
@@ -530,7 +534,6 @@ int main()
             // use render_to_target(texture, &rectangle)
             // texture is the thing you want to copy to screen
             sdl.render_background();
-            sdl.load_food_texture();
             sdl.render_food(); 
             sdl.render_floor();
             sdl.render_pet2();

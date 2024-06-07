@@ -42,7 +42,7 @@ void Room::add_item(Attribute* item)
     attributes_in_room.add(item);
 }
 
-void Room::buy_item()
-{
-//
-}
+// void Room::buy_item()
+// {
+// //
+// }

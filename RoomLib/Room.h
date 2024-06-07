@@ -21,7 +21,7 @@ public:
     void next(); // przesuwa wskaźnik current attribute
     void prev(); // przesuwa wskaźnik current attribute
     void add_item(Attribute* item);
-    void buy_item();
+    // void buy_item();
 
     Shop shop;
     void buy_attribute(Pet& pet, std::string name);

@@ -31,6 +31,7 @@ void ListOfAttributes::remove(bool del)
 
 ListOfAttributes::ListOfAttributes(std::vector<Attribute*> a)
 {
+    // vec.reserve(3);
     vec = a;
     update_current();
 }

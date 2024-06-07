@@ -6,6 +6,8 @@
 #include "../RoomLib/Rooms/Kitchen.h"
 #include "../RoomLib/Rooms/Bathroom.h"
 #include "../RoomLib/Rooms/Wardrobe.h"
+#include "../RoomLib/Rooms/Playroom.h"
+#include "../RoomLib/Rooms/Bedroom.h"
 #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
 #include "../RoomLib/MiniGames/FoodDropGame.h"
@@ -202,116 +204,150 @@ TEST(TestAttribute, Assign) {
 }
 
 namespace TestListOfAttributes{
-// TEST(TestListOfAttribute, Constructor) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     EXPECT_EQ(list.get_attribute(), a);
-//     EXPECT_EQ(list.size(), 1);
-// }
+TEST(TestListOfAttribute, Constructor) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    std::vector<Attribute*> vec;
+    vec.push_back(a_ptr);
+    ListOfAttributes list(vec);
 
-// TEST(TestListOfAttribute, AddFirstElement) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     Attribute b("banana", 30, 40);
-//     list.add(b);
-//     EXPECT_EQ(list.size(), 2);
-// }
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    EXPECT_EQ(list.get_attribute(), *a_ptr);
+    EXPECT_EQ(list.size(), 1);
+}
 
-// TEST(TestListOfAttribute, Next) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     Attribute b("banana", 30, 40);
-//     list.add(b);
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), b);
-// }
 
-// TEST(TestListOfAttribute, Previous) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     Attribute b("banana", 30, 40);
-//     list.add(b);
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), b);
-// }
+TEST(TestListOfAttribute, AddElement) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    std::vector<Attribute*> vec;
+    vec.push_back(a_ptr);
+    ListOfAttributes list(vec);
+    EXPECT_EQ(list.size(), 1);
 
-// TEST(TestListOfAttribute, NextThroughAllList) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     Attribute b("banana", 30, 40);
-//     Attribute m("mango", 10, 40);
-//     list.add(b);
-//     list.add(m);
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), b);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), m);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), b);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), m);
-// }
+    Attribute* b_ptr = new Attribute("banana", 30, 40);
+    list.add(b_ptr);
+    EXPECT_EQ(list.size(), 2);
+}
 
-// TEST(TestListOfAttribute, PreviousThroughAllList) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     Attribute b("banana", 30, 40);
-//     Attribute m("mango", 10, 40);
-//     list.add(b);
-//     list.add(m);
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), m);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), b);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), m);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), b);
-// }
 
-// TEST(TestListOfAttribute, NextAndPrev) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     Attribute b("banana", 30, 40);
-//     Attribute m("mango", 10, 40);
-//     list.add(b);
-//     list.add(m);
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), b);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), m);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), b);
-//     list.prev();
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), b);
-// }
+TEST(TestListOfAttribute, Next) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    std::vector<Attribute*> vec = {a_ptr};
+    ListOfAttributes list(vec);
+    EXPECT_EQ(list.size(), 1);
 
-// TEST(TestListOfAttribute, Remove) {
-//     Attribute a("apple", 20, 30);
-//     ListOfAttributes list(a);
-//     Attribute b("banana", 30, 40);
-//     Attribute m("mango", 10, 40);
-//     list.add(b);
-//     list.add(m);
-//     EXPECT_EQ(list.get_attribute(), a);
-//     list.remove();
-//     EXPECT_EQ(list.get_attribute(), b);
-//     list.next();
-//     EXPECT_EQ(list.get_attribute(), m);
-//     list.remove();
-//     EXPECT_EQ(list.get_attribute(), b);
-// }
+    Attribute* b_ptr = new Attribute("banana", 30, 40);
+    list.add(b_ptr);
+
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+}
+
+
+TEST(TestListOfAttribute, Previous) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    std::vector<Attribute*> vec = {a_ptr};
+    ListOfAttributes list(vec);
+    EXPECT_EQ(list.size(), 1);
+
+    Attribute* b_ptr = new Attribute("banana", 30, 40);
+    list.add(b_ptr);
+
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+}
+
+TEST(TestListOfAttribute, NextThroughAllList) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    Attribute* b_ptr = new Attribute("banana", 30, 40);
+    Attribute* m_ptr = new Attribute ("mango", 10, 40);
+    std::vector<Attribute*> vec = {a_ptr, b_ptr, m_ptr};
+    ListOfAttributes list(vec);
+
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+}
+
+TEST(TestListOfAttribute, PreviousThroughAllList) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    Attribute* b_ptr = new Attribute("banana", 30, 40);
+    Attribute* m_ptr = new Attribute ("mango", 10, 40);
+    std::vector<Attribute*> vec = {a_ptr, b_ptr, m_ptr};
+    ListOfAttributes list(vec);
+
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+}
+
+TEST(TestListOfAttribute, NextAndPrev) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    Attribute* b_ptr = new Attribute("banana", 30, 40);
+    Attribute* m_ptr = new Attribute ("mango", 10, 40);
+    std::vector<Attribute*> vec = {a_ptr, b_ptr, m_ptr};
+    ListOfAttributes list(vec);
+
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.prev();
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+}
+
+TEST(TestListOfAttribute, Remove) {
+    Attribute* a_ptr = new Attribute("apple", 20, 30);
+    Attribute* b_ptr = new Attribute("banana", 30, 40);
+    Attribute* m_ptr = new Attribute ("mango", 10, 40);
+    std::vector<Attribute*> vec = {a_ptr, b_ptr, m_ptr};
+    ListOfAttributes list(vec);
+
+    EXPECT_EQ(list.get_pointer(), a_ptr);
+    list.remove();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+    list.next();
+    EXPECT_EQ(list.get_pointer(), m_ptr);
+    list.remove();
+    EXPECT_EQ(list.get_pointer(), b_ptr);
+}
+
 }
 
 namespace TestKitchen
@@ -368,9 +404,6 @@ namespace TestBathroom{
     bathroom.use_attribute(pet);
     EXPECT_EQ(pet.get_clean(), 45);
   }
-
-
-
 }
 
 namespace TestWardrobe{
@@ -405,6 +438,46 @@ namespace TestWardrobe{
     EXPECT_EQ(pet.get_clothes(), *skirt);
 
 }
+}
+
+namespace TestPlayroom{
+  TEST(TestPlayroom, Constructor)
+  {
+    Attribute*falling_fruits = new Attribute("fallingfruits", 0, 20);
+    Pet pet;
+
+    std::vector<Attribute*> inventory{falling_fruits};//this will be created from json using game
+
+    EXPECT_EQ(pet.get_bored(), 0);
+//debugger certified(improve the test)
+    Playroom playroom(inventory);
+    playroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_bored(), 20);
+    //pamiętać aby w game po uruchomieniu gry zrobić set_status
+
+    playroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_bored(), 40);
+  }
+
+}
+
+namespace TestBedroom{
+  TEST(TestBedroom, Constructor)
+  {
+    Attribute*eyeband = new Attribute("eyeband", 0, 0);
+    Pet pet;
+    EXPECT_EQ(pet.get_sleeping(), false);
+    std::vector<Attribute*> inventory{eyeband};//this will be created from json using game
+
+//debugger certified(improve the test)
+    Bedroom bedroom(inventory);
+    bedroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_sleeping(), true);
+
+    bedroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_sleeping(), false);
+  }
+
 }
 
 namespace TestGame{

@@ -22,10 +22,11 @@ ListOfAttributes::ListOfAttributes()
 }
 
 ListOfAttributes::ListOfAttributes(const std::vector<Attribute*>& given_vec)
-{
-    vec = given_vec;
-    current_attribute = vec[0];
-}
+ : vec(given_vec), current_attribute(given_vec.empty() ? nullptr : given_vec[0]) {}
+// {
+//     vec = given_vec;
+//     current_attribute = vec[0];
+// }
 
 ListOfAttributes::~ListOfAttributes()
 {

@@ -7,7 +7,10 @@ Attribute::Attribute(std::string name, int price, int points) noexcept
     this->points = points;
 }
 
-Attribute::Attribute(){}
+Attribute::Attribute()
+    : name("None") {}
+
+Attribute::~Attribute(){}
 
 Attribute::Attribute(const Attribute& a) noexcept
 {

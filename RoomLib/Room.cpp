@@ -1,16 +1,17 @@
 #include "Room.h"
 
 Room::Room(const ListOfAttributes& a)
-    : attributes_in_room(a)
-{
-    //attributes_in_room = a;
-    //shop = Shop(name);
-}
+    : attributes_in_room(a) {}
 
-Attribute Room::get_attribute()
+Attribute* Room::get_attribute()
 {
+    // usuwany w destruktorze ListOfAttrbiutes
     return attributes_in_room.get_attribute();
 }
+
+// Room::~Room()
+// {
+// }
 
 void Room::remove_attribute()
 {
@@ -28,6 +29,7 @@ void Room::prev()
 
 void Room::buy_attribute(Pet& pet, std::string name)
 {
+    //buy_items returns new Attribute()
     Attribute* new_attr = shop.buy_item(pet, name);
-    attributes_in_room.add(*new_attr);
+    attributes_in_room.add(new_attr);
 }

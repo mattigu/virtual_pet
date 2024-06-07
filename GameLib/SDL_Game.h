@@ -26,8 +26,19 @@ public:
 
 //pet
     std::string pet_im_path = pet_images_dir + "pet.bmp";
+    std::string pet_sleeping_path = pet_images_dir + "pet_sleeping.bmp";
     SDL_Texture * pet_texture;
-    SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, SCREEN_WIDTH / 3, SCREEN_HEIGHT / 2};
+    SDL_Texture * pet_sleeping_texture;
+    SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT * 2 / 5 , SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2};
+
+    SDL_Texture * clothes_texture;
+
+    void preload_pet_texture();
+    void render_pet();
+//pet clothes
+    void update_pet_clothes();
+    void render_pet_clothes();
+
 
 //drag and drop
     SDL_Rect * selectedRect = NULL;
@@ -39,7 +50,7 @@ public:
 
     std::vector<SDL_Rect*> inv_rectangles;
     SDL_bool item_pet_collision = SDL_FALSE;
-    std::vector<std::string >current_inv = game.get_current_room().inventory;
+    std::vector<std::string >current_inv {};
 
 //main renderer/texture/window
     SDL_Window * window;
@@ -75,10 +86,6 @@ public:
     void preload_room_textures();
     void render_current_room();
 
-//pet
-    void preload_pet_texture();
-    void render_pet();
-
 //status bars
 
     SDL_Texture * empty_status_bars_texture; //write to this texture before copying into main one
@@ -89,6 +96,16 @@ public:
     void render_fill_bars();
     void render_status_bars();
 
+//item swapping
+    const int item_box_x = SCREEN_WIDTH * 7 / 16;
+    const int item_box_y = SCREEN_HEIGHT * 5 / 6;
+    SDL_Rect current_item_rect{item_box_x, item_box_y, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8};
+    SDL_Texture * current_item_texture;
+    std::string item_images_directory = "../images/items/";
+    void update_current_item_texture();
+    void next_item();
+    void prev_item();
+    void render_current_item();
 
     void clear_inv_boxes();
     void next_room();

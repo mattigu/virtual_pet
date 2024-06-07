@@ -26,19 +26,20 @@ SDL_Game::SDL_Game(Game& game) : game(game)
 
     //drag and drop
 
-
     //initializing some textures
     update_level_texture();
     update_money_texture();
     preload_room_textures();
     preload_pet_texture();
     preload_empty_status_bars_with_labels();
-
+    update_current_item_texture();
+    update_pet_clothes();
 }
 
 void SDL_Game::close_game()
 {
     //destroy pet
+    SDL_DestroyTexture(pet_sleeping_texture);
     SDL_DestroyTexture(pet_texture);
 
     //destroy general
@@ -56,12 +57,13 @@ void SDL_Game::next_room()
     game.next_room();
     inv_open = false;
     clear_inv_boxes();
-    current_inv = game.get_current_room().inventory;
+    // current_inv = game.get_current_room().inventory;
 
     if(++current_room_texture==room_textures.end())
     {
         current_room_texture = room_textures.begin();
     }
+    update_current_item_texture();
 
 }
 void SDL_Game::prev_room()
@@ -69,12 +71,13 @@ void SDL_Game::prev_room()
     game.prev_room();
     inv_open = false;
     clear_inv_boxes();
-    current_inv = game.get_current_room().inventory;
+    // current_inv = game.get_current_room().inventory;
 
     if(current_room_texture-- ==room_textures.begin())
     {
         current_room_texture = room_textures.end() - 1;
     }
+    update_current_item_texture();
 
 }
 
@@ -174,7 +177,7 @@ void SDL_Game::render_money()
 void SDL_Game::preload_room_textures()
 {
     //ONLY CALL ONCE AT THE START
-    for(const auto i: {"Bedroom", "Bathroom", "Kitchen", "Playroom"})
+    for(const auto i: {"Bedroom", "Bathroom", "Kitchen", "Wardrobe"})
     {
         std::string room_im_path = room_images_dir + i + ".bmp";
         SDL_Surface * room_im = SDL_LoadBMP(room_im_path.c_str());
@@ -196,12 +199,27 @@ void SDL_Game::preload_pet_texture()
     SDL_Surface * pet_im = SDL_LoadBMP(pet_im_path.c_str());
     SDL_SetColorKey( pet_im, SDL_TRUE, SDL_MapRGB( pet_im->format, 0xFF, 0xFF, 0xFF ) );
     this->pet_texture = SDL_CreateTextureFromSurface(renderer, pet_im);
+
+
+    SDL_Surface * pet_sleeping_im = SDL_LoadBMP(pet_sleeping_path.c_str());;
+    SDL_SetColorKey( pet_sleeping_im, SDL_TRUE, SDL_MapRGB( pet_sleeping_im->format, 0xFF, 0xFF, 0xFF ) );
+    this->pet_sleeping_texture = SDL_CreateTextureFromSurface(renderer, pet_sleeping_im);
+
     SDL_FreeSurface(pet_im);
+    SDL_FreeSurface(pet_sleeping_im);
 }
 
 void SDL_Game::render_pet()
 {
-    render_to_target(pet_texture, &pet_rect);
+    // using this method since texture is
+    if(game.pet.get_sleeping() == true)
+    {
+        render_to_target(pet_sleeping_texture, &pet_rect);
+    }
+    else
+    {
+        render_to_target(pet_texture, &pet_rect);
+    }
 }
 
 void SDL_Game::preload_empty_status_bars_with_labels()
@@ -248,7 +266,6 @@ void SDL_Game::render_fill_bars()
         SDL_Rect fill = { (1+i*4) * SCREEN_WIDTH / 16, SCREEN_HEIGHT / 16,  (pet_status.at(i)) * SCREEN_WIDTH * 1/800, SCREEN_HEIGHT * 1/32 };
         SDL_RenderFillRect( renderer, &fill );
     }
-
 }
 void SDL_Game::render_status_bars()
 {
@@ -256,10 +273,71 @@ void SDL_Game::render_status_bars()
     render_to_target(empty_status_bars_texture);
 }
 
+void SDL_Game::next_item()
+{
+    game.next_item();
+    update_current_item_texture();
+}
+
+void SDL_Game::prev_item()
+{
+    game.prev_item();
+    update_current_item_texture();
+}
+
+void SDL_Game::update_current_item_texture()
+{
+    if (game.current_item() != nullptr)
+    {
+        std::string path = item_images_directory + game.current_item()->get_name() + ".bmp";
+        SDL_Surface * current_item_surface = SDL_LoadBMP(path.c_str());
+        SDL_SetColorKey( current_item_surface, SDL_TRUE, SDL_MapRGB( current_item_surface->format, 0x00, 0x00, 0x00 ) );
+        current_item_texture = SDL_CreateTextureFromSurface(renderer, current_item_surface);
+    }
+    else
+    {
+        current_item_texture = nullptr;
+    }
+}
+
+void SDL_Game::render_current_item()
+{
+    if(current_item_texture != nullptr)
+    {
+        render_to_target(current_item_texture, &current_item_rect);
+    }
+}
+
+void SDL_Game::update_pet_clothes()
+{
+    if(game.pet.get_clothes_ptr() == nullptr)
+    {
+        clothes_texture = nullptr;
+    }
+    else
+    {
+        std::string path = pet_images_dir + game.pet.get_clothes().get_name();
+        if(game.pet.get_sleeping() == true)
+        {
+            path += "_sleeping";
+        }
+        path += "_texture.bmp";
+        SDL_Surface * clothes_im = SDL_LoadBMP(path.c_str());
+        SDL_SetColorKey( clothes_im, SDL_TRUE, SDL_MapRGB( clothes_im->format, 0x0, 0x0, 0x0 ) );
+        clothes_texture = SDL_CreateTextureFromSurface(renderer, clothes_im);
+        SDL_FreeSurface(clothes_im);
+    }
+}
+
+void SDL_Game::render_pet_clothes()
+{
+    render_to_target(clothes_texture, &pet_rect);
+}
+
+
 void SDL_Game::next_frame()
 {
     game.update_status();
-    //updates
     pet_status = {game.get_pet().get_status()};
 }
 
@@ -286,11 +364,7 @@ int main()
     TTF_Init();
 
     Game game("save0");
-    // SDL_Init(SDL_INIT_VIDEO);
-    // TTF_Init();
     SDL_Game sdl(game);
-
-//sdl.font
 
 
     SDL_Event event;
@@ -324,6 +398,13 @@ int main()
                         sdl.close_inv();
                     }
                     break;
+                case SDLK_a:
+                    sdl.prev_item();
+                    break;
+                case SDLK_d:
+                    sdl.next_item();
+                    break;
+
                 }
             case SDL_MOUSEBUTTONUP: // when mouse button is up reset selected rectangle
                 if (sdl.leftMouseButtonDown && event.button.button == SDL_BUTTON_LEFT)
@@ -332,13 +413,12 @@ int main()
                     sdl.item_pet_collision = SDL_HasIntersection(sdl.selectedRect, &sdl.pet_rect);
                     if (sdl.item_pet_collision == SDL_TRUE)
                     {
-                        game.pet.set_clean(10);//simple getter doesn't return reference
-                        //once methods are ready call them, no point in doing anything more
-                        //until inventory works
-
-                        //have to make structure which matches square to item
-                        //game.use_itei()
+                        sdl.game.use_item();
+                        sdl.update_current_item_texture();
+                        sdl.update_pet_clothes();
                     }
+                    sdl.current_item_rect.x = sdl.item_box_x;
+                    sdl.current_item_rect.y = sdl.item_box_y;
 
                     sdl.leftMouseButtonDown = false;
                     sdl.selectedRect = NULL;
@@ -351,17 +431,12 @@ int main()
                 {
                     sdl.leftMouseButtonDown = true;
 
-                    for (auto rect : sdl.inv_rectangles)
-                    {
-                        if (SDL_PointInRect(&sdl.mousePos, rect))
+                    if (SDL_PointInRect(&sdl.mousePos, &sdl.current_item_rect))
                         {
-                            sdl.selectedRect = rect;
-                            sdl.clickOffset.x = sdl.mousePos.x - rect->x;
-                            sdl.clickOffset.y = sdl.mousePos.y - rect->y;
-
-                            break;
+                            sdl.selectedRect = &sdl.current_item_rect;
+                            sdl.clickOffset.x = sdl.mousePos.x - sdl.current_item_rect.x;
+                            sdl.clickOffset.y = sdl.mousePos.y - sdl.current_item_rect.y;
                         }
-                    }
                 }
                 break;
             case SDL_MOUSEMOTION:
@@ -386,6 +461,7 @@ int main()
         sdl.render_current_room();
         // Draw pet
         sdl.render_pet();
+        sdl.render_pet_clothes();
 
         // Draw status bars
         sdl.render_status_bars();
@@ -393,6 +469,10 @@ int main()
     // Draw money/level
         sdl.render_pet_level();
         sdl.render_money();
+
+    // current item
+        sdl.render_current_item();
+
 
     //draw inventory
         if(sdl.inv_open == true)
@@ -410,7 +490,6 @@ int main()
         }
 
 // DO THINGS ABOVE
-
         //swapping to render and clearing it
         sdl.render_target_screen();
         sdl.clear_render_target();

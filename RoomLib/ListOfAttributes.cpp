@@ -49,6 +49,10 @@ Attribute ListOfAttributes::get_attribute()
 
 Attribute* ListOfAttributes::get_pointer()
 {
+    if (vec.empty() == true)
+    {
+        return nullptr;
+    }
     return vec.at(i);
 }
 

@@ -48,6 +48,7 @@ public:
 
     Attribute* change_clothes(Attribute* new_clothes);
     Attribute get_clothes() const noexcept;
+    Attribute* get_clothes_ptr() const noexcept;
 
 };
 

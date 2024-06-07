@@ -35,6 +35,7 @@ Game::Game(std::string name, bool new_game)
 Game::~Game()
 {
     save_to_json(save_path);
+
 }
 
 
@@ -112,6 +113,26 @@ void Game::load_from_json(std::string path) noexcept
     //might change so that this function returns a pet
     this->pet = Pet(name, money, points, hunger, bored, energy, clean, sleeping);
 
+    //example
+    Attribute* egg = new Attribute("jajo", 20, 15);
+    Attribute* egg2 = new Attribute("jajo", 20, 30);
+    Attribute* soap = new Attribute("mydło", 20, 15);
+    Attribute* lamp = new Attribute("lampa", 20, 15);
+    Attribute* ribbon = new Attribute("ribbon", 20, 20);
+
+    std::vector<Attribute*> bedroom_items{lamp};
+    std::vector<Attribute*> bathroom_items{};
+    std::vector<Attribute*> kitchen_items{egg, egg2};
+    std::vector<Attribute*> wardrobe_items{ribbon};
+
+    Bedroom*bedroom = new Bedroom(bedroom_items);
+    Bathroom*bathroom = new Bathroom(bathroom_items);
+    Kitchen*kitchen = new Kitchen(kitchen_items);
+    Wardrobe*wardrobe = new Wardrobe(wardrobe_items);
+
+    rooms = std::array<Room*, 4> {bedroom, bathroom, kitchen, wardrobe};
+
+
     long int t_seconds = j.at("time").at("since_epoch");
     // only sets this property when logging in, afterwards it gets set automatically in update status
     this->last_updated_status = std::chrono::system_clock::time_point {std::chrono::seconds{t_seconds}};
@@ -172,11 +193,14 @@ long int Game::seconds_passed(std::chrono::system_clock::time_point start) const
 
 void Game::use_item()
 {
-    //*current_room.use_item(pet);
+    if(current_item() != nullptr)
+    {
+        (*current_room)->use_attribute(pet);
+    }
 }
 
 
-Room2 Game::get_current_room() const noexcept
+Room* Game::get_current_room() const noexcept
 {
     return *current_room;
 }
@@ -187,6 +211,7 @@ void Game::next_room()
     {
         current_room = rooms.begin();
     }
+
 }
 
 void Game::prev_room()
@@ -195,4 +220,19 @@ void Game::prev_room()
     {
         current_room = rooms.end() - 1;
     }
+}
+
+void Game::next_item()
+{
+    (*current_room)->next();
+}
+
+void Game::prev_item()
+{
+    (*current_room)->prev();
+}
+
+Attribute* Game::current_item()
+{
+    return ((*current_room)->get_attribute_pointer());
 }

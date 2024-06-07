@@ -137,6 +137,10 @@ Attribute* Pet::change_clothes(Attribute* new_clothes)
 
 Attribute Pet::get_clothes() const noexcept
 {
+    return *current_clothes;
+}
 
-    return Attribute(*current_clothes);
+Attribute* Pet::get_clothes_ptr() const noexcept
+{
+    return current_clothes;
 }

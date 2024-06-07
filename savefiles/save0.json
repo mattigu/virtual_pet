@@ -1,16 +1,22 @@
 {
     "Pet": {
-        "bored": 90,
-        "clean": 80,
-        "energy": 100,
-        "hunger": 99,
+        "bored": 0,
+        "clean": 0,
+        "energy": 37,
+        "hunger": 4,
         "money": 100,
         "name": "MyPet",
         "points": 500,
         "sleeping": 1
     },
+    "Rooms": {
+        "Bathroom": "blablabla",
+        "Bedroom": "blablabla",
+        "Kitchen": "blablabla",
+        "Playroom": "blablabla"
+    },
     "time": {
-        "since_epoch": 1717323267,
+        "since_epoch": 1717797967,
         "t_unit": "seconds"
     }
 }

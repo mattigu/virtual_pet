@@ -31,6 +31,7 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     update_money_texture();
     preload_room_textures();
     preload_pet_texture();
+    preload_food_drop_background_texture();
     preload_empty_status_bars_with_labels();
 
 }
@@ -39,6 +40,10 @@ void SDL_Game::close_game()
 {
     //destroy pet
     SDL_DestroyTexture(pet_texture);
+
+    // destroy minigame
+    SDL_DestroyTexture(food_texture);
+    SDL_DestroyTexture(background_texture);
 
     //destroy general
     SDL_DestroyTexture(texture);
@@ -262,14 +267,36 @@ void SDL_Game::next_frame()
     pet_status = {game.get_pet().get_status()};
 }
 
+void SDL_Game::preload_food_drop_background_texture()
+{
+    std::string food_drop_im_path = room_images_dir + "food_drop_background.bmp";
+    SDL_Surface * food_drop_im = SDL_LoadBMP(food_drop_im_path.c_str());
+    background_texture = SDL_CreateTextureFromSurface(renderer, food_drop_im);
+    SDL_FreeSurface(food_drop_im);
+    SDL_Rect background_rect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
+}
+
+void SDL_Game::render_background()
+{
+    render_to_target(background_texture, &backgroud_rect);
+}
+
 void SDL_Game::render_food()
 {
     if (food_x_pos == -1)
         food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
-    SDL_SetRenderDrawColor( renderer, 0xCC, 0xDD, 0x82, 0xAA );
     food_rect.x = food_x_pos;
     food_rect.y = food_y_pos;
     SDL_RenderFillRect( renderer, &food_rect );
+    render_to_target(food_texture, &food_rect);
+}
+
+void SDL_Game::load_food_texture()
+{
+    SDL_Surface * food_im = SDL_LoadBMP(food_im_path.c_str());
+    SDL_SetColorKey( food_im, SDL_TRUE, SDL_MapRGB( food_im->format, 0xFF, 0xFF, 0xFF ) );
+    this->food_texture = SDL_CreateTextureFromSurface(renderer, food_im);
+    SDL_FreeSurface(food_im);
 }
 
 void SDL_Game::new_food()
@@ -494,7 +521,9 @@ int main()
 
             // use render_to_target(texture, &rectangle)
             // texture is the thing you want to copy to screen
-            sdl.render_food(); // draws rectangle to screen
+            sdl.render_background();
+            sdl.load_food_texture();
+            sdl.render_food(); 
             sdl.render_floor();
             sdl.render_pet2();
 

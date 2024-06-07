@@ -25,6 +25,7 @@ public:
     int SCREEN_HEIGHT = 800;
     const std::string room_images_dir = "../images/rooms/";
     const std::string pet_images_dir = "../images/pet/";
+    const std::string food_images_dir = "../images/food/";
     const int TEXT_SIZE = 25;
 
 //pet
@@ -103,7 +104,12 @@ public:
 
 //minigame
     SDL_Texture* minigame_texture;
+    SDL_Texture* background_texture;
+    SDL_Rect backgroud_rect = {0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
+    void preload_food_drop_background_texture();
+    void render_background();
     void render_food();
+    void load_food_texture();
     void new_food();
     void render_floor();
     int pet_x_pos = (SCREEN_WIDTH / 5) * 2;
@@ -117,4 +123,8 @@ public:
     SDL_Rect floor = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
     SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
     SDL_Rect food_rect = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
+    std::string food_im_path = food_images_dir + "apple.bmp";
+    SDL_Texture * food_texture;
+
+
 };

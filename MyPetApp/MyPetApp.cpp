@@ -329,7 +329,7 @@ void SDL_Game::render_floor()
 
 void SDL_Game::render_game_over()
 {
-    SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
+    SDL_SetRenderDrawColor( renderer, 0xED, 0x6B, 0x44, 0xFF );
     SDL_RenderFillRect( renderer, &game_over_rect );
     SDL_RenderFillRect( renderer, &play_again_rect );
     SDL_RenderFillRect( renderer, &exit_rect );
@@ -383,6 +383,18 @@ void SDL_Game::move_food()
         food_y_pos =  food_y_pos + 2;
         last_move_time = current_time;
     }
+}
+
+void SDL_Game::new_game()
+{
+    end_game = false;
+    new_food();
+    load_food_texture();
+}
+
+void SDL_Game::exit_game()
+{
+    end_game = true; 
 }
 
 
@@ -501,7 +513,24 @@ int main()
         }
         else
         {
-        if (sdl.food_y_pos != -100 || sdl.food_x_pos != -100)
+        switch (event.type) // MINIGAME INPUT HERE
+        {
+            case SDL_QUIT:
+                quit = true;
+                break;
+            case SDL_KEYDOWN:
+                switch (event.key.keysym.sym)
+                {
+                    case SDLK_LEFT:
+                        sdl.pet_x_pos = std::max(0, sdl.pet_x_pos - 40);
+                        break;
+                    case SDLK_RIGHT: 
+                        sdl.pet_x_pos = std::min((sdl.SCREEN_WIDTH / 5) * 4, sdl.pet_x_pos + 40);
+                        break;
+                }
+                break;
+        }
+        if (sdl.end_game == false)
             sdl.move_food();
         sdl.food_pet_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.pet_rect2);
         if (sdl.food_pet_collision == SDL_TRUE)
@@ -520,22 +549,27 @@ int main()
             sdl.food_x_pos = -100;
             sdl.end_game = true;
         }
-        switch (event.type) // MINIGAME INPUT HERE
+        if (sdl.end_game == true)
         {
-            case SDL_QUIT:
-                quit = true;
+            switch (event.type)
+            {
+            case SDL_MOUSEBUTTONUP:
+                sdl.leftMouseButtonDown = false;
                 break;
-            case SDL_KEYDOWN:
-                switch (event.key.keysym.sym)
+            case SDL_MOUSEBUTTONDOWN:
+                if (!sdl.leftMouseButtonDown && event.button.button == SDL_BUTTON_LEFT)
                 {
-                    case SDLK_LEFT:
-                        sdl.pet_x_pos = std::max(0, sdl.pet_x_pos - 40);
-                        break;
-                    case SDLK_RIGHT: 
-                        sdl.pet_x_pos = std::min((sdl.SCREEN_WIDTH / 5) * 4, sdl.pet_x_pos + 40);
-                        break;
+                    sdl.leftMouseButtonDown = true;
+                    if (SDL_PointInRect(&sdl.mousePos, &sdl.play_again_rect))
+                        sdl.new_game();
+                    if (SDL_PointInRect(&sdl.mousePos, &sdl.exit_rect))
+                        sdl.exit_game();
                 }
                 break;
+            case SDL_MOUSEMOTION:
+                sdl.mousePos = { event.motion.x, event.motion.y };
+                break;
+        }
         }
         }
 

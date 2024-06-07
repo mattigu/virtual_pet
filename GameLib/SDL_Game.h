@@ -138,6 +138,9 @@ public:
     void render_game_over();
     bool end_game = false;
 
+    void new_game();
+    void exit_game();
+
     // time
     Uint32 current_time = 0;
     Uint32 last_move_time = 0;

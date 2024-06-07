@@ -7,8 +7,9 @@ Room::Room(std::vector<Attribute*>& inventory) : attributes_in_room(ListOfAttrib
 
 }
 
-Attribute Room::get_attribute()
+Attribute* Room::get_attribute()
 {
+    // usuwany w destruktorze ListOfAttrbiutes
     return attributes_in_room.get_attribute();
 }
 
@@ -33,6 +34,7 @@ void Room::prev()
 
 void Room::buy_attribute(Pet& pet, std::string name)
 {
+    //buy_items returns new Attribute()
     Attribute* new_attr = shop.buy_item(pet, name);
     attributes_in_room.add(new_attr);
 }

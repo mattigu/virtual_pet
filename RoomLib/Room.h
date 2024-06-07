@@ -1,7 +1,6 @@
 #pragma once
 #include "Pet.h"
 #include "Attribute.h"
-// #include "ListOfAttributesIterator.h"
 #include "ListOfAttributes.h"
 #include "Shop.h"
 
@@ -10,7 +9,8 @@ class Room
 {
 protected:
     std::string name;
-    ListOfAttributes attributes_in_room;
+    ListOfAttributes attributes_in_room; //list of pointers
+    //Attribute* current_attribute;
 public:
     Room(std::vector<Attribute*>& inventory);
     ~Room() = default;

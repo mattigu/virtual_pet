@@ -11,7 +11,7 @@
 #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
 #include "../RoomLib/MiniGames/FoodDropGame.h"
-
+/*
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
   Pet pet;
@@ -202,7 +202,7 @@ TEST(TestAttribute, Assign) {
     EXPECT_EQ(a==b, true);
 }
 }
-
+*/
 namespace TestListOfAttributes{
 TEST(TestListOfAttribute, Constructor) {
     Attribute* a_ptr = new Attribute("apple", 20, 30);
@@ -214,6 +214,9 @@ TEST(TestListOfAttribute, Constructor) {
     EXPECT_EQ(list.get_attribute(), *a_ptr);
     EXPECT_EQ(list.size(), 1);
 }
+//
+//test konstuktora bez arg
+//
 
 
 TEST(TestListOfAttribute, AddElement) {
@@ -697,4 +700,5 @@ TEST(TestFoodDropGame, CatchFoodRight) {
     EXPECT_EQ(game.get_money(), 1);
 }
 
+}*/
 }

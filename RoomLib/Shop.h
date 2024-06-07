@@ -21,7 +21,6 @@ public:
     Shop(const Shop& other);
     Shop& operator=(const Shop& other);
 
-
     Attribute* get_item(std::string name);
     Attribute* buy_item(Pet& pet, std::string name);
     int size() const noexcept; // for tests

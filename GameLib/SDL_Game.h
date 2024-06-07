@@ -104,27 +104,45 @@ public:
 
 //minigame
     SDL_Texture* minigame_texture;
+
+    // background
     SDL_Texture* background_texture;
     SDL_Rect backgroud_rect = {0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
     void preload_food_drop_background_texture();
     void render_background();
+
+    // food
+    std::vector <std::string> food_list = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
+    int random_nb = rand() % food_list.size();
+    std::string curr_food = food_list[random_nb];
+    std::string food_im_path = food_images_dir + curr_food + ".bmp";
+    SDL_Texture * food_texture;
+    SDL_Rect food_rect = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
     void render_food();
     void load_food_texture();
-    void new_food();
-    void render_floor();
-    int pet_x_pos = (SCREEN_WIDTH / 5) * 2;
     int food_y_pos = 0;
     int food_x_pos = -1;
+    void move_food();
+    void new_food();
+
+    // floor
+    void render_floor();
+    SDL_Rect floor_rect = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
+
+    // pet 
+    void render_pet2();
+    SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
+    int pet_x_pos = (SCREEN_WIDTH / 5) * 2;
+
+    // time
     Uint32 current_time = 0;
     Uint32 last_move_time = 0;
-    void move_food();
-    void render_pet2();
+
+    // collisions
     SDL_bool food_pet_collision = SDL_FALSE;
-    SDL_Rect floor = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
-    SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
-    SDL_Rect food_rect = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
-    std::string food_im_path = food_images_dir + "apple.bmp";
-    SDL_Texture * food_texture;
+    SDL_bool food_floor_collision = SDL_FALSE;
+    
+
 
 
 };

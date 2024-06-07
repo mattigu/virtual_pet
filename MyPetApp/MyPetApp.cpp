@@ -283,7 +283,7 @@ void SDL_Game::render_background()
 
 void SDL_Game::render_food()
 {
-    if (food_x_pos == -1)
+    if (food_x_pos == -1 && food_y_pos != -1)
         food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
     food_rect.x = food_x_pos;
     food_rect.y = food_y_pos;
@@ -301,6 +301,10 @@ void SDL_Game::load_food_texture()
 
 void SDL_Game::new_food()
 {
+    std::vector <std::string> food_list = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
+    int random_nb = rand() % food_list.size();
+    std::string curr_food = food_list[random_nb];
+    food_im_path = food_images_dir + curr_food + ".bmp";
     food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
 }
 
@@ -316,24 +320,17 @@ void SDL_Game::render_floor()
 {
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
     SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0x00 );
-    SDL_RenderFillRect( renderer, &floor );
+    SDL_RenderFillRect( renderer, &floor_rect );
 }
 
 void SDL_Game::move_food()
 {
     current_time = SDL_GetTicks();
-        if (current_time > last_move_time + 5) {
-            food_y_pos = std::min((SCREEN_HEIGHT / 8) * 6, food_y_pos + 2);
-            last_move_time = current_time;
-            if (food_y_pos == (SCREEN_HEIGHT / 8) * 6)
-            {
-                food_x_pos = -1;
-                food_y_pos = 0;
-            }
-        }
-
+    if (current_time > last_move_time + 5) {
+        food_y_pos =  food_y_pos + 2;
+        last_move_time = current_time;
+    }
 }
-
 
 
 int main()
@@ -451,12 +448,23 @@ int main()
         }
         else
         {
-        sdl.move_food();
+        if (sdl.food_y_pos != -1 || sdl.food_x_pos != -1)
+            sdl.move_food();
         sdl.food_pet_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.pet_rect2);
         if (sdl.food_pet_collision == SDL_TRUE)
         {
+            game.pet.set_money(1);
+            game.pet.increase_points(1);
             sdl.food_y_pos = 0;
             sdl.food_x_pos = rand() % ((sdl.SCREEN_WIDTH / 8) * 7); 
+            sdl.new_food();
+            sdl.load_food_texture();
+        }
+        sdl.food_floor_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.floor_rect);
+        if (sdl.food_floor_collision == SDL_TRUE)
+        {
+            sdl.food_y_pos = -1;
+            sdl.food_x_pos = -1;
         }
         switch (event.type) // MINIGAME INPUT HERE
         {

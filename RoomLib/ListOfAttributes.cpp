@@ -6,15 +6,21 @@ chciałabym to zrobić z iteratorem, ale mam błąd przy zwracaniu atrybutu przy
 patrz: ListOfAttributesIterator.cpp
 */
 
-void ListOfAttributes::add(Attribute a)
+void ListOfAttributes::add(Attribute* a)
 {
     vec.push_back(a);
 }
 
-void ListOfAttributes::remove()
+void ListOfAttributes::remove(bool del)
 {
 
+    if(del == true)
+    {
+        delete vec.at(i);
+    }
+
     vec.erase(vec.begin() + i);
+
 
     if (i == 0)
         update_current();
@@ -23,10 +29,19 @@ void ListOfAttributes::remove()
 
 }
 
-ListOfAttributes::ListOfAttributes(Attribute a)
+ListOfAttributes::ListOfAttributes(std::vector<Attribute*> a)
 {
-    vec.push_back(a);
+    vec = a;
     update_current();
+}
+
+ListOfAttributes::~ListOfAttributes()
+{
+    for (auto i : vec)
+    {
+        delete i;
+    }
+    vec.clear();
 }
 
 
@@ -36,9 +51,15 @@ Attribute ListOfAttributes::get_attribute()
     return current_attribute;
 }
 
+Attribute* ListOfAttributes::get_pointer()
+{
+    update_current();
+    return vec.at(i);
+}
+
 void ListOfAttributes::update_current()
 {
-        current_attribute = vec[i];
+    current_attribute = *vec[i];
 }
 
 void ListOfAttributes::next() noexcept

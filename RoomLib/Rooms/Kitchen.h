@@ -4,9 +4,8 @@
 class Kitchen : public Room
 {
 public:
-    Kitchen(const ListOfAttributes& a);
+    Kitchen(std::vector<Attribute*>& inventory);
     void use_attribute(Pet& pet) override;
 
-    // Shop shop;
-    // void buy_attribute(Pet& pet, std::string name);
+    Shop shop;
 };

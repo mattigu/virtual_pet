@@ -46,7 +46,7 @@ public:
     void set_clean(int clean_points) noexcept;
     void set_sleeping(bool sleeping) noexcept;
 
-    Attribute* change_clothes(Attribute& new_clothes);
+    Attribute* change_clothes(Attribute* new_clothes);
     Attribute get_clothes() const noexcept;
 
 };

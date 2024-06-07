@@ -4,6 +4,6 @@
 class Wardrobe : public Room
 {
 public:
-    Wardrobe(const ListOfAttributes& a);
+    Wardrobe(std::vector<Attribute*>& inventory);
     void use_attribute(Pet& pet) override;
 };

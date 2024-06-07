@@ -142,10 +142,10 @@ void Pet::set_sleeping(bool sleeping) noexcept
     this->sleeping = sleeping;
 }
 
-Attribute* Pet::change_clothes(Attribute& new_clothes)
+Attribute* Pet::change_clothes(Attribute* new_clothes)
 {
     Attribute* old_clothes = current_clothes;
-    current_clothes = &new_clothes;
+    current_clothes = new_clothes;
     return old_clothes;
 }
 

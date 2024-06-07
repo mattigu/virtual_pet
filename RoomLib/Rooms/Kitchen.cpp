@@ -1,6 +1,6 @@
 #include "Kitchen.h"
 
-Kitchen:: Kitchen(const ListOfAttributes& a) : Room(a)
+Kitchen::Kitchen(std::vector<Attribute*>& inventory) : Room(inventory)
 {
     name = "Kitchen";
     shop = Shop(name);
@@ -15,9 +15,3 @@ void Kitchen::use_attribute(Pet& pet)
     remove_attribute();
     pet.set_hunger(current_attribute.get_points());
 }
-
-// void Kitchen::buy_attribute(Pet& pet, std::string name)
-// {
-//     Attribute* new_attr = shop.buy_item(pet, name);
-//     attributes_in_room.add(*new_attr);
-// }

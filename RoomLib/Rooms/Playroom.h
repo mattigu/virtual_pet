@@ -2,10 +2,15 @@
 #include "../RoomLib/Room.h"
 
 class Playroom : public Room
-{
-    //dodać jeszcze jakiś path do obrazu?
+{private:
+    bool play_minigame = false;
+    std::string current_game;
 public:
-    Playroom(const ListOfAttributes& a);
+    Playroom(std::vector<Attribute*>& inventory);
     void use_attribute(Pet& pet) override;
-    //void play_minigame(Minigame& minigame);
+
+
+    bool get_status(); //czy w grze czy nie
+    void set_status();
+    std::string get_minigame();
 };

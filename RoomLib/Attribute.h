@@ -13,7 +13,7 @@ public:
     Attribute(std::string name, int price, int points) noexcept;
     Attribute(const Attribute& a) noexcept;
     Attribute& operator=(const Attribute& other);
-    ~Attribute() = default;
+    ~Attribute();
     std::string get_name() const noexcept;
     int get_price() const noexcept;
     int get_points() const noexcept;

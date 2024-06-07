@@ -7,8 +7,9 @@ Room::Room(std::vector<Attribute*>& inventory) : attributes_in_room(ListOfAttrib
 
 }
 
-Attribute Room::get_attribute()
+Attribute* Room::get_attribute()
 {
+    // usuwany w destruktorze ListOfAttrbiutes
     return attributes_in_room.get_attribute();
 }
 

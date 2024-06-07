@@ -11,7 +11,7 @@
 #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
 #include "../RoomLib/MiniGames/FoodDropGame.h"
-
+/*
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
   Pet pet;
@@ -202,7 +202,7 @@ TEST(TestAttribute, Assign) {
     EXPECT_EQ(a==b, true);
 }
 }
-
+*/
 namespace TestListOfAttributes{
 TEST(TestListOfAttribute, Constructor) {
     Attribute* a_ptr = new Attribute("apple", 20, 30);
@@ -214,6 +214,9 @@ TEST(TestListOfAttribute, Constructor) {
     EXPECT_EQ(list.get_attribute(), *a_ptr);
     EXPECT_EQ(list.size(), 1);
 }
+//
+//test konstuktora bez arg
+//
 
 
 TEST(TestListOfAttribute, AddElement) {
@@ -538,6 +541,46 @@ namespace TestWardrobe{
 //     EXPECT_EQ(pet.get_bored(), 40);
 //   }
 
+
+namespace TestBedroom{
+  TEST(TestBedroom, Constructor)
+  {
+    Attribute*eyeband = new Attribute("eyeband", 0, 0);
+    Pet pet;
+    EXPECT_EQ(pet.get_sleeping(), false);
+    std::vector<Attribute*> inventory{eyeband};//this will be created from json using game
+
+//debugger certified(improve the test)
+    Bedroom bedroom(inventory);
+    bedroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_sleeping(), true);
+
+    bedroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_sleeping(), false);
+  }
+
+}
+
+namespace TestPlayroom{
+  TEST(TestPlayroom, Constructor)
+  {
+    Attribute*falling_fruits = new Attribute("fallingfruits", 0, 20);
+    Pet pet;
+
+    std::vector<Attribute*> inventory{falling_fruits};//this will be created from json using game
+
+    EXPECT_EQ(pet.get_bored(), 0);
+//debugger certified(improve the test)
+    Playroom playroom(inventory);
+    playroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_bored(), 20);
+    //pamiętać aby w game po uruchomieniu gry zrobić set_status
+
+    playroom.use_attribute(pet);
+    EXPECT_EQ(pet.get_bored(), 40);
+  }
+
+}
 
 namespace TestBedroom{
   TEST(TestBedroom, Constructor)

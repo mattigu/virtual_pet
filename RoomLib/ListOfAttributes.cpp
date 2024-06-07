@@ -1,10 +1,5 @@
 #include "ListOfAttributes.h"
 
-/*
-zaimplementowany głupi 'iterator' !!!
-chciałabym to zrobić z iteratorem, ale mam błąd przy zwracaniu atrybutu przy dereferencji
-patrz: ListOfAttributesIterator.cpp
-*/
 
 void ListOfAttributes::add(Attribute* a)
 {
@@ -30,6 +25,7 @@ void ListOfAttributes::remove(bool del)
 
 ListOfAttributes::ListOfAttributes(std::vector<Attribute*>& a)
 {
+    // vec.reserve(3);
     vec = a;
 }
 

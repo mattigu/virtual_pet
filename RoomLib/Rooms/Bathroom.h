@@ -4,7 +4,7 @@
 class Bathroom : public Room
 {
 public:
-    Bathroom(std::vector<Attribute*> inventory);
+    Bathroom(std::vector<Attribute*>& inventory);
     void use_attribute(Pet& pet) override;
 
     Shop shop;

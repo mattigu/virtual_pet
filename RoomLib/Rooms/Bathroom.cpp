@@ -1,6 +1,6 @@
 #include "Bathroom.h"
 
-Bathroom::Bathroom(std::vector<Attribute*> inventory) : Room(inventory)
+Bathroom::Bathroom(std::vector<Attribute*>& inventory) : Room(inventory)
 {
     name = "Bathroom";
     shop = Shop(name);

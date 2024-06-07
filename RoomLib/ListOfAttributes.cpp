@@ -23,7 +23,7 @@ void ListOfAttributes::remove(bool del)
     prev();
 }
 
-ListOfAttributes::ListOfAttributes(std::vector<Attribute*> a)
+ListOfAttributes::ListOfAttributes(std::vector<Attribute*>& a)
 {
     vec = a;
 }

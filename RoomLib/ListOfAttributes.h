@@ -13,7 +13,7 @@ private:
 	int i = 0; //głupi iterator
 public:
 	ListOfAttributes() = default; //czy zawsze jest potrzebny default constructor??
-	ListOfAttributes(std::vector<Attribute*> a); //nie może być pusta lista, może stworzę atrybut empty??
+	ListOfAttributes(std::vector<Attribute*>& a); //nie może być pusta lista, może stworzę atrybut empty??
 	~ListOfAttributes();
 	//ListOfAttributes(const Attribute& a);
 	void add(Attribute* a);

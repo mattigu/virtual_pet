@@ -327,6 +327,55 @@ void SDL_Game::render_floor()
     SDL_RenderFillRect( renderer, &floor_rect );
 }
 
+void SDL_Game::render_game_over()
+{
+    SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
+    SDL_RenderFillRect( renderer, &game_over_rect );
+    SDL_RenderFillRect( renderer, &play_again_rect );
+    SDL_RenderFillRect( renderer, &exit_rect );
+
+    SDL_Color color = { 0, 0, 0 };
+    this->font = TTF_OpenFont("../fonts/comic_sans.ttf", 36);
+
+    // game over
+    SDL_Surface * font_surface1 = TTF_RenderText_Solid(font, "GAME OVER", color);
+
+    SDL_Texture * font_texture1 = SDL_CreateTextureFromSurface(renderer, font_surface1);
+    SDL_FreeSurface(font_surface1);
+
+    int texW = 0;
+    int texH = 0;
+    SDL_QueryTexture(font_texture1, NULL, NULL, &texW, &texH);
+
+    SDL_Rect text_rect1 = { 3 * SCREEN_WIDTH / 8, 3 * SCREEN_HEIGHT / 32, texW, texH};
+    SDL_RenderCopy(renderer, font_texture1, NULL, &text_rect1);
+    SDL_DestroyTexture(font_texture1);
+
+    // play again
+    SDL_Surface * font_surface2 = TTF_RenderText_Solid(font, "PLAY AGAIN", color);
+
+    SDL_Texture * font_texture2 = SDL_CreateTextureFromSurface(renderer, font_surface2);
+    SDL_FreeSurface(font_surface2);
+
+    SDL_QueryTexture(font_texture2, NULL, NULL, &texW, &texH);
+
+    SDL_Rect text_rect2 = { 23 * SCREEN_WIDTH / 64, 9 * SCREEN_HEIGHT / 32, texW, texH};
+    SDL_RenderCopy(renderer, font_texture2, NULL, &text_rect2);
+    SDL_DestroyTexture(font_texture2);
+
+    // exit
+    SDL_Surface * font_surface3 = TTF_RenderText_Solid(font, "EXIT", color);
+
+    SDL_Texture * font_texture3 = SDL_CreateTextureFromSurface(renderer, font_surface3);
+    SDL_FreeSurface(font_surface3);
+
+    SDL_QueryTexture(font_texture3, NULL, NULL, &texW, &texH);
+
+    SDL_Rect text_rect3 = { 7 * SCREEN_WIDTH / 16, 15 * SCREEN_HEIGHT / 32, texW, texH};
+    SDL_RenderCopy(renderer, font_texture3, NULL, &text_rect3);
+    SDL_DestroyTexture(font_texture3);
+}
+
 void SDL_Game::move_food()
 {
     current_time = SDL_GetTicks();
@@ -452,7 +501,7 @@ int main()
         }
         else
         {
-        if (sdl.food_y_pos != -1 || sdl.food_x_pos != -1)
+        if (sdl.food_y_pos != -100 || sdl.food_x_pos != -100)
             sdl.move_food();
         sdl.food_pet_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.pet_rect2);
         if (sdl.food_pet_collision == SDL_TRUE)
@@ -467,8 +516,9 @@ int main()
         sdl.food_floor_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.floor_rect);
         if (sdl.food_floor_collision == SDL_TRUE)
         {
-            sdl.food_y_pos = -1;
-            sdl.food_x_pos = -1;
+            sdl.food_y_pos = -100;
+            sdl.food_x_pos = -100;
+            sdl.end_game = true;
         }
         switch (event.type) // MINIGAME INPUT HERE
         {
@@ -537,6 +587,11 @@ int main()
             sdl.render_food(); 
             sdl.render_floor();
             sdl.render_pet2();
+
+            if (sdl.end_game == true)
+            {
+                sdl.render_game_over();
+            }
 
             // copies your minigame texture to the main one which then gets displayed on screen
             sdl.render_target_texture(sdl.texture);

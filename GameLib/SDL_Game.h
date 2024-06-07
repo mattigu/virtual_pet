@@ -118,7 +118,7 @@ public:
     void render_food();
     void load_food_texture();
     int food_y_pos = 0;
-    int food_x_pos = -1;
+    int food_x_pos;
     void move_food();
     void new_food();
 
@@ -130,6 +130,13 @@ public:
     void render_pet2();
     SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
     int pet_x_pos = (SCREEN_WIDTH / 5) * 2;
+
+    // game over
+    SDL_Rect game_over_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 16, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };
+    SDL_Rect play_again_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };
+    SDL_Rect exit_rect = { SCREEN_WIDTH / 4, (SCREEN_HEIGHT / 16) * 7, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };
+    void render_game_over();
+    bool end_game = false;
 
     // time
     Uint32 current_time = 0;

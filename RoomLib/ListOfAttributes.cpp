@@ -9,6 +9,8 @@ patrz: ListOfAttributesIterator.cpp
 void ListOfAttributes::add(Attribute* a)
 {
     vec.push_back(a);
+    if (vec.size() == 1)
+        i = 0;
 }
 
 void ListOfAttributes::remove(bool del)

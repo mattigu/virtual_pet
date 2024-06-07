@@ -3,6 +3,7 @@
 #include <SDL2/SDL_ttf.h>
 #include <string>
 #include <vector>
+#include <cstdlib>
 #include <utility>
 #include "Game.h"
 
@@ -103,12 +104,17 @@ public:
 //minigame
     SDL_Texture* minigame_texture;
     void render_food();
+    void new_food();
     void render_floor();
     int pet_x_pos = (SCREEN_WIDTH / 5) * 2;
     int food_y_pos = 0;
-    int food_x_pos = 100;
+    int food_x_pos = -1;
     Uint32 current_time = 0;
     Uint32 last_move_time = 0;
     void move_food();
     void render_pet2();
+    SDL_bool food_pet_collision = SDL_FALSE;
+    SDL_Rect floor = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
+    SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
+    SDL_Rect food_rect = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
 };

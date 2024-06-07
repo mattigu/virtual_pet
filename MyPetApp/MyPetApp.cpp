@@ -5,7 +5,6 @@
 #include <SDL.h>
 #include <SDL_ttf.h>
 #include <cstdlib>
-#include <ctime>
 #include "Game.h"
 #include "SDL_Game.h"
 
@@ -265,23 +264,31 @@ void SDL_Game::next_frame()
 
 void SDL_Game::render_food()
 {
+    if (food_x_pos == -1)
+        food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
     SDL_SetRenderDrawColor( renderer, 0xCC, 0xDD, 0x82, 0xAA );
-    SDL_Rect fill = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
-    SDL_RenderFillRect( renderer, &fill );
+    food_rect.x = food_x_pos;
+    food_rect.y = food_y_pos;
+    SDL_RenderFillRect( renderer, &food_rect );
+}
+
+void SDL_Game::new_food()
+{
+    food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
 }
 
 void SDL_Game::render_pet2()
 {
     SDL_SetRenderDrawColor( renderer, 0xFF, 0x12, 0xC9, 0xFF );
-    SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
+    pet_rect2.x = pet_x_pos;
     SDL_RenderFillRect( renderer, &pet_rect2 );
     render_to_target(pet_texture, &pet_rect2);
 }
 
 void SDL_Game::render_floor()
 {
-    SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
-    SDL_Rect floor = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+    SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0x00 );
     SDL_RenderFillRect( renderer, &floor );
 }
 
@@ -291,6 +298,11 @@ void SDL_Game::move_food()
         if (current_time > last_move_time + 5) {
             food_y_pos = std::min((SCREEN_HEIGHT / 8) * 6, food_y_pos + 2);
             last_move_time = current_time;
+            if (food_y_pos == (SCREEN_HEIGHT / 8) * 6)
+            {
+                food_x_pos = -1;
+                food_y_pos = 0;
+            }
         }
 
 }
@@ -413,6 +425,12 @@ int main()
         else
         {
         sdl.move_food();
+        sdl.food_pet_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.pet_rect2);
+        if (sdl.food_pet_collision == SDL_TRUE)
+        {
+            sdl.food_y_pos = 0;
+            sdl.food_x_pos = rand() % ((sdl.SCREEN_WIDTH / 8) * 7); 
+        }
         switch (event.type) // MINIGAME INPUT HERE
         {
             case SDL_QUIT:
@@ -476,7 +494,6 @@ int main()
 
             // use render_to_target(texture, &rectangle)
             // texture is the thing you want to copy to screen
-
             sdl.render_food(); // draws rectangle to screen
             sdl.render_floor();
             sdl.render_pet2();

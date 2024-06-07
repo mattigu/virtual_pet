@@ -20,7 +20,10 @@ void ListOfAttributes::remove(bool del)
     }
 
     vec.erase(vec.begin() + i);
-    prev();
+    if (i==(vec.size()))
+    {
+        prev();
+    }
 }
 
 ListOfAttributes::ListOfAttributes(std::vector<Attribute*>& a)
@@ -49,7 +52,7 @@ Attribute* ListOfAttributes::get_pointer()
 
 void ListOfAttributes::next() noexcept
 {
-    if(i++==vec.size())
+    if(i++==(vec.size()-1))
     {
         i = 0;
     }

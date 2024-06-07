@@ -1,15 +1,16 @@
 #include "Bedroom.h"
 
-Bedroom:: Bedroom(const ListOfAttributes& a) : Room(a)
+Bedroom:: Bedroom(std::vector<Attribute*>& inventory) : Room(inventory)
 {
     name = "Bedroom";
+    is_sleeping = false;
 }
+
 
 void Bedroom::use_attribute(Pet& pet)
 {
-    //pobierz attribute
-    //use attribiute - włącz lampę czy użyj opaski na oczy
-    //current_attribute = get_attribute();
-    pet.set_sleeping(true);
 
+    is_sleeping = pet.get_sleeping();
+    is_sleeping = !is_sleeping;
+    pet.set_sleeping(is_sleeping); //ustawiam stan przeciwny do obecnego
 }

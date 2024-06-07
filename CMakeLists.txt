@@ -39,8 +39,8 @@ include_directories(PetLib MyPetUnitTests GameLib)
 set(PROJECT_SOURCES
    PetLib/Pet.cpp
    #PetLib/Pet.h
-   # GameLib/Game.cpp
-   # GameLib/SDL_Game.cpp
+   #GameLib/Game.cpp
+   #GameLib/SDL_Game.cpp
    #GameLib/Game.h
    MyPetUnitTests/PetTests.cpp
    RoomLib/Attribute.cpp
@@ -49,7 +49,6 @@ set(PROJECT_SOURCES
    RoomLib/Rooms/Kitchen.cpp
    RoomLib/Rooms/Bathroom.cpp
    RoomLib/Rooms/Wardrobe.cpp
-   RoomLib/Rooms/Playroom.cpp
    RoomLib/Rooms/Bedroom.cpp
    RoomLib/Shop.cpp
    # RoomLib/MiniGames/FoodDropGame.cpp
@@ -64,7 +63,7 @@ target_link_libraries(testGoogle PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIB
 
 
 
-add_executable(main MyPetApp/MyPetApp.cpp ${PROJECT_SOURCES})
-target_link_libraries(main PUBLIC gtest_main)
+#add_executable(main MyPetApp/MyPetApp.cpp ${PROJECT_SOURCES})
+#target_link_libraries(main PUBLIC gtest_main)
 #target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES} SDL2_ttf::SDL2_ttf)
-target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES} ${SDL2_TTF_LIBRARY})
+#target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json ${SDL2_LIBRARIES} ${SDL2_TTF_LIBRARY})

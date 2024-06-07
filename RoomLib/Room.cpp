@@ -33,16 +33,15 @@ void Room::prev()
 
 void Room::buy_attribute(Pet& pet, std::string name)
 {
-    Attribute* new_attr = shop.buy_item(pet, name);
-    attributes_in_room.add(new_attr);
+    if (attributes_in_room.full() == false)
+    {
+        Attribute* new_attr = shop.buy_item(pet, name);
+        attributes_in_room.add(new_attr);
+    }
+
 }
 
 void Room::add_item(Attribute* item)
 {
     attributes_in_room.add(item);
-}
-
-void Room::buy_item()
-{
-    //i will do this later idk how my shop will work yet
 }

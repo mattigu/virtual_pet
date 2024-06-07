@@ -1,6 +1,6 @@
 #include "Wardrobe.h"
 
-Wardrobe:: Wardrobe(std::vector<Attribute*>& inventory) : Room(inventory)
+Wardrobe:: Wardrobe(std::vector<Attribute*> inventory) : Room(inventory)
 {
     name = "Wardrobe";
     shop = Shop(name);

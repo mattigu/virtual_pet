@@ -20,19 +20,12 @@ void ListOfAttributes::remove(bool del)
     }
 
     vec.erase(vec.begin() + i);
-
-
-    if (i == 0)
-        update_current();
-    else
-        prev();
-
+    prev();
 }
 
 ListOfAttributes::ListOfAttributes(std::vector<Attribute*> a)
 {
     vec = a;
-    update_current();
 }
 
 ListOfAttributes::~ListOfAttributes()
@@ -44,22 +37,14 @@ ListOfAttributes::~ListOfAttributes()
     vec.clear();
 }
 
-
 Attribute ListOfAttributes::get_attribute()
-{
-    update_current();
-    return current_attribute;
+{ // this needs to be deleted, but i can't bother to swap it everywhere right now
+    return *vec.at(i);
 }
 
 Attribute* ListOfAttributes::get_pointer()
 {
-    update_current();
     return vec.at(i);
-}
-
-void ListOfAttributes::update_current()
-{
-    current_attribute = *vec[i];
 }
 
 void ListOfAttributes::next() noexcept
@@ -68,21 +53,26 @@ void ListOfAttributes::next() noexcept
     {
         i = 0;
     }
-
-    update_current();
-
 }
-
 
 void ListOfAttributes::prev() noexcept
 {
     if(i-- == 0)
     {
-        i = vec.size() - 1;
+        i = std::max(vec.size() - 1, 0LU); // for the case that vector is empty
     }
-
-    update_current();
 }
+
+bool ListOfAttributes::full() const noexcept
+{
+    return vec.size() == MAX_SIZE;
+}
+
+bool ListOfAttributes::empty() const noexcept
+{
+    return vec.size() == 0;
+}
+
 
 size_t ListOfAttributes::size() const noexcept
 {

@@ -12,6 +12,7 @@ void Kitchen::use_attribute(Pet& pet)
     //usuń attribute z listy
     //zwiększ wskaźniki zwierzaka w zależności od atrybutu
     Attribute current_attribute = get_attribute();
-    remove_attribute();
+
     pet.set_hunger(current_attribute.get_points());
+    remove_attribute(true);
 }

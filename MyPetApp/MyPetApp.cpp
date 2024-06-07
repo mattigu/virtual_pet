@@ -4,6 +4,8 @@
 #include <iostream>
 #include <SDL.h>
 #include <SDL_ttf.h>
+#include <cstdlib>
+#include <ctime>
 #include "Game.h"
 #include "SDL_Game.h"
 
@@ -261,12 +263,38 @@ void SDL_Game::next_frame()
     pet_status = {game.get_pet().get_status()};
 }
 
-void SDL_Game::minigame_test()
+void SDL_Game::render_food()
 {
-    SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
-    SDL_Rect fill = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4, SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4 };
+    SDL_SetRenderDrawColor( renderer, 0xCC, 0xDD, 0x82, 0xAA );
+    SDL_Rect fill = { food_x_pos, food_y_pos, SCREEN_WIDTH / 8, SCREEN_HEIGHT / 8 };
     SDL_RenderFillRect( renderer, &fill );
 }
+
+void SDL_Game::render_pet2()
+{
+    SDL_SetRenderDrawColor( renderer, 0xFF, 0x12, 0xC9, 0xFF );
+    SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
+    SDL_RenderFillRect( renderer, &pet_rect2 );
+    render_to_target(pet_texture, &pet_rect2);
+}
+
+void SDL_Game::render_floor()
+{
+    SDL_SetRenderDrawColor( renderer, 0xFF, 0xAE, 0xC9, 0xFF );
+    SDL_Rect floor = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
+    SDL_RenderFillRect( renderer, &floor );
+}
+
+void SDL_Game::move_food()
+{
+    current_time = SDL_GetTicks();
+        if (current_time > last_move_time + 5) {
+            food_y_pos = std::min((SCREEN_HEIGHT / 8) * 6, food_y_pos + 2);
+            last_move_time = current_time;
+        }
+
+}
+
 
 
 int main()
@@ -384,10 +412,22 @@ int main()
         }
         else
         {
+        sdl.move_food();
         switch (event.type) // MINIGAME INPUT HERE
         {
             case SDL_QUIT:
                 quit = true;
+                break;
+            case SDL_KEYDOWN:
+                switch (event.key.keysym.sym)
+                {
+                    case SDLK_LEFT:
+                        sdl.pet_x_pos = std::max(0, sdl.pet_x_pos - 40);
+                        break;
+                    case SDLK_RIGHT: 
+                        sdl.pet_x_pos = std::min((sdl.SCREEN_WIDTH / 5) * 4, sdl.pet_x_pos + 40);
+                        break;
+                }
                 break;
         }
         }
@@ -437,7 +477,9 @@ int main()
             // use render_to_target(texture, &rectangle)
             // texture is the thing you want to copy to screen
 
-            sdl.minigame_test(); // draws rectangle to screen
+            sdl.render_food(); // draws rectangle to screen
+            sdl.render_floor();
+            sdl.render_pet2();
 
             // copies your minigame texture to the main one which then gets displayed on screen
             sdl.render_target_texture(sdl.texture);

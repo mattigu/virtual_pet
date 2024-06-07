@@ -102,7 +102,13 @@ public:
 
 //minigame
     SDL_Texture* minigame_texture;
-    void minigame_test(); // draw box
-
-
+    void render_food();
+    void render_floor();
+    int pet_x_pos = (SCREEN_WIDTH / 5) * 2;
+    int food_y_pos = 0;
+    int food_x_pos = 100;
+    Uint32 current_time = 0;
+    Uint32 last_move_time = 0;
+    void move_food();
+    void render_pet2();
 };

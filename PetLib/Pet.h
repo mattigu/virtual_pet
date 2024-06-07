@@ -47,7 +47,7 @@ public:
     void set_sleeping(bool sleeping) noexcept;
 
     Attribute* change_clothes(Attribute* new_clothes);
-    Attribute* get_clothes() const noexcept;
+    Attribute get_clothes() const noexcept;
 
 };
 

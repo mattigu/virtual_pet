@@ -6,27 +6,39 @@ void ListOfAttributes::add(Attribute* a)
     vec.push_back(a);
 }
 
-void ListOfAttributes::remove()
+void ListOfAttributes::remove(bool del)
 {
-    delete vec[i];
+
+    if(del == true)
+    {
+        delete vec.at(i);
+    }
+
     vec.erase(vec.begin() + i);
+
+
     if (i == 0)
         update_current();
     else
         prev();
 }
 
-ListOfAttributes::ListOfAttributes()
+ListOfAttributes::ListOfAttributes(std::vector<Attribute*> a)
 {
-    current_attribute = nullptr;
+    // vec.reserve(3);
+    vec = a;
+    update_current();
 }
 
-ListOfAttributes::ListOfAttributes(const std::vector<Attribute*>& given_vec)
- : vec(given_vec), current_attribute(given_vec.empty() ? nullptr : given_vec[0]) {}
-// {
-//     vec = given_vec;
-//     current_attribute = vec[0];
-// }
+ListOfAttributes::~ListOfAttributes()
+{
+    for (auto i : vec)
+    {
+        delete i;
+    }
+    vec.clear();
+}
+
 
 ListOfAttributes::~ListOfAttributes()
 {
@@ -50,9 +62,15 @@ Attribute* ListOfAttributes::get_attribute()
     return current_attribute;
 }
 
+Attribute* ListOfAttributes::get_pointer()
+{
+    update_current();
+    return vec.at(i);
+}
+
 void ListOfAttributes::update_current()
 {
-        current_attribute = vec[i];
+    current_attribute = *vec[i];
 }
 
 void ListOfAttributes::next() noexcept

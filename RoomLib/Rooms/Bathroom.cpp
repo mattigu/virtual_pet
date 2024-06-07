@@ -1,6 +1,6 @@
 #include "Bathroom.h"
 
-Bathroom:: Bathroom(const ListOfAttributes& a) : Room(a)
+Bathroom::Bathroom(std::vector<Attribute*>& inventory) : Room(inventory)
 {
     name = "Bathroom";
     shop = Shop(name);
@@ -13,6 +13,5 @@ void Bathroom::use_attribute(Pet& pet)
     //zwiększ wskaźniki zwierzaka w zależności od atrybutu
     Attribute* current_attribute = get_attribute();
     remove_attribute();
-    pet.set_clean((*current_attribute).get_points());
-    // delete current_attribute;
+    pet.set_clean(current_attribute.get_points());
 }

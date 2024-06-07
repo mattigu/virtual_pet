@@ -38,8 +38,10 @@ include_directories(PetLib MyPetUnitTests GameLib)
 
 set(PROJECT_SOURCES
    PetLib/Pet.cpp
+   #PetLib/Pet.h
    # GameLib/Game.cpp
    # GameLib/SDL_Game.cpp
+   #GameLib/Game.h
    MyPetUnitTests/PetTests.cpp
    RoomLib/Attribute.cpp
    RoomLib/ListOfAttributes.cpp
@@ -47,6 +49,8 @@ set(PROJECT_SOURCES
    RoomLib/Rooms/Kitchen.cpp
    RoomLib/Rooms/Bathroom.cpp
    RoomLib/Rooms/Wardrobe.cpp
+   RoomLib/Rooms/Playroom.cpp
+   RoomLib/Rooms/Bedroom.cpp
    RoomLib/Shop.cpp
    # RoomLib/MiniGames/FoodDropGame.cpp
 

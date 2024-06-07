@@ -1,7 +1,11 @@
 #include "Room.h"
 
-Room::Room(const ListOfAttributes& a)
-    : attributes_in_room(a) {}
+Room::Room(std::vector<Attribute*>& inventory) : attributes_in_room(ListOfAttributes({inventory}))
+{
+    //attributes_in_room = a;
+    //shop = Shop(name);
+
+}
 
 Attribute* Room::get_attribute()
 {
@@ -9,13 +13,14 @@ Attribute* Room::get_attribute()
     return attributes_in_room.get_attribute();
 }
 
-// Room::~Room()
-// {
-// }
-
-void Room::remove_attribute()
+Attribute* Room::get_attribute_pointer()
 {
-    attributes_in_room.remove();
+    return attributes_in_room.get_pointer();
+}
+
+void Room::remove_attribute(bool del)
+{
+    attributes_in_room.remove(del);
 }
 
 void Room::next()
@@ -33,3 +38,13 @@ void Room::buy_attribute(Pet& pet, std::string name)
     Attribute* new_attr = shop.buy_item(pet, name);
     attributes_in_room.add(new_attr);
 }
+
+void Room::add_item(Attribute* item)
+{
+    attributes_in_room.add(item);
+}
+
+// void Room::buy_item()
+// {
+// //
+// }

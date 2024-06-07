@@ -1,6 +1,6 @@
 #include "Wardrobe.h"
 
-Wardrobe:: Wardrobe(const ListOfAttributes& a) : Room(a)
+Wardrobe:: Wardrobe(std::vector<Attribute*>& inventory) : Room(inventory)
 {
     name = "Wardrobe";
     shop = Shop(name);
@@ -12,10 +12,17 @@ void Wardrobe::use_attribute(Pet& pet)
     //usuń wybrany attribute z listy
     // usuń aktualny atrybut ze zwierzaka
     // wstaw wybrany atrybut do zwierzaka
-    // dodaj poprzednio usunięty ze zwierzaka atrybut do listy atrybutów
-    Attribute* current_attribute = get_attribute();
+    // dodaj poprzednio usunięty ze zwierzaka atrybut do listy atrybutówg
+
+    Attribute* current_attribute = get_attribute_pointer();
     Attribute* old_clothes = pet.change_clothes(current_attribute);
-    if (old_clothes)
-        attributes_in_room.add(old_clothes);
+
+    remove_attribute(); //removes the clothes you changed to from inventory
+
+    if(old_clothes)
+    {
+        add_item(old_clothes); // adds just disequipped item to inventory
+    }
+
 
 }

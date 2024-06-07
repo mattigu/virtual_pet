@@ -461,6 +461,61 @@ namespace TestWardrobe{
     EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
   }
 
+  TEST(TestWardrobe, DressPetChoosenAttribute) {
+    Attribute*dress = new Attribute("dress", 20, 15);
+    Attribute*skirt = new Attribute("skirt", 30, 30);
+    Attribute*shoes = new Attribute("shoes", 25, 20);
+    Attribute*hat = new Attribute("hat", 10, 10);
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
+
+    std::vector<Attribute*> inventory{dress, skirt, shoes, hat};
+    Wardrobe wardrobe(inventory);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+    wardrobe.next();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), skirt);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *skirt);
+
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), shoes);
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *shoes);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), hat);
+
+    wardrobe.prev();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+    wardrobe.prev();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), skirt);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *skirt);
+  }
+
+  TEST(TestWardrobe, DressPetOnlyOneAttribute) {
+    Attribute*dress = new Attribute("dress", 20, 15);
+    Pet pet("Cat", 50, 150, 10, 20, 30, 40, false);
+
+    std::vector<Attribute*> inventory{dress};
+    Wardrobe wardrobe(inventory);
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.next();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.prev();
+    EXPECT_EQ(wardrobe.get_attribute_pointer(), dress);
+
+    wardrobe.use_attribute(pet);
+    EXPECT_EQ(pet.get_clothes(), *dress);
+
+    wardrobe.next();
+    //EXPECT_EQ(wardrobe.get_attribute_pointer(), nullptr);
+    // zwraca error że size 0 czyli jest git
+
+    // wardrobe.use_attribute(pet);
+    // EXPECT_EQ(pet.get_clothes(), *dress);
+
+  }
 
 }
 

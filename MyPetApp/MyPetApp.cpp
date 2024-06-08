@@ -36,6 +36,7 @@ SDL_Game::SDL_Game(Game& game) : game(game)
 
     // minigame
     preload_background_texture();
+    preload_pet_texture2();
     new_food();
     load_food_texture();
 
@@ -292,7 +293,6 @@ void SDL_Game::render_food()
         food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
     food_rect.x = food_x_pos;
     food_rect.y = food_y_pos;
-    SDL_RenderFillRect( renderer, &food_rect );
     render_to_target(food_texture, &food_rect);
 }
 
@@ -315,12 +315,19 @@ void SDL_Game::new_food()
     food_y_pos = 0;
 }
 
+void SDL_Game::preload_pet_texture2()
+{
+    SDL_Surface * pet_im = SDL_LoadBMP(pet_im_path2.c_str());
+    SDL_SetColorKey( pet_im, SDL_TRUE, SDL_MapRGB( pet_im->format, 0xFF, 0xFF, 0xFF ) );
+    this->pet_texture2 = SDL_CreateTextureFromSurface(renderer, pet_im);
+    SDL_FreeSurface(pet_im);
+}
+
 void SDL_Game::render_pet2()
 {
-    SDL_SetRenderDrawColor( renderer, 0xFF, 0x12, 0xC9, 0xFF );
     pet_rect2.x = pet_x_pos;
     SDL_RenderFillRect( renderer, &pet_rect2 );
-    render_to_target(pet_texture, &pet_rect2);
+    render_to_target(pet_texture2, &pet_rect2);
 }
 
 void SDL_Game::render_floor()

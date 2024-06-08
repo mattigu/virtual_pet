@@ -129,6 +129,9 @@ public:
     SDL_Rect floor_rect = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
 
     // pet 
+    std::string pet_im_path2 = pet_images_dir + "pet_game.bmp";
+    SDL_Texture * pet_texture2;
+    void preload_pet_texture2();
     void render_pet2();
     SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
     int pet_x_pos = (SCREEN_WIDTH / 5) * 2;

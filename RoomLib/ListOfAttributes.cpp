@@ -58,7 +58,7 @@ Attribute* ListOfAttributes::get_pointer()
 
 void ListOfAttributes::next() noexcept
 {
-    if(i++==(vec.size()-1))
+    if(++i==vec.size())
     {
         i = 0;
     }
@@ -79,13 +79,14 @@ bool ListOfAttributes::full() const noexcept
 
 bool ListOfAttributes::empty() const noexcept
 {
-    return vec.size() == 0;
+    return vec.empty();
 }
 
 std::vector<Attribute*>::iterator ListOfAttributes::begin()
 {
     return vec.begin();
 }
+
 std::vector<Attribute*>::iterator ListOfAttributes::end()
 {
     return vec.end();

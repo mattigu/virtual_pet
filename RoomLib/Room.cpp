@@ -59,3 +59,12 @@ std::vector<Attribute*>::iterator Room::items_end_it()
 {
     return attributes_in_room.end();
 }
+
+std::map<std::string, Attribute>::iterator Room::shop_begin_it()
+{
+    return shop.begin();
+}
+std::map<std::string, Attribute>::iterator Room::shop_end_it()
+{
+    return shop.end();
+}

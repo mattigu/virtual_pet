@@ -60,6 +60,7 @@ public:
 
     Room* get_current_room() const noexcept;
     void use_item();
+    void buy_item(std::string name);
 
     static std::vector<std::string> save_files(std::string directory_path = "../savefiles");
 

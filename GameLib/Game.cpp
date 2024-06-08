@@ -287,3 +287,8 @@ Attribute* Game::current_item()
 {
     return ((*current_room)->get_attribute_pointer());
 }
+
+void Game::buy_item(std::string name)
+{
+    get_current_room()->buy_attribute(pet, name);
+}

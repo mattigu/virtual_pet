@@ -44,14 +44,23 @@ public:
 //drag and drop
     SDL_Rect * selectedRect = NULL;
     bool leftMouseButtonDown = false;
-    bool inv_open = false;
     SDL_Point mousePos;
     SDL_Point clickOffset;
-
-
-    std::vector<SDL_Rect*> inv_rectangles;
     SDL_bool item_pet_collision = SDL_FALSE;
-    std::vector<std::string >current_inv {};
+
+//shop
+    SDL_Texture * shop_texture;
+    SDL_Texture * shop_outline;
+    SDL_Rect shop_box{SCREEN_WIDTH / 8, SCREEN_HEIGHT / 6, SCREEN_WIDTH * 3/4, SCREEN_HEIGHT *3/4};
+    bool shop_open = false;
+    std::vector<std::pair<SDL_Rect, std::string>> shop_rectangles;
+    std::vector<std::string >current_inv;
+    void update_shop();
+    void create_shop_boxes();
+    void render_shop();
+    void prerender_shop();
+    void buy_item(std::string name);
+
 
 //main renderer/texture/window
     SDL_Window * window;
@@ -106,13 +115,14 @@ public:
     void update_current_item_texture();
     void next_item();
     void prev_item();
+    void use_item();
     void render_current_item();
 
-    void clear_inv_boxes();
+
     void next_room();
     void prev_room();
-    void open_inv();
-    void close_inv();
+    void open_shop();
+    void close_shop();
 
     void next_frame();
 

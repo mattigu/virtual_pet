@@ -20,7 +20,8 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     this->texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
     this->empty_status_bars_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
     this->font = TTF_OpenFont("../fonts/comic_sans.ttf", TEXT_SIZE);
-
+    this->shop_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
+    this->shop_outline = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
     render_target_texture(texture);
     //pet objects
 
@@ -34,6 +35,11 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     preload_empty_status_bars_with_labels();
     update_current_item_texture();
     update_pet_clothes();
+    create_shop_boxes();
+    prerender_shop();
+    update_shop();
+
+
 }
 
 void SDL_Game::close_game()
@@ -48,67 +54,128 @@ void SDL_Game::close_game()
     SDL_DestroyWindow(window);
 
     TTF_CloseFont(font);
-
-
 }
 
 void SDL_Game::next_room()
 {
     game.next_room();
-    inv_open = false;
-    clear_inv_boxes();
-    // current_inv = game.get_current_room().inventory;
+    shop_open = false;
 
     if(++current_room_texture==room_textures.end())
     {
         current_room_texture = room_textures.begin();
     }
     update_current_item_texture();
+    update_shop();
 
 }
 void SDL_Game::prev_room()
 {
     game.prev_room();
-    inv_open = false;
-    clear_inv_boxes();
-    // current_inv = game.get_current_room().inventory;
+    shop_open = false;
 
     if(current_room_texture-- ==room_textures.begin())
     {
         current_room_texture = room_textures.end() - 1;
     }
     update_current_item_texture();
+    update_shop();
 
 }
 
-void SDL_Game::clear_inv_boxes()
+
+void SDL_Game::prerender_shop()
 {
-    for (auto i : inv_rectangles)
+    render_target_texture(shop_outline);
+    SDL_SetTextureBlendMode(shop_outline, SDL_BLENDMODE_BLEND);
+    SDL_SetRenderDrawColor(renderer, 0,0,0,0);
+    SDL_RenderClear(renderer);
+    SDL_SetRenderDrawColor( renderer, 0x0, 0x0, 0x0, 0xcF );
+    SDL_RenderFillRect( renderer, &shop_box);
+
+    for(auto i : shop_rectangles)
     {
-        delete i;
+        SDL_SetRenderDrawColor( renderer, 0x0, 0x0, 0x0, 0xFF );
+        SDL_RenderDrawRect( renderer, &(i.first));
+        SDL_SetRenderDrawColor( renderer, 0xAf, 0xcd, 0x2a, 0x9F );
+        SDL_RenderFillRect( renderer, &(i.first));
+
     }
-    inv_rectangles.clear();
+    render_target_texture(texture);
 }
 
-void SDL_Game::open_inv()
+void SDL_Game::update_shop()
 {
-    inv_open = true;
-    for(const auto i: current_inv)
+    SDL_Rect temp {0,0,SCREEN_WIDTH,SCREEN_HEIGHT};
+
+    render_target_texture(shop_texture);
+
+    SDL_SetTextureBlendMode(shop_texture, SDL_BLENDMODE_BLEND);
+    SDL_SetRenderDrawColor(renderer, 0,0,0,0);
+    SDL_RenderClear(renderer);
+
+    auto begin = game.get_current_room()->shop_begin_it();
+    auto end = game.get_current_room()->shop_end_it();
+
+    int i = 0; //rectangle counter
+    for(auto it =begin; it!=end; ++it)
     {
-        SDL_Rect* inv_test;
-        inv_test = new SDL_Rect;
-        inv_test->x =100;
-        inv_test->y =100;
-        inv_test->w =100;
-        inv_test->h =100;
-        inv_rectangles.push_back(inv_test);
+        shop_rectangles.at(i).second = it->first;
+        std::string path = item_images_directory + it->first + ".bmp";
+        SDL_Surface * item_surf = SDL_LoadBMP(path.c_str());
+        if (item_surf != nullptr)
+        {
+            SDL_SetColorKey( item_surf, SDL_TRUE, SDL_MapRGB( item_surf->format, 0x0, 0x0, 0x0 ) );
+        }
+
+        SDL_Texture * item_texture = SDL_CreateTextureFromSurface(renderer, item_surf);
+        SDL_FreeSurface(item_surf);
+        render_to_target(item_texture, &(shop_rectangles.at(i).first));
+        SDL_DestroyTexture(item_texture);
+
+        ++i;
+    }
+
+
+    render_target_texture(texture);
+}
+
+void SDL_Game::render_shop()
+{
+    SDL_Rect temp{0,0,SCREEN_WIDTH,SCREEN_HEIGHT};
+
+    render_to_target(shop_outline, &temp);
+    render_to_target(shop_texture, &temp);
+
+}
+
+void SDL_Game::create_shop_boxes()
+{
+    for(int i= 1; i<9; ++i)
+    {
+        SDL_Rect temp {SCREEN_WIDTH * (1+ i%2)/8 + (i%2)*SCREEN_WIDTH/16, SCREEN_HEIGHT *((i+1)/2)/6, SCREEN_WIDTH /8, SCREEN_HEIGHT /8};
+        shop_rectangles.push_back(std::pair <SDL_Rect, std::string>(temp, "temp"));
     }
 }
 
-void SDL_Game::close_inv()
+void SDL_Game::buy_item(std::string name)
 {
-    clear_inv_boxes();
-    inv_open = false;
+    game.buy_item(name);
+    update_money_texture();
+    update_current_item_texture();
+}
+
+void SDL_Game::open_shop()
+{
+    if(game.get_current_room()->get_name() != "Bedroom")
+    {
+        shop_open = true;
+    }
+}
+
+void SDL_Game::close_shop()
+{
+    shop_open = false;
 }
 
 
@@ -285,13 +352,23 @@ void SDL_Game::prev_item()
     update_current_item_texture();
 }
 
+void SDL_Game::use_item()
+{
+    game.use_item();
+    update_current_item_texture();
+    update_pet_clothes();
+}
+
 void SDL_Game::update_current_item_texture()
 {
     if (game.current_item() != nullptr)
     {
         std::string path = item_images_directory + game.current_item()->get_name() + ".bmp";
         SDL_Surface * current_item_surface = SDL_LoadBMP(path.c_str());
-        SDL_SetColorKey( current_item_surface, SDL_TRUE, SDL_MapRGB( current_item_surface->format, 0x00, 0x00, 0x00 ) );
+        if (current_item_surface != nullptr)
+        {
+            SDL_SetColorKey( current_item_surface, SDL_TRUE, SDL_MapRGB( current_item_surface->format, 0x00, 0x00, 0x00 ) );
+        }
         current_item_texture = SDL_CreateTextureFromSurface(renderer, current_item_surface);
     }
     else
@@ -346,18 +423,6 @@ int main()
 {
     std::cout << "Hello World!\n";
 
-    // choosing savefiles will look like this
-    unsigned int idx = 0;
-    std::vector<std::string> save_files(Game::save_files());
-    for(const auto i: save_files)
-    {
-        std::cout << idx << ". " << i << std::endl;
-        ++idx;
-    }
-
-    //pass chosen element from save_files vector directly into Game constructor"
-
-
 //SDL2 ONLY BELOW
 
     SDL_Init(SDL_INIT_VIDEO);
@@ -389,13 +454,13 @@ int main()
                     sdl.next_room();
                     break;
                 case SDLK_i:
-                    if(sdl.inv_open == false)
+                    if(sdl.shop_open == false)
                     {
-                        sdl.open_inv();
+                        sdl.open_shop();
                     }
                     else
                     {
-                        sdl.close_inv();
+                        sdl.close_shop();
                     }
                     break;
                 case SDLK_a:
@@ -413,9 +478,7 @@ int main()
                     sdl.item_pet_collision = SDL_HasIntersection(sdl.selectedRect, &sdl.pet_hitbox);
                     if (sdl.item_pet_collision == SDL_TRUE)
                     {
-                        sdl.game.use_item();
-                        sdl.update_current_item_texture();
-                        sdl.update_pet_clothes();
+                        sdl.use_item();
                     }
                     sdl.current_item_rect.x = sdl.item_box_x;
                     sdl.current_item_rect.y = sdl.item_box_y;
@@ -437,6 +500,18 @@ int main()
                             sdl.clickOffset.x = sdl.mousePos.x - sdl.current_item_rect.x;
                             sdl.clickOffset.y = sdl.mousePos.y - sdl.current_item_rect.y;
                         }
+
+                    for (auto rect : sdl.shop_rectangles)
+                    {
+                        if (SDL_PointInRect(&sdl.mousePos, &rect.first) && sdl.shop_open == true)
+                        {
+                            sdl.buy_item(rect.second);
+                            break;
+                        }
+                    }
+
+
+
                 }
                 break;
             case SDL_MOUSEMOTION:
@@ -475,18 +550,9 @@ int main()
 
 
     //draw inventory
-        if(sdl.inv_open == true)
+        if(sdl.shop_open == true)
         {
-            for (auto const& rect : sdl.inv_rectangles)
-            {
-                if (rect == sdl.selectedRect)
-                    SDL_SetRenderDrawColor(sdl.renderer, 0, 0, 255, 255);
-                else
-                    SDL_SetRenderDrawColor(sdl.renderer, 0, 255, 0, 255);
-
-                SDL_RenderFillRect(sdl.renderer, rect);
-
-            }
+            sdl.render_shop();
         }
 
 // DO THINGS ABOVE
@@ -509,7 +575,6 @@ int main()
 
     TTF_Quit();
     SDL_Quit();
-
 
     return 0;
 }

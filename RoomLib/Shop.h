@@ -20,6 +20,8 @@ public:
     Shop(const Shop& other);
     Shop& operator=(const Shop& other);
 
+    std::map<std::string, Attribute>::iterator begin();
+    std::map<std::string, Attribute>::iterator end();
 
     Attribute* get_item(std::string name);
     Attribute* buy_item(Pet& pet, std::string name);

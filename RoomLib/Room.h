@@ -27,6 +27,9 @@ public:
     std::vector<Attribute*>::iterator items_begin_it();
     std::vector<Attribute*>::iterator items_end_it();
 
+    std::map<std::string, Attribute>::iterator shop_begin_it();
+    std::map<std::string, Attribute>::iterator shop_end_it();
+
     Shop shop;
     void buy_attribute(Pet& pet, std::string name);
 

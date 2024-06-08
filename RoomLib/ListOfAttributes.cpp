@@ -9,6 +9,7 @@ patrz: ListOfAttributesIterator.cpp
 void ListOfAttributes::add(Attribute* a)
 {
     vec.push_back(a);
+    // i = vec.size() - 1; this would be useful, tests don't pass but pretty sure it works
     if (vec.size() == 1)
         i = 0;
 }

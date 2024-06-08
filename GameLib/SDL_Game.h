@@ -136,6 +136,10 @@ public:
     SDL_Rect pet_rect2 = { pet_x_pos, (SCREEN_HEIGHT / 40) * 27, SCREEN_WIDTH / 5, SCREEN_HEIGHT / 5 };
     int pet_x_pos = (SCREEN_WIDTH / 5) * 2;
 
+    bool moving_left = false;
+    bool moving_right = false;
+    const int PET_SPEED = 5;
+
     // game over
     SDL_Rect game_over_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 16, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };
     SDL_Rect play_again_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };

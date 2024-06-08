@@ -325,6 +325,10 @@ void SDL_Game::preload_pet_texture2()
 
 void SDL_Game::render_pet2()
 {
+    if (moving_left)
+        pet_x_pos = std::max(0, pet_x_pos - PET_SPEED);
+    if (moving_right)
+        pet_x_pos = std::min((SCREEN_WIDTH / 5) * 4, pet_x_pos + PET_SPEED);
     pet_rect2.x = pet_x_pos;
     SDL_RenderFillRect( renderer, &pet_rect2 );
     render_to_target(pet_texture2, &pet_rect2);
@@ -389,8 +393,8 @@ void SDL_Game::render_game_over()
 void SDL_Game::move_food()
 {
     current_time = SDL_GetTicks();
-    if (current_time > last_move_time + 4) {
-        food_y_pos =  food_y_pos + 3;
+    if (current_time > last_move_time) {
+        food_y_pos =  food_y_pos + 4;
         last_move_time = current_time;
     }
 }
@@ -534,10 +538,21 @@ int main()
                 switch (event.key.keysym.sym)
                 {
                     case SDLK_LEFT:
-                        sdl.pet_x_pos = std::max(0, sdl.pet_x_pos - 40);
+                        sdl.moving_left = true;
                         break;
-                    case SDLK_RIGHT: 
-                        sdl.pet_x_pos = std::min((sdl.SCREEN_WIDTH / 5) * 4, sdl.pet_x_pos + 40);
+                    case SDLK_RIGHT:
+                        sdl.moving_right = true;
+                        break;
+                }
+                break;
+            case SDL_KEYUP:
+                switch (event.key.keysym.sym)
+                {
+                    case SDLK_LEFT:
+                        sdl.moving_left = false;
+                        break;
+                    case SDLK_RIGHT:
+                        sdl.moving_right = false;
                         break;
                 }
                 break;

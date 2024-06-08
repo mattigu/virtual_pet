@@ -25,7 +25,7 @@ public:
     int SCREEN_HEIGHT = 800;
     const std::string room_images_dir = "../images/rooms/";
     const std::string pet_images_dir = "../images/pet/";
-    const std::string food_images_dir = "../images/food/";
+    const std::string minigame_images_dir = "../images/minigame/";
     const int TEXT_SIZE = 25;
 
 //pet

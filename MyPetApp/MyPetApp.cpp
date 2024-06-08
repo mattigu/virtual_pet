@@ -307,10 +307,10 @@ void SDL_Game::load_food_texture()
 void SDL_Game::new_food()
 {
     srand(static_cast<unsigned int>(time(0)));
-    std::vector <std::string> food_list = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
+    std::vector <std::string> food_list = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake", "hammer", "book"};
     int random_nb = rand() % food_list.size();
     std::string curr_food = food_list[random_nb];
-    food_im_path = food_images_dir + curr_food + ".bmp";
+    food_im_path = minigame_images_dir + curr_food + ".bmp";
     food_x_pos = rand() % ((SCREEN_WIDTH / 8) * 7);
     food_y_pos = 0;
 }
@@ -394,7 +394,7 @@ void SDL_Game::move_food()
 {
     current_time = SDL_GetTicks();
     if (current_time > last_move_time) {
-        food_y_pos =  food_y_pos + 4;
+        food_y_pos =  food_y_pos + 3;
         last_move_time = current_time;
     }
 }
@@ -562,19 +562,34 @@ int main()
         sdl.food_pet_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.pet_rect2);
         if (sdl.food_pet_collision == SDL_TRUE)
         {
-            game.pet.set_money(1);
-            game.pet.increase_points(1);
-            sdl.food_y_pos = 0;
-            sdl.food_x_pos = rand() % ((sdl.SCREEN_WIDTH / 8) * 7); 
-            sdl.new_food();
-            sdl.load_food_texture();
+            if (sdl.food_im_path == sdl.minigame_images_dir + "hammer.bmp" || sdl.food_im_path == sdl.minigame_images_dir + "book.bmp")
+            {
+                sdl.food_y_pos = -100;
+                sdl.food_x_pos = -100;
+                sdl.end_game = true;
+            }
+            else
+            {
+                game.pet.set_money(1);
+                game.pet.increase_points(1);
+                sdl.new_food();
+                sdl.load_food_texture();
+            }
         }
         sdl.food_floor_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.floor_rect);
         if (sdl.food_floor_collision == SDL_TRUE)
         {
-            sdl.food_y_pos = -100;
-            sdl.food_x_pos = -100;
-            sdl.end_game = true;
+            if (sdl.food_im_path == sdl.minigame_images_dir + "hammer.bmp" || sdl.food_im_path == sdl.minigame_images_dir + "book.bmp")
+            {
+                sdl.new_food();
+                sdl.load_food_texture();
+            }
+            else
+            {
+                sdl.food_y_pos = -100;
+                sdl.food_x_pos = -100;
+                sdl.end_game = true;
+            }
         }
         if (sdl.end_game == true)
         {

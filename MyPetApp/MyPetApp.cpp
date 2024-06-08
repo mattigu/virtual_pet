@@ -410,7 +410,7 @@ int main()
                 if (sdl.leftMouseButtonDown && event.button.button == SDL_BUTTON_LEFT)
                 {
 
-                    sdl.item_pet_collision = SDL_HasIntersection(sdl.selectedRect, &sdl.pet_rect);
+                    sdl.item_pet_collision = SDL_HasIntersection(sdl.selectedRect, &sdl.pet_hitbox);
                     if (sdl.item_pet_collision == SDL_TRUE)
                     {
                         sdl.game.use_item();

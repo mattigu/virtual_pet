@@ -30,6 +30,7 @@ public:
     SDL_Texture * pet_texture;
     SDL_Texture * pet_sleeping_texture;
     SDL_Rect pet_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT * 2 / 5 , SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2};
+    SDL_Rect pet_hitbox = { SCREEN_WIDTH / 3, SCREEN_HEIGHT / 2 , SCREEN_WIDTH * 6/ 21, SCREEN_HEIGHT * 6/ 21};
 
     SDL_Texture * clothes_texture;
 

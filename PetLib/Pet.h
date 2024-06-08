@@ -22,7 +22,7 @@ private:
     bool sleeping = false;
     Attribute* current_clothes = nullptr;
 public:
-    Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean, bool sleeping);
+    Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean, bool sleeping, Attribute* clothes=nullptr);
     Pet() = default;
     ~Pet() = default;
 

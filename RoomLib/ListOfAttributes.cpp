@@ -82,6 +82,14 @@ bool ListOfAttributes::empty() const noexcept
     return vec.size() == 0;
 }
 
+std::vector<Attribute*>::iterator ListOfAttributes::begin()
+{
+    return vec.begin();
+}
+std::vector<Attribute*>::iterator ListOfAttributes::end()
+{
+    return vec.end();
+}
 
 size_t ListOfAttributes::size() const noexcept
 {

@@ -7,6 +7,11 @@ Room::Room(std::vector<Attribute*>& inventory) : attributes_in_room(ListOfAttrib
 
 }
 
+std::string Room::get_name()
+{
+    return name;
+}
+
 Attribute Room::get_attribute()
 {
     return attributes_in_room.get_attribute();
@@ -44,4 +49,13 @@ void Room::buy_attribute(Pet& pet, std::string name)
 void Room::add_item(Attribute* item)
 {
     attributes_in_room.add(item);
+}
+
+std::vector<Attribute*>::iterator Room::items_begin_it()
+{
+    return attributes_in_room.begin();
+}
+std::vector<Attribute*>::iterator Room::items_end_it()
+{
+    return attributes_in_room.end();
 }

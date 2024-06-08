@@ -2,21 +2,59 @@
     "Pet": {
         "bored": 0,
         "clean": 0,
-        "energy": 37,
-        "hunger": 4,
+        "clothes": "ribbon",
+        "energy": 0,
+        "hunger": 0,
         "money": 100,
         "name": "MyPet",
         "points": 500,
-        "sleeping": 1
+        "sleeping": 0
     },
     "Rooms": {
-        "Bathroom": "blablabla",
-        "Bedroom": "blablabla",
-        "Kitchen": "blablabla",
-        "Playroom": "blablabla"
+        "Bathroom": null,
+        "Bedroom": [
+            {
+                "name": "lampa",
+                "points": 15,
+                "price": 20
+            }
+        ],
+        "Kitchen": [
+            {
+                "name": "jajo",
+                "points": 15,
+                "price": 20
+            },
+            {
+                "name": "jajo",
+                "points": 15,
+                "price": 20
+            },
+            {
+                "name": "jajo",
+                "points": 15,
+                "price": 20
+            },
+            {
+                "name": "jajo",
+                "points": 15,
+                "price": 20
+            },
+            {
+                "name": "jajo",
+                "points": 15,
+                "price": 20
+            },
+            {
+                "name": "jajo",
+                "points": 15,
+                "price": 20
+            }
+        ],
+        "Wardrobe": null
     },
     "time": {
-        "since_epoch": 1717797967,
+        "since_epoch": 1717849503,
         "t_unit": "seconds"
     }
 }

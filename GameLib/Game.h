@@ -4,6 +4,7 @@
 #include "../RoomLib/Rooms/Bathroom.h"
 #include "../RoomLib/Rooms/Wardrobe.h"
 #include "../RoomLib/Rooms/Bedroom.h"
+#include "../RoomLib/Room.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
 #include <fstream>
@@ -34,8 +35,12 @@ private:
     std::string save_path;
     std::chrono::system_clock::time_point last_updated_status;
 
-    void save_to_json(std::string path) const noexcept;
+    void save_to_json(std::string path) noexcept;
     void load_from_json(std::string path) noexcept;
+
+
+    void inventory_to_json(nlohmann::json& j);
+    std::vector<Attribute*> inventory_from_json(nlohmann::json& j, std::string room_name);
 
     long int seconds_passed(std::chrono::system_clock::time_point t) const noexcept;
 

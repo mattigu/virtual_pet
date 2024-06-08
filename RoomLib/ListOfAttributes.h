@@ -27,5 +27,8 @@ public:
 	bool full() const noexcept;
 	bool empty() const noexcept;
 
+	std::vector<Attribute*>::iterator begin();
+	std::vector<Attribute*>::iterator end();
+
 	size_t size() const noexcept; //do testów
 };

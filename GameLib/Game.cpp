@@ -15,6 +15,35 @@ namespace nlohmann
     };
 }
 
+void Game::inventory_to_json(nlohmann::json& j)
+{
+    using json = nlohmann::json;
+
+    for(auto room: rooms)
+    {
+        std::string room_name = room->get_name();
+        for(auto it = room->items_begin_it(); it != room->items_end_it(); ++it)
+        {
+            json temp = {{"name", (*it)->get_name()}, {"price", (*it)->get_price()}, {"points", (*it)->get_points()}};
+            j["Rooms"][room_name].push_back(temp);
+        }
+    }
+}
+
+std::vector<Attribute*> Game::inventory_from_json(nlohmann::json& j, std::string room_name)
+{
+    std::vector<Attribute*> items;
+    for(auto &i : j["Rooms"][room_name].items())
+    {
+        std::string name = i.value().at("name");
+        int price = i.value().at("price");
+        int points = i.value().at("points");
+        items.push_back(new Attribute(name, price, points));
+    }
+    return items;
+}
+
+
 Game::Game(std::string name, bool new_game)
 {
     std::string path = "../savefiles/" + name + ".json";
@@ -35,6 +64,10 @@ Game::Game(std::string name, bool new_game)
 Game::~Game()
 {
     save_to_json(save_path);
+    for(auto room: rooms)
+    {
+        delete room;
+    }
 
 }
 
@@ -44,10 +77,17 @@ Pet Game::get_pet()
     return pet;
 }
 
-void Game::save_to_json(std::string path) const noexcept
+void Game::save_to_json(std::string path) noexcept
 {
     using json = nlohmann::json;
     auto time_point_now = std::chrono::system_clock::now();
+
+    //pet clothes
+    std::string clothes_name = "none";
+    if(pet.get_clothes_ptr() != nullptr)
+    {
+        clothes_name = pet.get_clothes().get_name();
+    }
 
     json j = {
         {"Pet", {
@@ -58,20 +98,22 @@ void Game::save_to_json(std::string path) const noexcept
             {"clean", pet.get_clean()},
             {"money", pet.get_money()},
             {"points", pet.get_points()},
-            {"sleeping", pet.get_sleeping()}
+            {"sleeping", pet.get_sleeping()},
+            {"clothes", clothes_name}
 
         }},
         {"time", time_point_now},
         {"Rooms", { //placeholder
-            {"Kitchen", "blablabla"},
-            {"Bathroom", "blablabla"},
-            {"Bedroom", "blablabla"},
-            {"Playroom", "blablabla"}
+            {"Kitchen", {}},
+            {"Bathroom", {}},
+            {"Bedroom", {}},
+            {"Wardrobe", {}}
 
         }}
-
-
     };
+    //loads current items into slots above
+    inventory_to_json(j);
+
     std::ofstream o(path);
     if (!o.is_open())
     {
@@ -107,11 +149,18 @@ void Game::load_from_json(std::string path) noexcept
     int money = j.at("Pet").at("money");
     int points = j.at("Pet").at("points");
     int sleeping = j.at("Pet").at("sleeping");
+    std::string clothes_name = j.at("Pet").at("clothes");
+
+    Attribute* clothes = nullptr;
+    if(clothes_name != "none")
+    {
+        clothes = new Attribute(clothes_name, 0, 0);
+    }
+
     //json doens't save bools normally, but ints get casted correctly by pet's contructor anyway
 
-
     //might change so that this function returns a pet
-    this->pet = Pet(name, money, points, hunger, bored, energy, clean, sleeping);
+    this->pet = Pet(name, money, points, hunger, bored, energy, clean, sleeping, clothes);
 
     //example
     Attribute* egg = new Attribute("jajo", 20, 15);
@@ -120,15 +169,17 @@ void Game::load_from_json(std::string path) noexcept
     Attribute* lamp = new Attribute("lampa", 20, 15);
     Attribute* ribbon = new Attribute("ribbon", 20, 20);
 
-    std::vector<Attribute*> bedroom_items{lamp};
-    std::vector<Attribute*> bathroom_items{};
-    std::vector<Attribute*> kitchen_items{egg, egg2};
-    std::vector<Attribute*> wardrobe_items{ribbon};
+    std::vector<Attribute*> bedroom_items(inventory_from_json(j, "Bedroom"));
+    std::vector<Attribute*> bathroom_items(inventory_from_json(j, "Bathroom"));
+    // std::vector<Attribute*> kitchen_items{egg, egg2};
+    std::vector<Attribute*> kitchen_items(inventory_from_json(j, "Kitchen"));
+    std::vector<Attribute*> wardrobe_items(inventory_from_json(j, "Wardrobe"));
 
     Bedroom*bedroom = new Bedroom(bedroom_items);
     Bathroom*bathroom = new Bathroom(bathroom_items);
     Kitchen*kitchen = new Kitchen(kitchen_items);
     Wardrobe*wardrobe = new Wardrobe(wardrobe_items);
+
 
     rooms = std::array<Room*, 4> {bedroom, bathroom, kitchen, wardrobe};
 

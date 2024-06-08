@@ -41,7 +41,10 @@ void Room::buy_attribute(Pet& pet, std::string name)
     if (attributes_in_room.full() == false)
     {
         Attribute* new_attr = shop.buy_item(pet, name);
-        attributes_in_room.add(new_attr);
+        if(new_attr != nullptr)
+        {
+            attributes_in_room.add(new_attr);
+        }
     }
 
 }

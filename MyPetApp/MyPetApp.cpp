@@ -90,17 +90,21 @@ void SDL_Game::prerender_shop()
     SDL_SetTextureBlendMode(shop_outline, SDL_BLENDMODE_BLEND);
     SDL_SetRenderDrawColor(renderer, 0,0,0,0);
     SDL_RenderClear(renderer);
-    SDL_SetRenderDrawColor( renderer, 0x0, 0x0, 0x0, 0xcF );
+
+    SDL_SetRenderDrawColor( renderer, 0x0, 0x0, 0x0, 0xaF );
     SDL_RenderFillRect( renderer, &shop_box);
 
-    for(auto i : shop_rectangles)
-    {
-        SDL_SetRenderDrawColor( renderer, 0x0, 0x0, 0x0, 0xFF );
-        SDL_RenderDrawRect( renderer, &(i.first));
-        SDL_SetRenderDrawColor( renderer, 0xAf, 0xcd, 0x2a, 0x9F );
-        SDL_RenderFillRect( renderer, &(i.first));
+    SDL_Surface * pet_im = SDL_LoadBMP("../images/rooms/deski.bmp");
+    SDL_SetColorKey( pet_im, SDL_TRUE, SDL_MapRGB( pet_im->format, 0x0, 0x0, 0x0 ) );
+    SDL_Texture * board_texture = SDL_CreateTextureFromSurface(renderer, pet_im);
+    render_to_target(board_texture, &shop_box);
 
-    }
+    // for(auto i : shop_rectangles)
+    // {
+    //     SDL_SetRenderDrawColor( renderer, 0xAf, 0xcd, 0x2a, 0xF );
+    //     SDL_RenderFillRect( renderer, &(i.first));
+
+    // }
     render_target_texture(texture);
 }
 
@@ -136,7 +140,6 @@ void SDL_Game::update_shop()
         ++i;
     }
 
-
     render_target_texture(texture);
 }
 
@@ -151,18 +154,32 @@ void SDL_Game::render_shop()
 
 void SDL_Game::create_shop_boxes()
 {
-    for(int i= 1; i<9; ++i)
+    for(int i= 1; i<5; ++i)
     {
-        SDL_Rect temp {SCREEN_WIDTH * (1+ i%2)/8 + (i%2)*SCREEN_WIDTH/16, SCREEN_HEIGHT *((i+1)/2)/6, SCREEN_WIDTH /8, SCREEN_HEIGHT /8};
+        SDL_Rect temp {SCREEN_WIDTH * (i)/6  , SCREEN_HEIGHT * 10/40 , SCREEN_WIDTH /8, SCREEN_HEIGHT /8};
         shop_rectangles.push_back(std::pair <SDL_Rect, std::string>(temp, "temp"));
     }
+    for(int i= 1; i<5; ++i)
+    {
+        SDL_Rect temp {SCREEN_WIDTH * (i)/6  , SCREEN_HEIGHT * 19/40 , SCREEN_WIDTH /8, SCREEN_HEIGHT /8};
+        shop_rectangles.push_back(std::pair <SDL_Rect, std::string>(temp, "temp"));
+    }
+    for(int i= 1; i<5; ++i)
+    {
+        SDL_Rect temp {SCREEN_WIDTH * (i)/6  , SCREEN_HEIGHT * 28/40 , SCREEN_WIDTH /8, SCREEN_HEIGHT /8};
+        shop_rectangles.push_back(std::pair <SDL_Rect, std::string>(temp, "temp"));
+    }
+
 }
 
 void SDL_Game::buy_item(std::string name)
 {
-    game.buy_item(name);
-    update_money_texture();
-    update_current_item_texture();
+    if(name != "temp")
+    {
+        game.buy_item(name);
+        update_money_texture();
+        update_current_item_texture();
+    }
 }
 
 void SDL_Game::open_shop()

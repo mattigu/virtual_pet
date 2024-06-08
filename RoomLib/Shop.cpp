@@ -32,7 +32,7 @@ Shop::Shop(std::string room_name)
         itemList["dress"] = Attribute("dress", 20, 15);
         itemList["skirt"] = Attribute("skirt", 30, 30);
         itemList["hoodie"] = Attribute("hoodie", 25, 10);
-        itemList["jacket"] = Attribute("jacket", 20, 25);
+        itemList["wings"] = Attribute("wings", 20, 25);
         itemList["shirt"] = Attribute("shirt", 35, 35);
         itemList["hat"] = Attribute("hat", 10, 10);
         itemList["shoes"] = Attribute("shoes", 25, 20);

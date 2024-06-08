@@ -62,6 +62,7 @@ public:
     void buy_item(std::string name);
 
 
+
 //main renderer/texture/window
     SDL_Window * window;
     SDL_Renderer * renderer;

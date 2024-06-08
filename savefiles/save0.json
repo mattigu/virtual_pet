@@ -11,7 +11,6 @@
         "sleeping": 0
     },
     "Rooms": {
-        "Bathroom": null,
         "Bedroom": [
             {
                 "name": "lampa",
@@ -21,40 +20,58 @@
         ],
         "Kitchen": [
             {
-                "name": "jajo",
+                "name": "egg",
                 "points": 15,
                 "price": 20
             },
             {
-                "name": "jajo",
+                "name": "cake",
                 "points": 15,
                 "price": 20
             },
             {
-                "name": "jajo",
-                "points": 15,
+                "name": "burger",
+                "points": 25,
                 "price": 20
             },
             {
-                "name": "jajo",
-                "points": 15,
+                "name": "apple",
+                "points": 10,
                 "price": 20
             },
             {
-                "name": "jajo",
-                "points": 15,
+                "name": "pizza",
+                "points": 20,
                 "price": 20
             },
             {
-                "name": "jajo",
+                "name": "banana",
                 "points": 15,
                 "price": 20
             }
         ],
+        "Bathroom": [
+            {
+                "name": "pink soap",
+                "points": 15,
+                "price": 20
+            },
+            {
+                "name": "red soap",
+                "points": 15,
+                "price": 20
+            },
+            {
+                "name": "green soap",
+                "points": 25,
+                "price": 20
+            }
+
+        ],
         "Wardrobe": null
     },
     "time": {
-        "since_epoch": 1717849503,
+        "since_epoch": 1717886427,
         "t_unit": "seconds"
     }
 }

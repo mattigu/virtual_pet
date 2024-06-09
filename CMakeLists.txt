@@ -39,8 +39,8 @@ include_directories(PetLib MyPetUnitTests GameLib)
 set(PROJECT_SOURCES
    PetLib/Pet.cpp
    #PetLib/Pet.h
-   # GameLib/Game.cpp
-   # GameLib/SDL_Game.cpp
+   GameLib/Game.cpp
+   GameLib/SDL_Game.cpp
    #GameLib/Game.h
    MyPetUnitTests/PetTests.cpp
    RoomLib/Attribute.cpp

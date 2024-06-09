@@ -741,6 +741,7 @@ int main()
             }
             else
             {
+                game.pet.set_bored(5);
                 game.pet.set_money(1);
                 game.pet.increase_points(1);
                 sdl.new_food();

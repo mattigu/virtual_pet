@@ -13,16 +13,6 @@
 #include <vector>
 #include <array>
 
-// struct Room2
-//     {
-//         Room2(std::string name, std::vector<std::string> inventory= {"jajo", "chleb"})
-//         {
-//             this->name = name;
-//             this->inventory = inventory;
-//         }
-//         std::string name;
-//         std::vector<std::string> inventory;
-//     };
 
 class Game
 {

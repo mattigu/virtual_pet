@@ -1,10 +1,5 @@
 #include "ListOfAttributes.h"
 
-/*
-zaimplementowany głupi 'iterator' !!!
-chciałabym to zrobić z iteratorem, ale mam błąd przy zwracaniu atrybutu przy dereferencji
-patrz: ListOfAttributesIterator.cpp
-*/
 
 void ListOfAttributes::add(Attribute* a)
 {
@@ -43,10 +38,6 @@ ListOfAttributes::~ListOfAttributes()
     vec.clear();
 }
 
-Attribute ListOfAttributes::get_attribute()
-{ // this needs to be deleted, but i can't bother to swap it everywhere right now
-    return *vec.at(i);
-}
 
 Attribute* ListOfAttributes::get_pointer()
 {

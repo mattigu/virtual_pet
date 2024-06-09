@@ -8,8 +8,8 @@ Wardrobe:: Wardrobe(std::vector<Attribute*>& inventory) : Room(inventory)
 
 void Wardrobe::use_attribute(Pet& pet)
 {
-    //pobierz wybrany attribute
-    //usuń wybrany attribute z listy
+    // pobierz wybrany attribute
+    // usuń wybrany attribute z listy
     // usuń aktualny atrybut ze zwierzaka
     // wstaw wybrany atrybut do zwierzaka
     // dodaj poprzednio usunięty ze zwierzaka atrybut do listy atrybutówg
@@ -23,6 +23,4 @@ void Wardrobe::use_attribute(Pet& pet)
     {
         add_item(old_clothes); // adds just disequipped item to inventory
     }
-
-
 }

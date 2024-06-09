@@ -1,20 +1,11 @@
 #include "Room.h"
 
 Room::Room(std::vector<Attribute*>& inventory) : attributes_in_room(ListOfAttributes({inventory}))
-{
-    //attributes_in_room = a;
-    //shop = Shop(name);
-
-}
+{}
 
 std::string Room::get_name()
 {
     return name;
-}
-
-Attribute Room::get_attribute()
-{
-    return attributes_in_room.get_attribute();
 }
 
 Attribute* Room::get_attribute_pointer()

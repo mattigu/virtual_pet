@@ -1,3 +1,4 @@
+//
 // MyPetApp.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
@@ -588,7 +589,7 @@ void SDL_Game::exit_game()
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    std::cout << "Loading game...\n";
 
 //SDL2 ONLY BELOW
 

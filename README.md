@@ -35,6 +35,9 @@ Statystki zwierzaka to paski znajdujące się na górze ekranu.<br>
 * Uwaga! Zwierzak podczas snu nie może być karmiony, przebierany ani myty, opisane wyżej akcje nie zadziałają gdy będzie podczas snu.
 * Jeśli ekwipunek jest pusty należy dokupić atrybut w sklepie(przycisk i, następnie kliknięcie na wybrany produkt. Jeśli masz wystrczającą ilość pieniędzy, zakup zostanie zrealizowany a produkt pojawi się w ekwipunku)
 * Monety oraz punkty poziomu zbiera się podczas minigry ()
+<img src="pet_in_kitchen.png" alt="pet in kitchen" width="400"/>
+<img src="shop.png" alt="shop" width="400"/>
+
 
 ## Minigra
 * Aby włączyć należy nacisnąć x
@@ -44,5 +47,4 @@ Statystki zwierzaka to paski znajdujące się na górze ekranu.<br>
 * Za każdy złapany atrybut zwierzak otrzymuje jedną monetę
 * Podczas gry rośnie statystyka zabawy u zwierzaka
 
-
-<img src="screen_game.png" alt="Opis alternatywny" width="400"/>
+<img src="minigame.png" alt="minigame" width="400"/>

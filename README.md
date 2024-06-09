@@ -34,9 +34,15 @@ Statystki zwierzaka to paski znajdujące się na górze ekranu.<br>
 * Jeśli jest zmęczony, należy przejść do sypialni i przeciągnąć lampę na zwierzaka, a on zaśnie. Aby go obudzić ponownie przeciągnij na niego lampę.
 * Uwaga! Zwierzak podczas snu nie może być karmiony, przebierany ani myty, opisane wyżej akcje nie zadziałają gdy będzie podczas snu.
 * Jeśli ekwipunek jest pusty należy dokupić atrybut w sklepie(przycisk i, następnie kliknięcie na wybrany produkt. Jeśli masz wystrczającą ilość pieniędzy, zakup zostanie zrealizowany a produkt pojawi się w ekwipunku)
-* Monety oraz poziom zbiera się podczas minigry ()
+* Monety oraz punkty poziomu zbiera się podczas minigry ()
+
+## Minigra
+* Aby włączyć należy nacisnąć x
+* Sterowanie: strzałki prawo-lewo
+* Należy przesuwać zwierzaka tak, aby złapał jedzenie, natomiast unikać elementów, które jadalne nie są(np młotek, książka)
+* Nie można dopuścić aby jedzenie spadło na ziemię
+* Za każdy złapany atrybut zwierzak otrzymuje jedną monetę
+* Podczas gry rośnie statystyka zabawy u zwierzaka
 
 
-
-Obraz
 <img src="screen_game.png" alt="Opis alternatywny" width="400"/>

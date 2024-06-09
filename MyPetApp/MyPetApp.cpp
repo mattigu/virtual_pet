@@ -600,7 +600,9 @@ int main()
 
     SDL_Event event;
     bool quit = false;
-    bool minigame = true;
+    //bool minigame = true;
+    bool minigame = false;
+    sdl.end_game = true;
     sdl.mStartTicks = SDL_GetTicks();
     sdl.countedFrames = 0;
     while (!quit)
@@ -608,7 +610,7 @@ int main()
         SDL_Delay(1);
         SDL_PollEvent(&event);
 
-        if(minigame ==false)
+        if(minigame == false)
         {
 
         switch (event.type)
@@ -641,6 +643,12 @@ int main()
                 case SDLK_d:
                     sdl.next_item();
                     break;
+
+                case SDLK_x:
+                {
+                    minigame = true;
+                    break;
+                }
 
                 }
             case SDL_MOUSEBUTTONUP: // when mouse button is up reset selected rectangle
@@ -681,9 +689,6 @@ int main()
                             break;
                         }
                     }
-
-
-
                 }
                 break;
             case SDL_MOUSEMOTION:
@@ -698,6 +703,7 @@ int main()
                 break;
         }
         }
+        //if (minigame == true)
         else
         {
         switch (event.type) // MINIGAME INPUT HERE
@@ -810,6 +816,8 @@ int main()
             sdl.render_status_bars();
 
             // Draw money/level
+            sdl.update_money_texture();
+            sdl.update_level_texture();
             sdl.render_pet_level();
             sdl.render_money();
 
@@ -832,7 +840,7 @@ int main()
             // use render_to_target(texture, &rectangle)
             // texture is the thing you want to copy to screen
             sdl.render_background();
-            sdl.render_food(); 
+            sdl.render_food();
             sdl.render_floor();
             sdl.render_pet2();
 
@@ -842,6 +850,7 @@ int main()
             }
 
             // copies your minigame texture to the main one which then gets displayed on screen
+
             sdl.render_target_texture(sdl.texture);
             sdl.render_to_target(sdl.minigame_texture);
         }

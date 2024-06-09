@@ -17,8 +17,8 @@ public:
     Shop() = default;
     Shop(std::string room_name);
     ~Shop() = default;
-    Shop(const Shop& other);
-    Shop& operator=(const Shop& other);
+    // Shop(const Shop& other);
+    // Shop& operator=(const Shop& other);
 
     std::map<std::string, Attribute>::iterator begin();
     std::map<std::string, Attribute>::iterator end();

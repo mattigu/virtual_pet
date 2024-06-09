@@ -13,9 +13,8 @@ void Kitchen::use_attribute(Pet& pet)
     //zwiększ wskaźniki zwierzaka w zależności od atrybutu
     if(pet.get_sleeping()!=true)
     {
-        Attribute current_attribute = get_attribute();
-
-        pet.set_hunger(current_attribute.get_points());
+        Attribute* current_attribute = get_attribute_pointer();
+        pet.set_hunger((*current_attribute).get_points());
         remove_attribute(true);
     }
 

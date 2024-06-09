@@ -566,12 +566,8 @@ void SDL_Game::render_game_over()
 
 void SDL_Game::move_food()
 {
-    current_time = SDL_GetTicks();
-    float delta_time = (current_time - last_move_time) / 1000.0f;
-    if (current_time > last_move_time) {
-        food_y_pos += 3 * delta_time * speed_factor;
-        last_move_time = current_time;
-    }
+    float avgFPS = countedFrames / ( (SDL_GetTicks() - mStartTicks ) / 1000.0f);
+    food_y_pos += 400 / avgFPS;
 }
 
 void SDL_Game::new_game()
@@ -605,6 +601,8 @@ int main()
     SDL_Event event;
     bool quit = false;
     bool minigame = true;
+    sdl.mStartTicks = SDL_GetTicks();
+    sdl.countedFrames = 0;
     while (!quit)
     {
         SDL_Delay(1);
@@ -730,6 +728,7 @@ int main()
                 }
                 break;
         }
+        sdl.countedFrames ++;
         if (sdl.end_game == false)
             sdl.move_food();
         sdl.food_pet_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.pet_rect2);

@@ -58,6 +58,7 @@ void SDL_Game::close_game()
     SDL_DestroyTexture(food_texture);
     SDL_DestroyTexture(background_texture);
     SDL_DestroyTexture(pet_texture2);
+    SDL_DestroyTexture(minigame_texture);
 
     //destroy general
     SDL_DestroyTexture(texture);
@@ -579,7 +580,7 @@ void SDL_Game::new_game()
 
 void SDL_Game::exit_game()
 {
-    end_game = true;
+    end_game = false;
     this->font = TTF_OpenFont("../fonts/comic_sans.ttf", TEXT_SIZE);
     new_food();
 }
@@ -600,15 +601,15 @@ int main()
 
     SDL_Event event;
     bool quit = false;
-    //bool minigame = true;
     bool minigame = false;
-    sdl.end_game = true;
     sdl.mStartTicks = SDL_GetTicks();
     sdl.countedFrames = 0;
     while (!quit)
     {
         SDL_Delay(1);
         SDL_PollEvent(&event);
+
+        sdl.countedFrames ++;
 
         if(minigame == false)
         {
@@ -734,7 +735,6 @@ int main()
                 }
                 break;
         }
-        sdl.countedFrames ++;
         if (sdl.end_game == false)
             sdl.move_food();
         sdl.food_pet_collision = SDL_HasIntersection(&sdl.food_rect, &sdl.pet_rect2);

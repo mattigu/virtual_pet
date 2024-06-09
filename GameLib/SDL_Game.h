@@ -183,6 +183,7 @@ public:
     // time
     Uint32 current_time = 0;
     Uint32 last_move_time = 0;
+    float speed_factor = 100.0f;
 
     // collisions
     SDL_bool food_pet_collision = SDL_FALSE;

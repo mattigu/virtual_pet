@@ -57,6 +57,7 @@ void SDL_Game::close_game()
     // destroy minigame
     SDL_DestroyTexture(food_texture);
     SDL_DestroyTexture(background_texture);
+    SDL_DestroyTexture(pet_texture2);
 
     //destroy general
     SDL_DestroyTexture(texture);
@@ -566,8 +567,9 @@ void SDL_Game::render_game_over()
 void SDL_Game::move_food()
 {
     current_time = SDL_GetTicks();
+    float delta_time = (current_time - last_move_time) / 1000.0f;
     if (current_time > last_move_time) {
-        food_y_pos =  food_y_pos + 3;
+        food_y_pos += 3 * delta_time * speed_factor;
         last_move_time = current_time;
     }
 }

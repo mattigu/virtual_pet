@@ -43,9 +43,9 @@ Statystki zwierzaka to paski znajdujące się na górze ekranu.<br>
 Spadają one wraz z czasem, a zadaniem użytkownika jest dbanie o potrzeby swojego pupila.<br>
 
 * Jeśli jest głodny, należy przejść do kuchni, wybrać jedzenie i nakarmić zwierzaka (najechać myszką na przedmiot, przytrzymać przycisk i przesunąć na zwierzaka, patrz: Krótka instrukcja obsługi).
-* Jeśli jest brudny, należy przejść do łazienki, wybrać atrykuł higieczniny, a zwierzak zostanie umyty.
+* Jeśli jest brudny, należy przejść do łazienki, wybrać atrykuł higieniczny, a zwierzak zostanie umyty.
 * Jeśli jest zmęczony, należy przejść do sypialni i przeciągnąć lampę na zwierzaka, a on zaśnie. Aby go obudzić należy ponownie przeciągnąć na niego lampę.
-* Uwaga! Zwierzak podczas snu nie może być karmiony, przebierany ani myty, opisane wyżej akcje nie zadziałają gdy będzie podczas snu.
+* Uwaga! Zwierzak podczas snu nie może być karmiony ani myty, opisane wyżej akcje nie zadziałają gdy będzie spał.
 * Jeśli ekwipunek jest pusty, należy dokupić atrybut w sklepie: przycisk i,  kliknięcie na wybrany produkt. Jeśli masz wystrczającą ilość pieniędzy, zakup zostanie zrealizowany, a produkt pojawi się w ekwipunku.
 * Monety oraz punkty poziomu zbiera się podczas minigry.
 <img src="pet_in_kitchen.png" alt="pet in kitchen" width="400"/>
@@ -63,4 +63,4 @@ Spadają one wraz z czasem, a zadaniem użytkownika jest dbanie o potrzeby swoje
 <img src="minigame.png" alt="minigame" width="400"/>
 
 ## Dodatkowe informacje
-Status gry jest zapisywany, można w dowolnym momencie wyłączyć ją i następnie wznowić.<br>
+Status gry jest zapisywany, można ją w dowolnym momencie wyłączyć i wznowić.<br>

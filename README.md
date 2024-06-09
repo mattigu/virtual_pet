@@ -1,1 +1,0 @@
-# Your interactive pet simulator

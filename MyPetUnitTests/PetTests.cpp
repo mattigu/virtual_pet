@@ -10,7 +10,6 @@
 #include "../RoomLib/Rooms/Bedroom.h"
 #include "../GameLib//Game.h"
 #include "../RoomLib/Shop.h"
-#include "../RoomLib/MiniGames/FoodDropGame.h"
 
 namespace PetTests{
 TEST(TestConstructor, DefaultConstructor) {
@@ -715,63 +714,3 @@ namespace TestShopInRoom{
 // }
 }
 
-
-namespace TestFoodDropGame{
-
-TEST(TestFoodDropGame, Constructor){
-    FoodDropGame game;
-    EXPECT_EQ(game.get_money(), 0);
-    EXPECT_EQ(game.get_game_state(), "new food generated");
-}
-
-TEST(TestFoodDropGame, ValidFoodName) {
-    FoodDropGame game;
-    game.set_food();
-    std::string curr_food = game.get_curr_food_name();
-    std::vector<std::string> valid_foods = {"apple", "banana", "pizza", "ice_cream", "donut", "burger", "milkshake", "cake"};
-    EXPECT_NE(std::find(valid_foods.begin(), valid_foods.end(), curr_food), valid_foods.end());
-}
-
-TEST(TestFoodDropGame, ValidFoodPosition) {
-    FoodDropGame game;
-    game.set_food();
-    int curr_food_pos = game.get_food_x_pos();
-    EXPECT_GE(curr_food_pos, 5);
-    EXPECT_LE(curr_food_pos, 774);
-}
-
-TEST(TestFoodDropGame, CheckPositionGameOver) {
-    FoodDropGame game;
-    game.check_positions(10, 30);
-    EXPECT_EQ(game.get_game_state(), "game over");
-}
-
-TEST(TestFoodDropGame, FoodAbovePet) {
-    FoodDropGame game;
-    game.check_positions(10, 40);
-    EXPECT_EQ(game.get_game_state(), "no change");
-}
-
-TEST(TestFoodDropGame, FoodNextToPet) {
-    FoodDropGame game;
-    game.set_food_x_pos(70);
-    game.check_positions(10, 35);
-    EXPECT_EQ(game.get_game_state(), "no change");
-}
-
-TEST(TestFoodDropGame, CatchFoodLeft) {
-    FoodDropGame game;
-    game.set_food_x_pos(15);
-    game.check_positions(40, 35);
-    EXPECT_EQ(game.get_game_state(), "new food generated");
-    EXPECT_EQ(game.get_money(), 1);
-}
-
-TEST(TestFoodDropGame, CatchFoodRight) {
-    FoodDropGame game;
-    game.set_food_x_pos(60);
-    game.check_positions(20, 35);
-    EXPECT_EQ(game.get_game_state(), "new food generated");
-    EXPECT_EQ(game.get_money(), 1);
-}
-}

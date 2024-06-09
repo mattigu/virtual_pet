@@ -51,7 +51,6 @@ set(PROJECT_SOURCES
    RoomLib/Rooms/Wardrobe.cpp
    RoomLib/Rooms/Bedroom.cpp
    RoomLib/Shop.cpp
-   RoomLib/MiniGames/FoodDropGame.cpp
 
 )
 

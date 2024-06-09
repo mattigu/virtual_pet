@@ -14,9 +14,20 @@ Zadaniem użytkownika jest dbanie o swojego wirtualnego pupila, poprzez
 Dodatkowo można dokupować atrybuty takie jak jedzenie, ubrania, artykuły higieniczne.
 
 ## Uruchomienie
-1. repo
-2. sdl
-3. cmake -własna wersja?
+Po pobraniu repozytorium należy zainstalować bibliotekę sdl2.<br>
+
+```
+sudo apt update
+sudo apt install libsdl2-dev
+```
+Może okazać się, że pomimo instalacji występują problemy z uruchomieniem biblioteki. Wtedy należy w pliku cmake wstawić ścieżkę do biblioteki. Można ją znaleźć wpisując:
+```
+sudo find /usr -name "libSDL2_ttf.so" 2>/dev/null
+```
+
+```
+sudo find /usr -name "SDL_ttf.h" 2>/dev/null
+```
 
 ## Krótka instrukcja obsługi
 zmiana pokojów - strzałki prawo-lewo<br>

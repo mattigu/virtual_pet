@@ -150,7 +150,7 @@ public:
 
     int food_y_pos;
     int food_x_pos;
-    
+
     void move_food();
     void new_food();
 
@@ -158,7 +158,7 @@ public:
     void render_floor();
     SDL_Rect floor_rect = { 0, (SCREEN_HEIGHT / 8) * 7, SCREEN_WIDTH, SCREEN_HEIGHT / 8 };
 
-    // pet 
+    // pet
     std::string pet_im_path2 = pet_images_dir + "pet_game.bmp";
     SDL_Texture * pet_texture2;
     void preload_pet_texture2();
@@ -171,6 +171,7 @@ public:
     const int PET_SPEED = 5;
 
     // game over
+    TTF_Font * minigame_font;
     SDL_Rect game_over_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 16, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };
     SDL_Rect play_again_rect = { SCREEN_WIDTH / 4, SCREEN_HEIGHT / 4, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };
     SDL_Rect exit_rect = { SCREEN_WIDTH / 4, (SCREEN_HEIGHT / 16) * 7, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 8 };
@@ -187,7 +188,7 @@ public:
     // collisions
     SDL_bool food_pet_collision = SDL_FALSE;
     SDL_bool food_floor_collision = SDL_FALSE;
-    
+
 
 
 

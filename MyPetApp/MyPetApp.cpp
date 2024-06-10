@@ -25,6 +25,7 @@ SDL_Game::SDL_Game(Game& game) : game(game)
     this->font = TTF_OpenFont("../fonts/comic_sans.ttf", TEXT_SIZE);
     this->shop_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
     this->shop_outline = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, SCREEN_WIDTH, SCREEN_HEIGHT);
+    this->minigame_font = TTF_OpenFont("../fonts/comic_sans.ttf", 36);
     render_target_texture(texture);
 
     //initializing some textures
@@ -65,6 +66,7 @@ void SDL_Game::close_game()
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
 
+    TTF_CloseFont(minigame_font);
     TTF_CloseFont(font);
 }
 
@@ -475,6 +477,7 @@ void SDL_Game::load_food_texture()
 {
     SDL_Surface * food_im = SDL_LoadBMP(food_im_path.c_str());
     SDL_SetColorKey( food_im, SDL_TRUE, SDL_MapRGB( food_im->format, 0xFF, 0xFF, 0xFF ) );
+    SDL_DestroyTexture(food_texture);
     this->food_texture = SDL_CreateTextureFromSurface(renderer, food_im);
     SDL_FreeSurface(food_im);
 }
@@ -524,10 +527,9 @@ void SDL_Game::render_game_over()
     SDL_RenderFillRect( renderer, &exit_rect );
 
     SDL_Color color = { 0, 0, 0 };
-    this->font = TTF_OpenFont("../fonts/comic_sans.ttf", 36);
 
     // game over
-    SDL_Surface * font_surface1 = TTF_RenderText_Solid(font, "GAME OVER", color);
+    SDL_Surface * font_surface1 = TTF_RenderText_Solid(minigame_font, "GAME OVER", color);
 
     SDL_Texture * font_texture1 = SDL_CreateTextureFromSurface(renderer, font_surface1);
     SDL_FreeSurface(font_surface1);
@@ -541,7 +543,7 @@ void SDL_Game::render_game_over()
     SDL_DestroyTexture(font_texture1);
 
     // play again
-    SDL_Surface * font_surface2 = TTF_RenderText_Solid(font, "PLAY AGAIN", color);
+    SDL_Surface * font_surface2 = TTF_RenderText_Solid(minigame_font, "PLAY AGAIN", color);
 
     SDL_Texture * font_texture2 = SDL_CreateTextureFromSurface(renderer, font_surface2);
     SDL_FreeSurface(font_surface2);
@@ -553,7 +555,7 @@ void SDL_Game::render_game_over()
     SDL_DestroyTexture(font_texture2);
 
     // exit
-    SDL_Surface * font_surface3 = TTF_RenderText_Solid(font, "EXIT", color);
+    SDL_Surface * font_surface3 = TTF_RenderText_Solid(minigame_font, "EXIT", color);
 
     SDL_Texture * font_texture3 = SDL_CreateTextureFromSurface(renderer, font_surface3);
     SDL_FreeSurface(font_surface3);
@@ -568,7 +570,7 @@ void SDL_Game::render_game_over()
 void SDL_Game::move_food()
 {
     float avgFPS = countedFrames / ( (SDL_GetTicks() - mStartTicks ) / 1000.0f);
-    food_y_pos += 400 / avgFPS;
+    food_y_pos += 800 / avgFPS;
 }
 
 void SDL_Game::new_game()

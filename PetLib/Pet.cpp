@@ -1,7 +1,7 @@
 #include "Pet.h"
 #include <iostream>
 
-Pet::Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean, bool sleeping)
+Pet::Pet(std::string name, int money, int points, int hunger, int bored, int energy, int clean, bool sleeping, Attribute* clothes)
 {
     if (money < 0)
         throw std::invalid_argument("Money cannot be negative.");
@@ -24,7 +24,7 @@ Pet::Pet(std::string name, int money, int points, int hunger, int bored, int ene
     this->energy = energy;
     this->clean = clean;
     this->sleeping = sleeping;
-    this->current_clothes = nullptr;
+    this->current_clothes = clothes;
     update_level();
 }
 
@@ -135,7 +135,12 @@ Attribute* Pet::change_clothes(Attribute* new_clothes)
     return old_clothes;
 }
 
-Attribute* Pet::get_clothes() const noexcept
+Attribute Pet::get_clothes() const noexcept
+{
+    return *current_clothes;
+}
+
+Attribute* Pet::get_clothes_ptr() const noexcept
 {
     return current_clothes;
 }

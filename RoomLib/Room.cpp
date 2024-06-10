@@ -7,7 +7,12 @@ Room::Room(std::vector<Attribute*>& inventory) : attributes_in_room(ListOfAttrib
 
 }
 
-Attribute* Room::get_attribute()
+std::string Room::get_name()
+{
+    return name;
+}
+
+Attribute Room::get_attribute()
 {
     // usuwany w destruktorze ListOfAttrbiutes
     return attributes_in_room.get_attribute();
@@ -37,7 +42,10 @@ void Room::buy_attribute(Pet& pet, std::string name)
     if (attributes_in_room.full() == false)
     {
         Attribute* new_attr = shop.buy_item(pet, name);
-        attributes_in_room.add(new_attr);
+        if(new_attr != nullptr)
+        {
+            attributes_in_room.add(new_attr);
+        }
     }
 
 }
@@ -45,4 +53,22 @@ void Room::buy_attribute(Pet& pet, std::string name)
 void Room::add_item(Attribute* item)
 {
     attributes_in_room.add(item);
+}
+
+std::vector<Attribute*>::iterator Room::items_begin_it()
+{
+    return attributes_in_room.begin();
+}
+std::vector<Attribute*>::iterator Room::items_end_it()
+{
+    return attributes_in_room.end();
+}
+
+std::map<std::string, Attribute>::iterator Room::shop_begin_it()
+{
+    return shop.begin();
+}
+std::map<std::string, Attribute>::iterator Room::shop_end_it()
+{
+    return shop.end();
 }

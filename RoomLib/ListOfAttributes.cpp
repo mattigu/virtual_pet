@@ -4,6 +4,7 @@
 void ListOfAttributes::add(Attribute* a)
 {
     vec.push_back(a);
+    // i = vec.size() - 1; this would be useful, tests don't pass but pretty sure it works
     if (vec.size() == 1)
         i = 0;
 }
@@ -45,12 +46,16 @@ Attribute ListOfAttributes::get_attribute()
 
 Attribute* ListOfAttributes::get_pointer()
 {
+    if (vec.empty() == true)
+    {
+        return nullptr;
+    }
     return vec.at(i);
 }
 
 void ListOfAttributes::next() noexcept
 {
-    if(i++==(vec.size()-1))
+    if(++i==vec.size())
     {
         i = 0;
     }
@@ -71,9 +76,18 @@ bool ListOfAttributes::full() const noexcept
 
 bool ListOfAttributes::empty() const noexcept
 {
-    return vec.size() == 0;
+    return vec.empty();
 }
 
+std::vector<Attribute*>::iterator ListOfAttributes::begin()
+{
+    return vec.begin();
+}
+
+std::vector<Attribute*>::iterator ListOfAttributes::end()
+{
+    return vec.end();
+}
 
 size_t ListOfAttributes::size() const noexcept
 {

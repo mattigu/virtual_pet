@@ -11,8 +11,10 @@ void Bathroom::use_attribute(Pet& pet)
     //pobierz attribute
     //usuń attribute z listy
     //zwiększ wskaźniki zwierzaka w zależności od atrybutu
-    Attribute* current_attribute = get_attribute_pointer();
-    pet.set_clean((*current_attribute).get_points());
-    remove_attribute(true);
-
+    if(pet.get_sleeping()!=true)
+    {
+        Attribute* current_attribute = get_attribute_pointer();
+        pet.set_clean((*current_attribute).get_points());
+        remove_attribute(true);
+    }
 }

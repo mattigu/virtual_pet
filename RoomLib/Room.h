@@ -10,7 +10,6 @@ class Room
 protected:
     std::string name;
     ListOfAttributes attributes_in_room; //list of pointers
-    //Attribute* current_attribute;
 public:
     Room(std::vector<Attribute*>& inventory);
     ~Room() = default;

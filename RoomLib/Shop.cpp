@@ -40,26 +40,6 @@ Shop::Shop(std::string room_name)
 
 }
 
-// Shop::Shop(const Shop& other) {
-//     // Skopiuj zawartość mapy itemList z innego obiektu Shop
-//     for (const auto& pair : other.itemList) {
-//         itemList[pair.first] = Attribute(pair.second.get_name(), pair.second.get_price(), pair.second.get_points());
-//     }
-// }
-
-// Shop& Shop::operator=(const Shop& other) {
-//     if (this == &other) {
-//         return *this;
-//     }
-//     // Usuń istniejącą zawartość mapy itemList
-//     itemList.clear();
-//     // Skopiuj zawartość mapy itemList z innego obiektu Shop
-//     for (const auto& pair : other.itemList) {
-//         itemList[pair.first] = Attribute(pair.second.get_name(), pair.second.get_price(), pair.second.get_points());
-//     }
-//     return *this;
-// }
-
 
 Attribute* Shop::get_item(std::string name)
 {

@@ -26,7 +26,6 @@ void ListOfAttributes::remove(bool del)
 
 ListOfAttributes::ListOfAttributes(std::vector<Attribute*>& a)
 {
-    // vec.reserve(3);
     vec = a;
 }
 
@@ -39,10 +38,6 @@ ListOfAttributes::~ListOfAttributes()
     vec.clear();
 }
 
-Attribute ListOfAttributes::get_attribute()
-{ // this needs to be deleted, but i can't bother to swap it everywhere right now
-    return *vec.at(i);
-}
 
 Attribute* ListOfAttributes::get_pointer()
 {

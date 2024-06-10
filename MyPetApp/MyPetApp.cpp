@@ -570,7 +570,7 @@ void SDL_Game::render_game_over()
 void SDL_Game::move_food()
 {
     float avgFPS = countedFrames / ( (SDL_GetTicks() - mStartTicks ) / 1000.0f);
-    food_y_pos += 800 / avgFPS;
+    food_y_pos += 400 / avgFPS;
 }
 
 void SDL_Game::new_game()
